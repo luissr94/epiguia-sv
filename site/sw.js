@@ -1,0 +1,9 @@
+/* EpiGuía SV: modo sin internet. Generado por build_netlify.py */
+const CACHE='epiguia-3.9.2-70a05857d7';
+const PRE=["./", "index.html", "manifest.webmanifest", "news.json", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "forms/cie10.pdf", "forms/cie10_p1.jpg", "forms/cie10_p2.jpg", "forms/vigepes01.pdf", "forms/vigepes01_p1.jpg", "forms/vigepes02.pdf", "forms/vigepes02_p1.jpg", "forms/vigepes03.pdf", "forms/vigepes03_p1.jpg", "forms/vigepes03_p2.jpg", "forms/vigepes04.pdf", "forms/vigepes04_p1.jpg", "forms/vigepes05.pdf", "forms/vigepes05_p1.jpg", "forms/vigepes06.pdf", "forms/vigepes06_p1.jpg", "forms/vigepes07.pdf", "forms/vigepes07_p1.jpg", "forms/vigepes07_p2.jpg", "forms/vigepes08.pdf", "forms/vigepes08_p1.jpg", "forms/vigepes09.pdf", "forms/vigepes09_p1.jpg", "forms/vigepes09_p2.jpg", "forms/vigepes10.pdf", "forms/vigepes10_p1.jpg", "forms/vigepes11.pdf", "forms/vigepes11_p1.jpg", "forms/vigepes11_p2.jpg"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('epiguia-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+ const fresh=r.mode==='navigate'||/\/(index\.html|news\.json)?$/.test(u.pathname)||u.pathname.endsWith('news.json');
+ if(fresh){e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(CACHE).then(c=>c.put(r.mode==='navigate'?'index.html':r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||caches.match('index.html'))));return}
+ e.respondWith(caches.match(r,{ignoreSearch:true}).then(x=>x||fetch(r).then(y=>{if(y.ok){const z=y.clone();caches.open(CACHE).then(c=>c.put(r,z))}return y})))});

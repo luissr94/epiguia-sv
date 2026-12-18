@@ -1,0 +1,184 @@
+{
+ "updated": "2026-12-18T05:44:49-06:00",
+ "fuentes": {
+  "OMS": "https://www.who.int/emergencies/disease-outbreak-news",
+  "OPS": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas"
+ },
+ "items": [
+  {
+   "d": "2026-12-15",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Actividades mundiales de inteligencia en salud pública de la OMS, 2025",
+   "lugar": "Mundial",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON635",
+   "ev": []
+  },
+  {
+   "d": "2026-12-11",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Hantavirus",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-hantavirus-region-americas-11-diciembre-2026",
+   "ev": []
+  },
+  {
+   "d": "2026-12-10",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Fiebre amarilla",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebre-amarilla-region-americas-10-diciembre-2026",
+   "ev": [
+    44
+   ]
+  },
+  {
+   "d": "2026-12-04",
+   "src": "OPS",
+   "tipo": "Actualización",
+   "t": "Fiebres hemorrágicas por arenavirus",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4",
+   "ev": []
+  },
+  {
+   "d": "2026-12-04",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Enfermedad por ébola causada por el virus Bundibugyo",
+   "lugar": "República Democrática del Congo",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+   "ev": []
+  },
+  {
+   "d": "2026-12-03",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Enfermedades arbovirales (chikungunya, dengue, zika)",
+   "lugar": "Mundial",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631",
+   "ev": [
+    33,
+    36,
+    37
+   ]
+  },
+  {
+   "d": "2026-11-30",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Emergencia de Enterobacterales productores de múltiples carbapenemasas",
+   "lugar": "Latinoamérica y el Caribe",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
+   "ev": []
+  },
+  {
+   "d": "2026-11-24",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Mpox",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-mpox-region-americas-24-noviembre-2026",
+   "ev": [
+    23
+   ]
+  },
+  {
+   "d": "2026-11-24",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Influenza aviar A(H5N1)",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-aviar-ah5n1-region-americas-24-noviembre-2026",
+   "ev": [
+    29
+   ]
+  },
+  {
+   "d": "2026-11-24",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Influenza A(H5N1)",
+   "lugar": "Estados Unidos de América",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629",
+   "ev": [
+    29
+   ]
+  },
+  {
+   "d": "2026-11-23",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Poliovirus circulante derivado de la vacuna tipo 1",
+   "lugar": "República Árabe Siria",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
+   "ev": [
+    2,
+    3
+   ]
+  },
+  {
+   "d": "2026-11-17",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Recolección y consumo de hongos silvestres",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-recoleccion-consumo-hongos-silvestres-region-americas-17-noviembre",
+   "ev": []
+  },
+  {
+   "d": "2026-11-17",
+   "src": "OPS",
+   "tipo": "Alerta",
+   "t": "Influenza estacional y otros virus respiratorios: inicio de temporada en el hemisferio norte",
+   "lugar": "Región de las Américas",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-estacional-otros-virus-respiratorios-inicio-temporada-0",
+   "ev": [
+    29,
+    30
+   ]
+  },
+  {
+   "d": "2026-11-17",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Enfermedad por virus chikungunya",
+   "lugar": "Suiza",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON627",
+   "ev": [
+    36
+   ]
+  },
+  {
+   "d": "2026-11-13",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Síndrome respiratorio de Oriente Medio (MERS)",
+   "lugar": "Catar",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON626",
+   "ev": []
+  },
+  {
+   "d": "2026-11-06",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Fiebre amarilla",
+   "lugar": "Región de África de la OMS",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON624",
+   "ev": [
+    44
+   ]
+  },
+  {
+   "d": "2026-11-02",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Virus Shamonda en humanos",
+   "lugar": "Francia",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON623",
+   "ev": []
+  }
+ ]
+}
