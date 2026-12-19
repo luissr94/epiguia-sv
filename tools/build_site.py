@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Arma la carpeta de EpiGuía SV para Netlify/GitHub a partir del index.html de Claude.
-Uso: build_netlify.py <index.html de Claude> <carpeta con forms/ y news.json> <carpeta de salida>
-Agrega: dirección propia (APPURL), app instalable y modo sin internet (manifest, sw.js, íconos, _headers).
+"""Arma la carpeta de EpiGuía SV para GitHub Pages a partir del index.html de Claude.
+Uso: build_site.py <index.html de Claude> <carpeta con forms/ y news.json> <carpeta de salida>
+Agrega: dirección propia (APPURL), app instalable y modo sin internet (manifest, sw.js, íconos).
 No cambia nada de la página de Claude."""
 import sys, os, re, shutil, json, hashlib
 from PIL import Image, ImageDraw
@@ -76,7 +76,7 @@ json.dump({"name": "EpiGuía SV — Vigilancia epidemiológica", "short_name": "
 
 files = ['./', 'index.html', 'manifest.webmanifest', 'news.json'] + ['icons/' + f for f in sorted(os.listdir(out + '/icons'))] + ['forms/' + f for f in sorted(os.listdir(out + '/forms'))]
 h = hashlib.sha256(s.encode()).hexdigest()[:10]
-sw = """/* EpiGuía SV: modo sin internet. Generado por build_netlify.py */
+sw = """/* EpiGuía SV: modo sin internet. Generado por build_site.py */
 const CACHE='epiguia-%s-%s';
 const PRE=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
@@ -87,5 +87,4 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  e.respondWith(caches.match(r,{ignoreSearch:true}).then(x=>x||fetch(r).then(y=>{if(y.ok){const z=y.clone();caches.open(CACHE).then(c=>c.put(r,z))}return y})))});
 """ % (ver, h, json.dumps(files))
 open(out + '/sw.js', 'w').write(sw)
-open(out + '/_headers', 'w').write("/sw.js\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/news.json\n  Cache-Control: no-cache\n/manifest.webmanifest\n  Content-Type: application/manifest+json\n")
 print('ok', ver, len(files), 'archivos en caché')
