@@ -1,0 +1,52 @@
+# Guarda cada madrugada una copia de las listas de alertas de la OMS y la OPS
+# en la rama "fuentes". La tarea "Alertas EpiGuía SV (GitHub)" las lee de ahí.
+# No toca main ni la app.
+name: Descargar fuentes OMS y OPS
+on:
+  schedule:
+    - cron: "17 9 * * *" # 3:17 a. m. en El Salvador
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/fuentes.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fuentes
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar
+        run: |
+          mkdir -p "$RUNNER_TEMP/f" && cd "$RUNNER_TEMP/f"
+          : > lineas
+          bajar() { # archivo, url
+            codigo=$(curl -sSL --compressed --retry 2 --retry-delay 10 --max-time 60 \
+              -A "EpiGuiaSV/1.0 (+https://github.com/luissr94/epiguia-sv)" \
+              -o "$1" -w '%{http_code}' "$2") || codigo="error"
+            if [ "$codigo" != "200" ] || [ ! -s "$1" ]; then rm -f "$1"; fi
+            jq -nc --arg a "$1" --arg u "$2" --arg c "$codigo" \
+              '{archivo:$a,url:$u,http:$c,ok:($c=="200")}' >> lineas
+          }
+          bajar oms.json 'https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=30&$select=Title,PublicationDateAndTime,UrlName'
+          bajar oms.html 'https://www.who.int/emergencies/disease-outbreak-news'
+          bajar ops-0.html 'https://www.paho.org/es/alertas-actualizaciones-epidemiologicas'
+          bajar ops-1.html 'https://www.paho.org/es/alertas-actualizaciones-epidemiologicas?page=1'
+          bajar ops-2.html 'https://www.paho.org/es/alertas-actualizaciones-epidemiologicas?page=2'
+          jq -s --arg t "$(TZ=America/El_Salvador date +%Y-%m-%dT%H:%M:%S%:z)" \
+            '{descargado:$t,fuentes:.}' lineas > estado.json
+          rm lineas
+          cat estado.json
+      - name: Guardar en la rama fuentes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan fuentes
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/f/* .
+          git add -A
+          git commit -qm "Fuentes $(TZ=America/El_Salvador date +%Y-%m-%d)"
+          git push -f origin HEAD:fuentes
