@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Guía de consulta rápida de vigilancia epidemiológica para El Salvador, con fichas de eventos de notificación, formularios VIGEPES, toma de muestras, plazos y herramientas de brote. Se busca un evento y se abren su definición de caso, formularios, muestras y acciones; cada caso en seguimiento puede generar su línea de tiempo. Interfaz tipo app móvil con menú inferior y tarjetas.">
 <script>(function(){var t={};try{t=JSON.parse(JSON.parse(localStorage.getItem('epiguia_tema')||'"{}"'))||{}}catch(e){try{t=JSON.parse(localStorage.getItem('epiguia_tema'))||{}}catch(e2){}}
 var h=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
-window.aplicaTema=function(x){t=x||t;h.dataset.pal=t.pal||'terracota';h.style.zoom={g:'1.12',mg:'1.25'}[t.fs]||'';var d=t.mode==='dark'||(t.mode!=='light'&&mq.matches);h.classList.toggle('dk',d);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(h).getPropertyValue('--navy').trim()||'#2E3236'};
+window.aplicaTema=function(x){t=x||t;h.dataset.pal=t.pal||'azul';h.style.zoom={g:'1.12',mg:'1.25'}[t.fs]||'';var d=t.mode==='dark'||(t.mode!=='light'&&mq.matches);h.classList.toggle('dk',d);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(h).getPropertyValue('--navy').trim()||'#1F2933'};
 mq.addEventListener&&mq.addEventListener('change',function(){aplicaTema()});aplicaTema()})();</script>
 <style>
 :root{--bg:#F6F4F1;--card:#FFFFFF;--ink:#222222;--mut:#6B6762;--line:#E7E3DE;--pri:#8E5A3C;--pri2:#F2E8E1;--navy:#2E3236;--acc:#B07150;--warn:#8F5A00;--warnbg:#FBF1DE;--ok:#2E6B47;--okbg:#E6F1EA;--red:#B0213A;--redbg:#FBE8EC;--blue:#5B6167;--bluebg:#ECEAE7;--g2:#474D52;--g3:#5B6167;--hl:#B07150;--oms:#5B6167;--ecd1:#D9A07E;--ecd2:#8E5A3C;--sem:#A7ABAF;--onpri:#1A1A1A}
@@ -901,10 +901,35 @@ html{color-scheme:light}html.dk{color-scheme:dark}[hidden]:not([hidden=until-fou
 .lfil{margin:0 0 6px}.lfil>#chg.ggrid{margin-top:2px}
 /* Pantallas bajas: la columna de resultados de las calculadoras no se queda fija para no cortarse */
 @media (max-height:700px){.tlay .tlr{position:static}}
+
+/* v3.12 marca: azul y gris predeterminado */
+html:not(.dk)[data-pal=azul]{--bg:#F3F5F7;--card:#FFFFFF;--ink:#1F2328;--mut:#5D6873;--line:#DFE4E9;--pri:#2B5B87;--pri2:#E4ECF4;--navy:#1F2933;--acc:#4A7BA8;--hl:#4A7BA8;--ecd1:#9DB9D6;--ecd2:#2B5B87;--blue:#55606B;--bluebg:#E9EDF1;--g2:#3E4852;--g3:#55606B;--sem:#A5AEB7;--oms:#55606B}
+html.dk[data-pal=azul]{--bg:#111418;--card:#1A1F25;--ink:#E8ECF0;--mut:#9AA5B0;--line:#2A3139;--pri:#8DB4DB;--pri2:#1B2A3A;--navy:#171C22;--acc:#8DB4DB;--hl:#5F8DBA;--ecd1:#8DB4DB;--ecd2:#2B5B87;--g2:#2A3139;--g3:#36404A;--blue:#B5BEC7;--bluebg:#232A31;--sem:#8C959E}
+#blogo.logo{background:var(--pri);color:#fff}html.dk #blogo.logo{color:var(--navy)}
+.sbox input:focus,.sbox input:focus-visible{outline:0}
+.tsub{display:block;font-weight:400;font-size:var(--f2);color:var(--mut);margin-top:1px}
+.st .tsub{margin-bottom:1px}
+.lbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lbar .cmpb{margin-top:0}
+.fbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-family:inherit;font-weight:600;font-size:var(--f3);cursor:pointer}
+.fbtn svg:last-child{transition:transform .15s;transform:rotate(90deg)}.fbtn[aria-expanded=true] svg:last-child{transform:rotate(-90deg)}
+.fbtn.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}.fbtn b{font-weight:700}
+.fclr{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;min-width:36px;min-height:36px;margin-left:-6px;cursor:pointer}
+.lfil #chf{margin-top:8px}
+.novm{position:relative;padding:10px 46px 10px 14px}
+.novm summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:28px}
+.novm summary::-webkit-details-marker{display:none}
+.novm summary svg:last-child{margin-left:auto;transform:rotate(90deg);transition:transform .15s;color:var(--mut)}
+.novm details[open] summary svg:last-child{transform:rotate(-90deg)}
+.novm details[open] summary{margin-bottom:6px}
+.novm .bx{position:absolute;top:7px;right:7px}
+.brandl{display:flex;align-items:center;gap:14px;margin:4px 0 16px}.brandi{width:56px;height:56px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:0 0 auto}html.dk .brandi{color:var(--card)}
+.brandl b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.brandl em{font-style:normal;color:var(--pri)}.brandl small{color:var(--mut);font-size:var(--f2)}
+.onbi.onbl{background:var(--pri);color:#fff;border-radius:16px}html.dk .onbi.onbl{color:var(--card)}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8E5A3C"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EpiGuía SV"></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F2933"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EpiGuía SV"><meta name="description" content="Consulta rápida de vigilancia epidemiológica: los 61 eventos del VIGEPES con definición de caso, notificación, muestras y acciones."><meta property="og:type" content="website"><meta property="og:site_name" content="EpiGuía SV"><meta property="og:title" content="EpiGuía SV — Vigilancia epidemiológica"><meta property="og:description" content="Consulta rápida de los lineamientos de vigilancia del MINSAL: eventos, plazos, muestras y brotes."><meta property="og:image" content="https://luissr94.github.io/epiguia-sv/icons/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.11.1</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.12</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3228,7 +3253,7 @@ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2
 heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',lungs:'<path d="M12 4v8M12 12c-2 0-3-2-3-4M12 12c2 0 3-2 3-4"/><path d="M8 8c-3 1-5 5-5 9 0 2 1 3 3 3s3-1 3-3v-6M16 8c3 1 5 5 5 9 0 2-1 3-3 3s-3-1-3-3v-6"/>',
 bug:'<rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 4l1 2M15 4l-1 2M4 11h4M16 11h4M4 17h4M16 17h4"/>',paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5 3-5 5a2 2 0 0 0 2 2c1 0 2-.6 3-.6s2 .6 3 .6a2 2 0 0 0 2-2c0-2-2-5-5-5z"/>',
 flask:'<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',bite:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
-plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
 radar:'<circle cx="12" cy="12" r="9"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 scale:'<path d="M12 3v18"/><path d="M7 21h10"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>',plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',scan:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/>',
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',tube:'<path d="M9 3h6M10 3v13a2 2 0 0 0 4 0V3M10 10h4"/>',pill:'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/>',
@@ -3355,7 +3380,8 @@ function arrange(box){if(!box||!WIDE.matches)return;const kids=[...box.children]
 new MutationObserver(()=>{arrange($('#app'));const ob=$('#obody');if(ob)arrange(ob)}).observe(document.getElementById('app'),{childList:true,subtree:true});
 
 
-const PALS=[['terracota','Grafito y terracota','Sobria y cálida (predeterminada)',['#2E3236','#8E5A3C','#F6F4F1'],['#262A2D','#D9A07E','#141414']],
+const PALS=[['azul','Azul y gris','Azul acero con grises fríos (predeterminada)',['#1F2933','#2B5B87','#F3F5F7'],['#171C22','#8DB4DB','#111418']],
+ ['terracota','Grafito y terracota','Sobria y cálida',['#2E3236','#8E5A3C','#F6F4F1'],['#262A2D','#D9A07E','#141414']],
  ['salvia','Salvia','Verde grisáceo, tranquilo',['#25302A','#3F6B55','#F6F4F1'],['#1C2420','#8FC4A6','#141414']],
  ['pizarra','Pizarra','Azul grisáceo, sobrio',['#232B36','#3D5A80','#F6F4F1'],['#1C222B','#9DB6D8','#141414']],
  ['petroleo','Petróleo','Verde azulado profundo',['#1F2B2D','#1E666C','#F6F4F1'],['#182224','#7CC6CB','#141414']],
@@ -3371,7 +3397,7 @@ const PALS=[['terracota','Grafito y terracota','Sobria y cálida (predeterminada
  ['contraste_azul','Alto contraste azul','Negro, blanco y azul cian',['#000000','#0033A0','#FFFFFF'],['#000000','#7FDBFF','#000000']],
  ['contraste_verde','Alto contraste verde','Negro, blanco y verde',['#000000','#005A1F','#FFFFFF'],['#000000','#7CFC8A','#000000']],
  ['contraste_crema','Alto contraste crema','Fondo crema o negro con ámbar; menos brillo',['#1A1208','#6B2E00','#FFF8DC'],['#000000','#FFB347','#000000']]];
-function tema(){const t=store.get('tema',{})||{};const md=t.mode||'auto',pl=t.pal||'terracota';
+function tema(){const t=store.get('tema',{})||{};const md=t.mode||'auto',pl=t.pal||'azul';
   const sw=c=>`<div><i style="background:${c[0]}"></i><span style="background:${c[2]}"><em style="background:${c[1]}"></em><em style="background:${c[1]};opacity:.35"></em></span></div>`;
   $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Apariencia</div><span class="pha"></span></div><p class="note">Se guarda en este dispositivo. Los colores de urgencia (rojo, ámbar, verde) no cambian.</p></div>
   <div class="sh">Modo</div><div class="segc mini" id="tmd"><button data-m="auto" class="${md==='auto'?'on':''}">Automático</button><button data-m="light" class="${md==='light'?'on':''}">Claro</button><button data-m="dark" class="${md==='dark'?'on':''}">Oscuro</button></div>
@@ -3520,7 +3546,7 @@ function muestrasG(){const st=store.get('mtq',{q:'',t:''})||{q:'',t:''};
       if(q.length>=2){const byEv=ids&&ids.has(e.n);const tl=L.filter(x=>norm(x).includes(q));if(!byEv){if(!tl.length)return;L=tl}}
       if(L.length)out.push([e,L])});
     const hl=x=>{let t=esc(x);if(T)t=t.replace(new RegExp('('+T[2].source+')','gi'),'<mark>$1</mark>');if(q.length>=3)t=t.replace(new RegExp('('+st.q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');return t};
-    $('#mres').innerHTML=out.length?`<p class="note">${out.length} evento${out.length>1?'s':''}</p>`+out.map(([e,L])=>`<details class="acc mtd"><summary><span class="rn ${urg(e)}">${e.n}</span><span class="st">${esc(e.titulo)}<small>${L.length} indicaci${L.length>1?'ones':'ón'}</small></span><span class="cv">${ic('chev',18)}</span></summary><div class="ab"><ul class="mtl">${L.map(x=>`<li>${hl(x)}</li>`).join('')}</ul><a class="mtf" href="#ev-${e.n}">Ver ficha ${ic('chev',14)}</a></div></details>`).join(''):vacio('tube','Sin resultados','Intentar con otra palabra, por ejemplo PCR, orina o heces.')};
+    $('#mres').innerHTML=out.length?`<p class="note">${out.length} evento${out.length>1?'s':''}</p>`+out.map(([e,L])=>`<details class="acc mtd"><summary><span class="rn ${urg(e)}">${e.n}</span><span class="st">${tcHTML(e)}<small>${L.length} indicaci${L.length>1?'ones':'ón'}</small></span><span class="cv">${ic('chev',18)}</span></summary><div class="ab"><ul class="mtl">${L.map(x=>`<li>${hl(x)}</li>`).join('')}</ul><a class="mtf" href="#ev-${e.n}">Ver ficha ${ic('chev',14)}</a></div></details>`).join(''):vacio('tube','Sin resultados','Intentar con otra palabra, por ejemplo PCR, orina o heces.')};
   const run0=run;run=()=>{run0();const ex=[...document.querySelectorAll('#mres .mtd')].find(d=>{const t=d.querySelector('.st');return t&&t.firstChild&&t.firstChild.textContent===st.q});if(ex){ex.open=true;const f=document.querySelector('#mres .mtd');if(f&&f!==ex)f.before(ex)}};
   $('#mq').oninput=run;$('#mt').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;st.t=b.dataset.t;document.querySelectorAll('#mt .chip').forEach(x=>x.classList.toggle('on',x===b));run()};run()}
 /* ===== Esquema nacional de vacunación ===== */
@@ -3765,9 +3791,10 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.11.1';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
+const APPV='3.12';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
- ['3.11.1','20/12/2026',['Eventos en el teléfono: solo la búsqueda queda fija arriba; los grupos, filtros y «Comparar eventos» se desplazan con la página, así la lista se ve completa.','Calculadoras en pantallas bajas: el resultado ya no queda fijo y cortado.']],
+ ['3.12','20/12/2026',['Nueva identidad: logo de lupa con cruz y colores azul y gris. «Grafito y terracota» sigue disponible en Apariencia.','Eventos en el teléfono: una sola fila de grupos y un botón «Filtros» que muestra el filtro activo.','Nombres largos de eventos más cortos en las listas, con el detalle debajo.','Novedades plegables en Inicio y búsqueda sin doble borde.']],
+['3.11.1','20/12/2026',['Eventos en el teléfono: solo la búsqueda queda fija arriba; los grupos, filtros y «Comparar eventos» se desplazan con la página, así la lista se ve completa.','Calculadoras en pantallas bajas: el resultado ya no queda fijo y cortado.']],
  ['3.11','20/12/2026',['Informe de caso: en cada caso en seguimiento, «Generar informe del caso» arma un informe corto con la estructura de los formatos de brote del MINSAL: datos generales en lista, resumen, la imagen de la línea de tiempo con sus hitos, clínica, laboratorio, acciones realizadas, conclusión y responsable.','El informe se imprime o guarda en PDF, se descarga en Word (.docx) para editarlo, o se comparte como texto.','Nueva sección opcional «Datos para el informe» en el caso: persona y lugar (con departamento, municipio y distrito), fechas de notificación e investigación, fuente de información, clínica, tratamiento, evolución, muestra y resultado, antecedentes, contactos y conclusión. Todo se guarda solo en el dispositivo.']],
  ['3.10','20/12/2026',['Inicio en computadora: la búsqueda, los accesos rápidos, la semana epidemiológica y los eventos por grupo van en la columna principal, y las alertas internacionales quedan fijas en una columna al lado, con su propio desplazamiento.','Primeros pasos con atajos a buscar un evento, dar seguimiento a un caso, investigar un brote y el manual.','Investigación (tabla 2×2): campos y selector con el mismo estilo que el resto de la app, la tabla ya no se sale de la pantalla en el teléfono y el resultado ocupa toda su columna.','«Ante un caso» en computadora: tarjetas en 3 columnas, sin textos cortados.','Teclado: las filas y tarjetas se pueden abrir con Tab y Enter.']],
  ['3.9.2','18/12/2026',['El Excel de la línea de tiempo se arma como las líneas hechas a mano: recuadros con borde para cada hito, flechas hacia su fecha y llaves para los periodos, todo movible y editable en Excel.','Los hitos del mismo día van juntos en un recuadro, cada uno con su fecha.','El eje respeta la escala elegida (cada día, cada 2, 3, 5 o 7 días, semana epidemiológica o mes).']],
@@ -4075,7 +4102,7 @@ function hojaImpresion(){const c=$('#app').cloneNode(true);
   c.querySelectorAll('.back,.pha,.btn,.lnk,.star,.jump,.noprint,.erbtn,.segc,.sbox,.linkc,button:not(.chip):not(.gt)').forEach(x=>x.remove());
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
   const t=(c.querySelector('.title')||{}).textContent||'EpiGuía SV';
-  const html=`<!DOCTYPE html><html lang="es" data-pal="${document.documentElement.dataset.pal||'terracota'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)} · EpiGuía SV</title><style>${css}
+  const html=`<!DOCTYPE html><html lang="es" data-pal="${document.documentElement.dataset.pal||'azul'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)} · EpiGuía SV</title><style>${css}
 body{padding:0!important;background:#fff}.wrap{max-width:900px;margin:0 auto;padding:18px}.pv{font-weight:600}summary svg:last-child,summary .chev{display:none}.dcols,.accgrid{display:block!important}.accol{display:block}
 .phead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:10px;font-size:var(--f2);color:#555}
 .pbar{position:sticky;top:0;background:#FBF1DE;color:#8F5A00;padding:10px 14px;font:14px system-ui;text-align:center}@media print{.pbar{display:none}}</style></head>
@@ -4092,14 +4119,15 @@ function imprimir(){const D2=[...document.querySelectorAll('#app details')];cons
     toast(r?'Esta vista no permite imprimir directamente: se descargó una hoja para imprimir; al abrirla, elegir «Guardar como PDF».':'No se pudo imprimir desde esta vista. Usar la versión sin internet.')},700)}
 const prBtn=()=>`<button class="btn ghost prb" onclick="imprimir()">${ic('print',18)} Imprimir o guardar PDF</button>`;
 /* ===== Recorrido de bienvenida ===== */
-const ONB=[['book','Bienvenida a EpiGuía SV','Consulta rápida de vigilancia epidemiológica basada en los lineamientos del MINSAL: los 61 eventos del VIGEPES 2024 con su definición, notificación, muestras y acciones. Es un prototipo no oficial: verificar siempre con el documento vigente.'],
+const ONB=[['logo','Bienvenida a EpiGuía SV','Consulta rápida de vigilancia epidemiológica basada en los lineamientos del MINSAL: los 61 eventos del VIGEPES 2024 con su definición, notificación, muestras y acciones. Es un prototipo no oficial: verificar siempre con el documento vigente.'],
  ['list','Eventos','Búsqueda por nombre, síntoma, término coloquial o código CIE-10. Cada ficha resume cómo se notifica y tiene secciones para definición, muestras, vacunación y acciones, además de accesos a plazos, modo brote y comparar.'],
  ['route','Caso','Herramientas en el orden del trabajo con un paciente: asistente por síntomas, plazos del caso, periodos de sarampión y rubéola, toma de muestras y casos en seguimiento con avisos en Inicio.'],
  ['target','Brote','Para cualquier evento: curva epidémica, tasa de ataque, ventana de exposición, seguimiento de contactos y fecha de cierre. Incluye las fases de intervención del lineamiento de brotes.'],
  ['grid','Más y datos guardados','Formularios VIGEPES, vigilancia centinela, esquema de vacunación, glosario y respaldo de datos. Los datos se guardan solo en este dispositivo. El ícono de arriba a la derecha cambia colores y tamaño de letra; el manual completo está en Acerca de.']];
+function logoSVG(z){return `<svg width="${z}" height="${z}" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg>`}
 function bienvenida(){let i=0;const ov=document.createElement('div');ov.className='onb';document.body.appendChild(ov);
   const fin=()=>{store.set('onb',1);ov.remove()};
-  const r=()=>{const [k,t,d]=ONB[i];ov.innerHTML=`<div class="onbc" role="dialog" aria-label="Recorrido de bienvenida"><div class="onbi">${ic(k,30)}</div><h2>${t}</h2><p>${d}</p>
+  const r=()=>{const [k,t,d]=ONB[i];ov.innerHTML=`<div class="onbc" role="dialog" aria-label="Recorrido de bienvenida"><div class="onbi${k==='logo'?' onbl':''}">${k==='logo'?logoSVG(34):ic(k,30)}</div><h2>${t}</h2><p>${d}</p>
     <div class="onbd">${ONB.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
     <div class="onbb"><button class="btn ghost" id="onbs">${i===ONB.length-1?'Cerrar':'Omitir'}</button>${i<ONB.length-1?`<button class="btn" id="onbn">Siguiente</button>`:`<button class="btn" id="onbn">Empezar</button>`}</div></div>`;
     $('#onbs').onclick=fin;$('#onbn').onclick=()=>{if(i<ONB.length-1){i++;r()}else fin()}};
@@ -4294,7 +4322,7 @@ const MANUAL=[
   ['Novedades','Cuando sale una versión nueva aparece un aviso en Inicio; el historial completo está en Acerca de.'],
   ['Sin internet','La versión descargable (archivo HTML) funciona sin conexión, con los formularios incluidos. Las alertas internacionales quedan como estaban el día en que se generó.'],
   ['En computadora','Menú lateral colapsable con el +, y las secciones se organizan en columnas para aprovechar la pantalla.']]]];
-function acerca(){$('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Acerca de EpiGuía SV</div><span class="pha"></span></div></div>
+function acerca(){$('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Acerca de EpiGuía SV</div><span class="pha"></span></div></div><div class="brandl"><span class="brandi">${logoSVG(30)}</span><div><b>EpiGuía <em>SV</em></b><small>Vigilancia epidemiológica · Lineamientos MINSAL · v${APPV}</small></div></div>
   <div class="pendbox">${ic('alert',18)}<div><b>Prototipo no oficial.</b> Herramienta de consulta basada en los lineamientos del MINSAL listados abajo. No sustituye el documento oficial vigente ni el criterio clínico, y no es una aplicación oficial del Ministerio de Salud.</div></div>
   <div class="card"><h3>${ic('info',18)} Versión</h3><p>v${APPV} · contenido revisado el 24/11/2026<br>61 eventos del VIGEPES 2024 en 9 grupos · ${D.fm.length} formularios · ${Object.keys(D.glos).length} abreviaturas</p></div>
   <div class="sh" id="manual">Manual de uso</div><button class="lnk" onclick="bienvenida()" style="margin:0 0 8px">Ver el recorrido de bienvenida</button>
@@ -4664,7 +4692,7 @@ function inicio(){
   const pz=store.get('plz',{});if(pz.cap)cont.push({i:'clock',t:'Plazos del último caso',d:`Captación ${dm(new Date(pz.cap))}`,go:`go('calc-plazos')`});
   const hasHist=rec.length||fv.length||cont.length;
   const novS=store.get('seen_v','');const showNov=novS!==APPV;
-  $('#app').innerHTML=`<div class="home"><div class="hmain">${showNov?`<div class="card novc"><div class="novh"><b>${ic('info',18)} Novedades de la versión ${APPV}</b><button class="bx" id="novx" aria-label="Cerrar">×</button></div>${novedadesHTML(false).replace(/<b>Versión[^<]*<\/b> <small>[^<]*<\/small>/,'')}<button class="lnk" onclick="store.set('seen_v',APPV);go('acerca');setTimeout(()=>{const m=$('#novedades');if(m){m.open=true;m.scrollIntoView({behavior:'smooth'})}},80)">Ver todas las novedades</button></div>`:''}<div class="hero"><div class="hero-t">Consulta de eventos de vigilancia</div>
+  $('#app').innerHTML=`<div class="home"><div class="hmain">${showNov?`<div class="card novc novm"><details><summary>${ic('info',16)}<b>Novedades de la versión ${APPV}</b>${ic('chev',16)}</summary>${novedadesHTML(false).replace(/<b>Versión[^<]*<\/b> <small>[^<]*<\/small>/,'')}<button class="lnk" onclick="store.set('seen_v',APPV);go('acerca');setTimeout(()=>{const m=$('#novedades');if(m){m.open=true;m.scrollIntoView({behavior:'smooth'})}},80)">Ver todas las novedades</button></details><button class="bx" id="novx" aria-label="Cerrar novedades">×</button></div>`:''}<div class="hero"><div class="hero-t">Consulta de eventos de vigilancia</div>
    <label class="sbox">${ic('search',18)}<input id="hq" type="search" placeholder="Evento, síntoma o código CIE-10"></label>
    <div class="hstat"><span>${D.eventos.length} eventos</span><span><i class="sq inm"></i>${D.eventos.filter(e=>e.mod==='Individual').length} individuales</span><span><i class="sq sem" style="background:var(--sem)"></i>${D.eventos.filter(e=>e.mod!=='Individual').length} agrupados</span></div></div>
   ${atjHTML()}
@@ -4693,11 +4721,14 @@ function inicio(){
   const q=$('#hq');q.onkeydown=e=>{if(e.key==='Enter'){qrecAdd(q.value);state.q=q.value;state.grupo=0;go('eventos');if(location.hash==='#eventos')lista()}};
   q.oninput=()=>{if(q.value.length>=3){state.q=q.value;state.grupo=0;go('eventos')}};
 }
+const TCORTO={2:['Parálisis flácida aguda (PFA)','Menores de 15 años · búsqueda de poliomielitis']};
+function tcorto(e){if(TCORTO[e.n])return TCORTO[e.n];const t=e.titulo,m=t.length>38&&t.match(/^(.+?)\s*\(([^)]+)\)$/);return m?[m[1],m[2].length>6?m[2][0].toUpperCase()+m[2].slice(1):m[2]]:[t,'']}
+function tcHTML(e){const [a,b]=tcorto(e);return `${esc(a)}${b?`<span class="tsub">${esc(b)}</span>`:''}`}
 function lista(focus){
   const app=$('#app');
   app.innerHTML=`<div class="search"><label class="sbox">${ic('search',18)}<input id="q" type="search" placeholder="Evento, síntoma o código CIE-10" value="${esc(state.q)}"></label>
   <div class="chips" id="chg"></div><div class="chips" id="chf"></div><button class="cmpb" onclick="go('comparar')">${ic('cols',16)} Comparar eventos</button></div><div id="res"></div>`;
-  $('#chg').innerHTML=`<button class="chip ${!state.grupo?'on':''}" data-g="0">Todos</button>`+Object.keys(D.grupos).map(k=>`<button class="chip ${state.grupo==k?'on':''}" data-g="${k}">${GS[k]}</button>`).join('');
+  $('#chg').innerHTML=`<button class="chip ${!state.grupo?'on':''}" data-g="0">Todos los grupos</button>`+Object.keys(D.grupos).map(k=>`<button class="chip ${state.grupo==k?'on':''}" data-g="${k}">${GS[k]}</button>`).join('');
   $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()};
   const deflt=!state.q&&!state.grupo&&!state.filtro&&!focus;
   const DK=WIDE.matches;app.classList.toggle('evdesk',DK);
@@ -4707,12 +4738,18 @@ function lista(focus){
     $('#chf').insertAdjacentHTML('beforebegin','<div class="pl">Filtrar</div>')}
   else if(deflt){$('#chg').outerHTML=`<div class="ggrid" id="chg">${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gt" data-g="${g}"><span class="gi">${ic(GI[g],20)}</span><b>${GS[g]}</b><small>${n} evento${n>1?'s':''}</small></button>`}).join('')}</div>`;
     $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()}}
-  const F=[['','Todos'],['fav','Favoritos'],['Individual','Individual'],['Agrupada','Agrupada'],['Laboratorio','Confirma lab.']];
+  const F=[['','Sin filtro'],['fav','Favoritos'],['Individual','Individual'],['Agrupada','Agrupada'],['Laboratorio','Confirma lab.']];
   $('#chf').innerHTML=F.map(([k,v])=>`<button class="chip sm ${state.filtro===k?'on':''}" data-f="${k}">${v}</button>`).join('');
   $('#chf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;state.filtro=b.dataset.f;lista()};
   const q=$('#q');let qt;q.oninput=()=>{state.q=q.value;res();clearTimeout(qt);qt=setTimeout(()=>{if($('#res .row'))qrecAdd(q.value)},1800)};q.onkeydown=e=>{if(e.key==='Enter')qrecAdd(q.value)};
   /* En teléfono y tableta solo la búsqueda queda fija arriba: grupos, filtros y «Comparar» se desplazan con la página */
-  if(!DK){const sb=app.querySelector('.search'),fl=document.createElement('div');fl.className='lfil';['#chg','#chf','.cmpb'].forEach(k=>{const x=sb.querySelector(k);if(x)fl.append(x)});sb.after(fl)}
+  if(!DK){const sb=app.querySelector('.search'),fl=document.createElement('div');fl.className='lfil';const g=sb.querySelector('#chg');if(g)fl.append(g);
+    /* Una sola fila de grupos; los filtros van en un panel que se abre con «Filtros» */
+    const fn=F.find(f=>f[0]===state.filtro&&f[0]),bar=document.createElement('div');bar.className='lbar';
+    bar.innerHTML=`<button class="fbtn ${state.filtro?'on':''}" id="fbtn" aria-expanded="${state.fpan?'true':'false'}" aria-controls="chf">${ic('sliders',16)} Filtros${fn?`: <b>${fn[1]}</b>`:''}${ic('chev',14)}</button>${fn?`<button class="fclr" id="fclr" aria-label="Quitar filtro">×</button>`:''}`;
+    bar.append(sb.querySelector('.cmpb'));fl.append(bar);const cf=sb.querySelector('#chf');cf.hidden=!state.fpan;fl.append(cf);sb.after(fl);
+    $('#fbtn').onclick=()=>{state.fpan=!state.fpan;cf.hidden=!state.fpan;$('#fbtn').setAttribute('aria-expanded',state.fpan?'true':'false')};
+    if($('#fclr'))$('#fclr').onclick=()=>{state.filtro='';lista()}}
   if(state.q||focus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
   res();
 }
@@ -4727,7 +4764,7 @@ function res(){
     if(f==='Laboratorio'&&!e.conf.includes('Laboratorio'))return false;
     if(f==='full'&&status(e.n)!=='full')return false;
     return true});
-  const row=e=>`<div class="row" data-n="${e.n}"><span class="rn ${urg(e)}">${e.n}</span><div class="rt"><b>${esc(e.titulo)}</b><small><span class="u ${urg(e)}">${e.mod}</span> · ${e.conf}${D.linkcen[e.n]?' · <span class="u cen">Centinela</span>':''}</small></div><button class="star ${favs.has(e.n)?'on':''}" data-s="${e.n}" aria-label="Favorito">${ic('star',18)}</button></div>`;
+  const row=e=>`<div class="row" data-n="${e.n}"><span class="rn ${urg(e)}">${e.n}</span><div class="rt"><b>${tcHTML(e)}</b><small><span class="u ${urg(e)}">${e.mod}</span> · ${e.conf}${D.linkcen[e.n]?' · <span class="u cen">Centinela</span>':''}</small></div><button class="star ${favs.has(e.n)?'on':''}" data-s="${e.n}" aria-label="Favorito">${ic('star',18)}</button></div>`;
   let h='',pre='';
   if(nq){const r=buscar(state.q);const ok=new Set(ev.map(e=>e.n));
     const A=r.all.filter(o=>ok.has(o.e.n)).map(o=>o.e),B=r.part.filter(o=>ok.has(o.e.n)).map(o=>o.e).slice(0,8);
@@ -5657,7 +5694,7 @@ var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventD
  try{if(localStorage.getItem('epiguia_noinst'))return}catch(_){}
  if(document.getElementById('pwainst'))return;var b=document.createElement('div');b.id='pwainst';
  b.setAttribute('style','position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;max-width:420px;margin:0 auto;background:#fff;color:#1f2937;border:1px solid #d1d5db;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 8px 10px 14px;font:14px -apple-system,BlinkMacSystemFont,sans-serif');
- b.innerHTML='<div style="display:flex;gap:6px;align-items:flex-start"><span style="flex:1;padding-top:2px">Instala EpiGuía SV en este dispositivo para abrirla sin internet.</span><button id="pwano" aria-label="Cerrar aviso" style="background:none;border:0;font-size:22px;line-height:1;color:#6b7280;min-width:40px;min-height:40px;margin:-8px 0 0">×</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="pwaok" style="background:#8E5A3C;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;min-height:40px">Instalar</button><button id="pwalat" style="background:none;color:#8E5A3C;border:1px solid #d6c3b6;border-radius:8px;padding:9px 14px;min-height:40px">Ahora no</button></div>';
+ b.innerHTML='<div style="display:flex;gap:6px;align-items:flex-start"><span style="flex:1;padding-top:2px">Instala EpiGuía SV en este dispositivo para abrirla sin internet.</span><button id="pwano" aria-label="Cerrar aviso" style="background:none;border:0;font-size:22px;line-height:1;color:#6b7280;min-width:40px;min-height:40px;margin:-8px 0 0">×</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="pwaok" style="background:#2B5B87;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;min-height:40px">Instalar</button><button id="pwalat" style="background:none;color:#2B5B87;border:1px solid #b9c8d8;border-radius:8px;padding:9px 14px;min-height:40px">Ahora no</button></div>';
  document.body.append(b);
  var nv=document.getElementById('nav');function ub(){var h=(nv&&getComputedStyle(nv).display!=='none'&&nv.getBoundingClientRect().top>innerHeight/2)?nv.offsetHeight:0;b.style.bottom=h?(h+12)+'px':'calc(12px + env(safe-area-inset-bottom,0px))'}ub();addEventListener('resize',ub);
  document.getElementById('pwalat').onclick=function(){b.remove()};
