@@ -1,15 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:only light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.vres{border-radius:var(--ri);padding:12px 14px;margin:0 0 10px;font-size:var(--f3);line-height:1.45}.vres.si{background:var(--okbg);color:var(--ok)}.vres.no{background:var(--warnbg);color:var(--warn)}.vres.rv{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.mprow{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px auto;gap:6px;align-items:center;margin:0 0 6px}.mprow:not(:has(input:nth-of-type(3))){grid-template-columns:minmax(0,1fr) 110px auto}.mp2{grid-template-columns:1fr 1fr 1fr}.vf .fl{display:block;margin-top:10px}.vf input,.vf select,#vk{width:100%}
-@media (max-width:600px){.mprow{grid-template-columns:minmax(0,1fr) 84px 84px auto}.mprow:not(:has(input:nth-of-type(3))){grid-template-columns:minmax(0,1fr) 90px auto}.mp2{grid-template-columns:1fr 1fr}}
-.fvig{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0 2px;font-size:var(--f2);line-height:1.4}
-.fvig b{font-size:var(--f3)}.fvig small{color:var(--mut)}.fvig.ok>svg{color:var(--ok);flex:0 0 auto}.fvig.nuevo>svg{color:var(--warn);flex:0 0 auto}
-.fsi .yr.old{background:var(--warn)}
-.vgt{display:inline-block;font-size:var(--f2);font-weight:700;border-radius:var(--r1);padding:1px 7px}.vgt.ok{background:var(--okbg);color:var(--ok)}.vgt.nuevo{background:var(--warnbg);color:var(--warn)}
-.t22{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin:12px 0 6px}.t22>b{font-size:var(--f3);text-align:center}.t22>b:nth-child(3n+1){text-align:left}
-.ivdl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0;font-size:var(--f3)}.ivdl dt{color:var(--mut)}.ivdl dd{margin:0;font-weight:600;text-align:right}
-#cvt{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--f3);border:1px solid var(--line);border-radius:var(--ri);padding:10px;background:var(--card);color:var(--ink);resize:vertical;box-sizing:border-box}
-.cvsv{overflow-x:auto;margin:10px 0 8px;border:1px solid var(--line);border-radius:var(--ri);background:#fff}.cvsv svg{display:block}
-</style></head><body>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -466,9 +454,6 @@ html.dk .btn:not(.ghost):not(.wa){background:var(--pri);border-color:var(--pri);
  body.navx nav .nsub .lb{display:flex;flex-direction:column}
  body.navx nav .nsub .lb{line-height:1.25}body.navx nav .nsub small{font-size:var(--f2);color:var(--mut);font-weight:400}
  .wrap{max-width:920px;padding:22px 32px 40px}.wrap.wide{max-width:1120px}
- .igrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;column-gap:22px;align-items:start}
- .ixa{grid-area:a}.ixb{grid-area:b}.ixc{grid-area:c}.ixc>.sh:first-child{margin-top:18px}
- .ixb .sh.shx{margin-top:4px}
  .hero{padding:22px 24px}
  .ggrid{grid-template-columns:repeat(4,1fr)}
  .lst .row:hover,.linkc:hover,.hb:hover{background:var(--pri2)}
@@ -618,9 +603,6 @@ nav button .i{position:relative}
  .hero .hero-t{grid-area:t;margin:0;font-size:var(--f7);white-space:nowrap}.hero .sbox{grid-area:s;margin:0}.hero .hstat{grid-area:h;margin:0;justify-self:end}
 }
 @media (min-width:1400px){
- .igrid{grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a c b";grid-template-rows:auto;column-gap:20px}
- .ixc>.sh:first-child{margin-top:4px}
- .ixc .chgrid{grid-template-columns:1fr 1fr}
 }
 /* ===== Pantallas pequeñas (≤359 px) ===== */
 @media (max-width:359px){
@@ -852,10 +834,59 @@ html:not(.dk) .star{color:#8F8A84}
 @media (pointer:coarse){button.chip,.btn.sm,.iact,.segc button{min-height:44px}.iact{min-width:44px}.star{width:44px;height:44px}.bx{flex-basis:44px;height:44px}button.lnk.lnk{padding:12px 6px;margin:-12px -6px}.segc.mini button{min-height:40px}}
 @media (min-width:960px){body,header,nav{transition:none!important}body.navx nav>button{animation:navin .18s var(--ease) both}}
 @keyframes navin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+/* ===== Reglas que estaban fuera del documento de la app ===== */
+.vres{border-radius:var(--ri);padding:12px 14px;margin:0 0 10px;font-size:var(--f3);line-height:1.45}.vres.si{background:var(--okbg);color:var(--ok)}.vres.no{background:var(--warnbg);color:var(--warn)}.vres.rv{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.mprow{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px auto;gap:6px;align-items:center;margin:0 0 6px}.mprow:not(:has(input:nth-of-type(3))){grid-template-columns:minmax(0,1fr) 110px auto}.mp2{grid-template-columns:1fr 1fr 1fr}.vf .fl{display:block;margin-top:10px}.vf input,.vf select,#vk{width:100%}
+@media (max-width:600px){.mprow{grid-template-columns:minmax(0,1fr) 84px 84px auto}.mprow:not(:has(input:nth-of-type(3))){grid-template-columns:minmax(0,1fr) 90px auto}.mp2{grid-template-columns:1fr 1fr}}
+.fvig{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0 2px;font-size:var(--f2);line-height:1.4}
+.fvig b{font-size:var(--f3)}.fvig small{color:var(--mut)}.fvig.ok>svg{color:var(--ok);flex:0 0 auto}.fvig.nuevo>svg{color:var(--warn);flex:0 0 auto}
+.fsi .yr.old{background:var(--warn)}
+.vgt{display:inline-block;font-size:var(--f2);font-weight:700;border-radius:var(--r1);padding:1px 7px}.vgt.ok{background:var(--okbg);color:var(--ok)}.vgt.nuevo{background:var(--warnbg);color:var(--warn)}
+.t22{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin:12px 0 6px}.t22>b{font-size:var(--f3);text-align:center}.t22>b:nth-child(3n+1){text-align:left}
+.ivdl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0 0;font-size:var(--f3)}.ivdl dt{color:var(--mut)}.ivdl dd{margin:0;font-weight:600;text-align:right}
+#cvt{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--f3);border:1px solid var(--line);border-radius:var(--ri);padding:10px;background:var(--card);color:var(--ink);resize:vertical;box-sizing:border-box}
+.cvsv{overflow-x:auto;margin:10px 0 8px;border:1px solid var(--line);border-radius:var(--ri);background:#fff}.cvsv svg{display:block}
+html{color-scheme:light}html.dk{color-scheme:dark}[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}
+/* ===== Inicio: contenido principal y alertas en columna lateral ===== */
+.hrow>*,.hmain,.hside{min-width:0}
+.hcur>.sh:first-child{margin-top:18px}
+.hgrp{display:none}
+.foot{margin-left:auto;margin-right:auto}
+.hside .nmes{position:sticky;top:0;z-index:1}
+@media (min-width:960px){
+ .home{max-width:1480px;margin:0 auto}
+ .hgrp{display:block}.hgrp .sh{margin-top:24px}
+ .hgg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .hgg .gt{flex-direction:row;align-items:center;gap:12px;padding:12px 14px}.hgg .gt b{margin:0;font-size:var(--f4)}.hgg .gt small{margin-left:auto;white-space:nowrap}
+ .hgg .gt:hover{background:var(--pri2);border-color:var(--acc)}
+ .hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+ .hrow .hcur>.sh:first-child{margin-top:0}.hrow .secard{margin:0}
+ .hside>.sh:first-child{margin-top:24px}
+}
+@media (min-width:1200px){
+ .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,380px);gap:28px;align-items:start}
+ .hside{position:sticky;top:calc(var(--hh,65px) + 16px);max-height:calc(100vh - var(--hh,65px) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);box-shadow:var(--sh1);padding:14px 14px 4px}
+ .hside>.sh:first-child{margin:0 0 10px}
+ .hside .nmes{background:var(--card);padding-bottom:6px}
+ .hside .lst.news{box-shadow:none}
+ .hmain>.novc:first-child,.hmain>.hero:first-child{margin-top:0}
+}
+@media (min-width:1600px){.home{grid-template-columns:minmax(0,1fr) 420px}}
+/* ===== Correcciones de la auditoría ===== */
+/* Campos sin estilo propio (p. ej. Investigación): base común de baja prioridad */
+:where(input[type=text],input[type=number],input[type=date],input[type=time],input[type=datetime-local],input[type=search],input[type=email],input[type=tel],input:not([type]),select,textarea){font:inherit;font-size:var(--f5);padding:9px 11px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);color:var(--ink);min-width:0;max-width:100%}
+:where(select){padding-right:8px;cursor:pointer}
+.t22{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.t22 input{width:100%}
+#ivf .fl+select,#ivf label.fl{display:block}#ivf select{width:100%;margin-top:5px}
+/* .tlr es también la fila del formulario de la línea de tiempo: en las calculadoras es la columna de resultados */
+.tlay>.tlr{display:block}
+/* «Ante un caso»: 3 columnas en escritorio, sin tarjetas apretadas ni una sola en la segunda fila */
+@media (min-width:1200px){.hub{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hub .hb b,.hub .hb small{hyphens:manual}}
+[role=button][onclick]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.9.2</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.10</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3616,8 +3647,9 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.9.2';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
+const APPV='3.10';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
+ ['3.10','20/12/2026',['Inicio en computadora: la búsqueda, los accesos rápidos, la semana epidemiológica y los eventos por grupo van en la columna principal, y las alertas internacionales quedan fijas en una columna al lado, con su propio desplazamiento.','Primeros pasos con atajos a buscar un evento, dar seguimiento a un caso, investigar un brote y el manual.','Investigación (tabla 2×2): campos y selector con el mismo estilo que el resto de la app, la tabla ya no se sale de la pantalla en el teléfono y el resultado ocupa toda su columna.','«Ante un caso» en computadora: tarjetas en 3 columnas, sin textos cortados.','Teclado: las filas y tarjetas se pueden abrir con Tab y Enter.']],
  ['3.9.2','18/12/2026',['El Excel de la línea de tiempo se arma como las líneas hechas a mano: recuadros con borde para cada hito, flechas hacia su fecha y llaves para los periodos, todo movible y editable en Excel.','Los hitos del mismo día van juntos en un recuadro, cada uno con su fecha.','El eje respeta la escala elegida (cada día, cada 2, 3, 5 o 7 días, semana epidemiológica o mes).']],
  ['3.9.1','18/12/2026',['Línea de tiempo del caso: nuevo botón «Descargar Excel», con la línea dibujada en celdas (año, días o semanas epidemiológicas, mes, hitos arriba y abajo, periodos con llave) y una hoja de datos, para editarla a mano.','La línea de tiempo se ve siempre con fondo blanco, en tema claro u oscuro.','En el celular, el menú se desplaza sin mover la página de atrás.']],
  ['3.9','18/12/2026',['Nueva sección IAAS (menú Más): definición, IAAS en recién nacidos, notificación en VIGEPES 08, definiciones de caso (neumonía, NAV, torrente sanguíneo, sepsis clínica, ISQ e infecciones neonatales), eventos e indicadores, medición puntual anual, brotes y bacterias multirresistentes, prevención y precauciones. Fuentes: lineamientos de IAAS MINSAL 2021, 2024 y 2026.','Calculadora de tasas: densidad de IAAS por días-dispositivo y tasa por expuestos o egresos.','Calculadora de medición puntual: prevalencia global, uso de antimicrobianos, dispositivos, recién nacidos, servicios y microorganismos del anexo 3, con IC 95 %; fichas a reencuestar y control de calidad del servicio.','Ventanas de tiempo de IAAS: con las fechas, dice si el inicio cae en el plazo de cada definición (IAAS en general, NAV en adultos y en recién nacidos, catéter central, sonda vesical en recién nacidos, ISQ, IAAS temprana o tardía y elegibilidad para la medición puntual). Es orientativa.','Ficha de neumonías: enlace a la sección IAAS.','Investigación (pantalla Brote): tabla 2×2 con riesgo relativo, razón de momios, IC 95 %, diferencia de riesgos, fracción atribuible, ji cuadrado y p exacta de Fisher; tamaño de muestra para una prevalencia y para comparar dos grupos (cohorte o casos y controles).','Curva epidémica desde una lista: pegar fechas de inicio (de Excel o del VIGEPES), con una segunda columna opcional por colores; por día o semana epidemiológica, con pico y descarga en imagen.','Vigencia de las fuentes (Acerca de): revisión del 18/12/2026. Cada ficha indica si su fuente sigue vigente o si hay una versión más nueva, y las fuentes de 2021 o antes se marcan en naranja. Malaria: hay un procedimiento y una norma de 2025 aún no incorporados. Dengue, chikungunya y zika: se agregó el uso de larvicida del procedimiento de arbovirosis 2025.']],
@@ -4511,22 +4543,28 @@ function inicio(){
   const pz=store.get('plz',{});if(pz.cap)cont.push({i:'clock',t:'Plazos del último caso',d:`Captación ${dm(new Date(pz.cap))}`,go:`go('calc-plazos')`});
   const hasHist=rec.length||fv.length||cont.length;
   const novS=store.get('seen_v','');const showNov=novS!==APPV;
-  $('#app').innerHTML=`${showNov?`<div class="card novc"><div class="novh"><b>${ic('info',18)} Novedades de la versión ${APPV}</b><button class="bx" id="novx" aria-label="Cerrar">×</button></div>${novedadesHTML(false).replace(/<b>Versión[^<]*<\/b> <small>[^<]*<\/small>/,'')}<button class="lnk" onclick="store.set('seen_v',APPV);go('acerca');setTimeout(()=>{const m=$('#novedades');if(m){m.open=true;m.scrollIntoView({behavior:'smooth'})}},80)">Ver todas las novedades</button></div>`:''}<div class="hero"><div class="hero-t">Consulta de eventos de vigilancia</div>
+  $('#app').innerHTML=`<div class="home"><div class="hmain">${showNov?`<div class="card novc"><div class="novh"><b>${ic('info',18)} Novedades de la versión ${APPV}</b><button class="bx" id="novx" aria-label="Cerrar">×</button></div>${novedadesHTML(false).replace(/<b>Versión[^<]*<\/b> <small>[^<]*<\/small>/,'')}<button class="lnk" onclick="store.set('seen_v',APPV);go('acerca');setTimeout(()=>{const m=$('#novedades');if(m){m.open=true;m.scrollIntoView({behavior:'smooth'})}},80)">Ver todas las novedades</button></div>`:''}<div class="hero"><div class="hero-t">Consulta de eventos de vigilancia</div>
    <label class="sbox">${ic('search',18)}<input id="hq" type="search" placeholder="Evento, síntoma o código CIE-10"></label>
    <div class="hstat"><span>${D.eventos.length} eventos</span><span><i class="sq inm"></i>${D.eventos.filter(e=>e.mod==='Individual').length} individuales</span><span><i class="sq sem" style="background:var(--sem)"></i>${D.eventos.filter(e=>e.mod!=='Individual').length} agrupados</span></div></div>
   ${atjHTML()}
-  <div class="igrid"><div class="ixa"><div class="card secard"><div class="sehd"><div><span class="sel">Semana epidemiológica</span><b class="sen">SE ${se.w}<small>-${se.y}</small></b></div>
+  <div class="hrow"><div class="hse"><div class="card secard"><div class="sehd"><div><span class="sel">Semana epidemiológica</span><b class="sen">SE ${se.w}<small>-${se.y}</small></b></div>
     <div class="ser"><b>${dm(se.ini)} al ${dm(addD(se.ini,6))}</b><span>Día ${dia} de 7 · cierra el sábado ${dm(addD(se.ini,6))}</span></div></div>
     <div class="sebar">${[0,1,2,3,4,5,6].map(i=>`<i class="${i<dia?'on':''}${i===dia-1?' hoy':''}">${DW[i][0].toUpperCase()}</i>`).join('')}</div>
     <div class="seq"><label>Semana epidemiológica de otra fecha</label><input type="date" id="sedt"><span id="seout"></span></div>
     <button class="secal" onclick="go('calendario')">${ic('cal',16)} Calendario epidemiológico ${se.y}${ic('chev',16)}</button></div></div>
-  <div class="ixb"><div class="sh shx"><span>Alertas internacionales</span><small id="nupd"></small></div><div id="news">${skl(3)}</div></div>
-  <div class="ixc">${hasHist?`<div class="sh">Pendientes recientes</div>
+  <div class="hcur">${hasHist?`<div class="sh">${cont.length?'Pendientes recientes':'Actividad reciente'}</div>
    ${cont.length?`<div class="lst">${cont.map(c=>`<div class="row" onclick="${c.go}"><span class="qi">${ic(c.i,20)}</span><div class="rt"><b>${c.t}</b><small>${c.d}</small></div>${ic('chev',18)}</div>`).join('')}</div>`:''}
    ${rec.length?`<div class="acgt" style="margin:12px 2px 6px">Vistos recientemente</div><div class="chgrid">${rec.slice(0,6).map(chip).join('')}</div>`:''}
    ${fv.length?`<div class="acgt" style="margin:12px 2px 6px">Favoritos</div><div class="chgrid">${fv.map(chip).join('')}</div>`:''}`:''}
-  ${!hasHist?`<div class="sh">Primeros pasos</div><div class="lst guide"><div class="row" onclick="go('acerca');setTimeout(()=>{const m=$('#manual');if(m)m.scrollIntoView({behavior:'smooth'})},80)"><span class="qi">${ic('book',20)}</span><div class="rt"><b>Manual de uso</b><small>Qué hace cada sección: Eventos, Caso, Brote y Más.</small></div>${ic('chev',18)}</div></div>
+  ${!hasHist?`<div class="sh">Primeros pasos</div><div class="lst guide">
+   <div class="row" onclick="$('#hq').focus()"><span class="qi">${ic('search',20)}</span><div class="rt"><b>Buscar un evento</b><small>Definición de caso, formularios, muestras y acciones.</small></div>${ic('chev',18)}</div>
+   <div class="row" onclick="go('caso')"><span class="qi">${ic('route',20)}</span><div class="rt"><b>Dar seguimiento a un caso</b><small>Plazos, pendientes y línea de tiempo.</small></div>${ic('chev',18)}</div>
+   <div class="row" onclick="go('brotes')"><span class="qi">${ic('target',20)}</span><div class="rt"><b>Investigar un brote</b><small>Curva epidémica, tasas y lista de casos.</small></div>${ic('chev',18)}</div>
+   <div class="row" onclick="go('acerca');setTimeout(()=>{const m=$('#manual');if(m)m.scrollIntoView({behavior:'smooth'})},80)"><span class="qi">${ic('book',20)}</span><div class="rt"><b>Manual de uso</b><small>Qué hace cada sección de la app.</small></div>${ic('chev',18)}</div></div>
    <p class="note" style="margin-top:10px">Los eventos consultados, los marcados con estrella y los cálculos en curso aparecen aquí.</p>`:''}</div></div>
+  <div class="hgrp"><div class="sh shx"><span>Eventos por grupo</span><button class="lnk" onclick="state.grupo=0;go('eventos')">Ver los ${D.eventos.length}</button></div><div class="ggrid hgg">${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gt" onclick="state.grupo=${g};state.q='';go('eventos')"><span class="gi">${ic(GI[g],20)}</span><b>${GS[g]}</b><small>${n} evento${n>1?'s':''}</small></button>`}).join('')}</div></div>
+  </div>
+  <aside class="hside" aria-label="Alertas internacionales"><div class="sh shx"><span>Alertas internacionales</span><small id="nupd"></small></div><div id="news">${skl(3)}</div></aside></div>
   <p class="foot">Prototipo no oficial basado en lineamientos MINSAL. Verificar siempre con el documento vigente.</p>`;
   cargarNoticias();atjBind();
   {const x=$('#novx');if(x)x.onclick=()=>{store.set('seen_v',APPV);const c=document.querySelector('.novc');if(c)c.remove()}}
@@ -5480,10 +5518,12 @@ function tlBind(c,sv){const box=$('#tlw');if(!box)return;const T=tlCfg(c);const 
   $('#tlpng').onclick=()=>tlPNG(c,msg);$('#tlxl').onclick=()=>tlXLS(c,msg);
   $('#tlcp').onclick=async()=>{const t=tlTexto(c);try{await navigator.clipboard.writeText(t);msg('Cronología copiada.')}catch(e){compartir('Cronología',t)}}}
 
+/* Accesibilidad: las filas y tarjetas con onclick también se abren con el teclado (Tab + Enter o Espacio) */
+{const fx=r=>r&&r.querySelectorAll('[onclick]:not(button):not(a):not(input):not(select):not(label):not(option):not([tabindex])').forEach(e=>{e.tabIndex=0;if(!e.getAttribute('role'))e.setAttribute('role','button')});
+ const ap=document.getElementById('app');fx(ap);new MutationObserver(()=>fx(ap)).observe(ap,{childList:true,subtree:true});
+ document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[role=button][onclick]:not(button)')&&!e.repeat){e.preventDefault();t.click()}})}
 route();
 if(!store.get('onb',0))setTimeout(bienvenida,300);
 </script>
 </body>
 </html>
-
-</body></html>
