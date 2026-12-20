@@ -883,10 +883,25 @@ html{color-scheme:light}html.dk{color-scheme:dark}[hidden]:not([hidden=until-fou
 /* «Ante un caso»: 3 columnas en escritorio, sin tarjetas apretadas ni una sola en la segunda fila */
 @media (min-width:1200px){.hub{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hub .hb b,.hub .hb small{hyphens:manual}}
 [role=button][onclick]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* ===== Informe de caso ===== */
+.cinfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.cinfg .fl.cw{grid-column:1/-1}.cinfg textarea{resize:vertical}
+.acc small.opt{font-weight:400;color:var(--mut);font-size:var(--f2);margin-left:4px}
+.cinfb{width:100%;margin:14px 0 4px;justify-content:center}
+.infbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.infbar .note{margin:0}
+.cinfh{grid-column:1/-1;font-size:var(--f2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--pri);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}.cinfh:first-child{border:0;margin-top:0;padding-top:0}
+.infp{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r2);padding:32px 36px;max-width:780px;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.infp h2{font:700 17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;margin:0 0 18px}
+.infp h3{font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.4px;margin:18px 0 6px;color:#111}
+.infp p{margin:4px 0 8px}.infp ul{margin:4px 0 8px;padding-left:18px}.infp li{margin:2px 0}
+.infp ul.infdl{list-style:none;padding-left:0}.infp ul.infdl li{margin:1px 0}.infp ul.infdl b{font-weight:700}
+.infp .infimg{overflow-x:auto;margin:6px 0 8px}.infp .infimg svg{display:block;max-width:100%;height:auto}
+.infp .inff{margin-top:22px;color:#666;font-size:11px}
+@media (max-width:600px){.cinfg{grid-template-columns:1fr}.infp{padding:20px 16px;font-size:13.5px}.infp h2{font-size:15.5px}.infbar .btn{flex:1 1 auto}}
+@media print{.infbar,.phd:has(+.infbar),.cinfb{display:none!important}.infp{border:0;padding:0;max-width:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8E5A3C"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EpiGuía SV"></head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.10</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.11</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3588,7 +3603,7 @@ function casos(){const L=casosL();const A=L.filter(c=>c.act),C=L.filter(c=>!c.ac
   ${C.length?`<details class="acc" style="margin-top:14px"><summary><span class="ic">${ic('check',18)}</span><span class="st">Cerrados (${C.length})</span><span class="cv">${ic('chev',18)}</span></summary><div class="ab"><div class="lst">${C.map(row).join('')}</div></div></details>`:''}`}
 function casoAcc(c){const e=D.eventos.find(x=>x.n===c.ev);if(!e)return [];const dp=D.deep[e.n];return dp&&dp.acciones&&dp.acciones.length?dp.acciones:RUTA.map(([t,d])=>`${t}: ${d}`)}
 function casoDet(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return casos();const sv=()=>{casoSave(L.map(x=>x.id===id?c:x));flashG()};
-  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('casos')">${ic('back',18)} Casos en seguimiento</button><div class="phr"><div class="title">Caso en seguimiento</div><span class="pha"><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note">Todo el caso en una vista: plazos, acciones, muestras y vacunación. <span class="gsv" id="gsv">Guardado</span></p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('casos')">${ic('back',18)} Casos en seguimiento</button><div class="phr"><div class="title">Caso en seguimiento</div><span class="pha"><button class="iact" onclick="go('informe-${c.id}')" aria-label="Generar informe del caso" title="Generar informe del caso">${ic('file',20)}</button><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note">Todo el caso en una vista: plazos, acciones, muestras y vacunación. <span class="gsv" id="gsv">Guardado</span></p></div>
   <div class="card"><label class="fl">Identificador (iniciales o expediente)<input type="text" id="cr" value="${esc(c.ref)}" placeholder="Ej.: J.P.M. o 12345-24"></label>
    <label class="fl">Evento<select id="ce"><option value="0">Elegir evento…</option>${D.eventos.map(e=>`<option value="${e.n}" ${e.n===c.ev?'selected':''}>${e.n}. ${esc(e.titulo)}</option>`).join('')}</select></label>
    <div class="asr" style="align-items:start"><label class="fl">Inicio de síntomas<input type="date" id="ci" data-qd value="${c.ini}"></label><label class="fl">Captación<input type="datetime-local" id="cc" data-qd value="${c.cap}"></label></div>
@@ -3596,6 +3611,8 @@ function casoDet(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return 
    <label class="fl" style="margin-top:8px">Notas<textarea id="cn" rows="2" placeholder="Muestras enviadas, contactos, pendientes…">${esc(c.nota)}</textarea></label></div>
   <div id="cint"></div>
   ${tlSec(c)}
+  ${sec('📝','Datos para el informe <small class="opt">opcional</small>',infForm(c),'',{id:'c-inf'})}
+  <button class="btn cinfb" onclick="go('informe-${c.id}')">${ic('file',18)} Generar informe del caso</button>
   <div class="erbtn"><button class="btn ghost" id="cact">${c.act?ic('check',18)+' Cerrar caso':ic('back',18)+' Reabrir caso'}</button><button class="btn ghost" id="cdel">Eliminar</button></div>`;
   const plz=()=>{const e=D.eventos.find(x=>x.n===c.ev);const box=$('#cp');if(!box)return;
     const R=casoPlz(c);if(!R.length){box.innerHTML=vacio('clock','Falta la captación','Se requiere la fecha y hora de captación para calcular los plazos.');return}
@@ -3620,7 +3637,105 @@ function casoDet(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return 
   $('#cshr2').onclick=()=>{const e=D.eventos.find(x=>x.n===c.ev);const R=casoPlz(c);const A=casoAcc(c),hc=store.get('ck_c'+c.id,[]);
     compartir('Caso',`*Caso ${c.ref||'sin identificador'}: ${e?e.titulo:'evento sin elegir'}*\nClasificación: ${CEST.find(x=>x[0]===c.est)[1]}${c.ini?`\nInicio de síntomas: ${fd(d0(c.ini))}`:''}${c.cap?`\nCaptación: ${fdt(new Date(c.cap))}`:''}${R.length?'\n\nPlazos:\n'+R.map(r=>`${r.ok?'✅':'⬜'} ${r.l}: ${r.t.replace(/<[^>]+>/g,'')}`).join('\n'):''}${A.length?`\n\nAcciones (${hc.length} de ${A.length}):\n`+A.map((a,i)=>`${hc.includes(i)?'✅':'⬜'} ${a}`).join('\n'):''}${c.nota?'\n\nNotas: '+c.nota:''}\n_EpiGuía SV_`)};
   $('#cdel').onclick=()=>conDeshacer('Caso eliminado.',()=>{casoSave(casosL().filter(x=>x.id!==id));try{localStorage.removeItem('epiguia_ck_c'+id);localStorage.removeItem('epiguia_ck_cc'+id)}catch(e){}go('casos')});
-  integ();tlBind(c,sv)}
+  integ();tlBind(c,sv);infBind(c,sv)}
+/* ===== Informe de caso (v3.11) ===== */
+const INF_F=[['h','Persona y lugar'],['edad','Edad','text','Ej.: 34 años, 1 mes 27 días'],['sexo','Sexo','sel',['Femenino','Masculino']],['vig','ID VIGEPES','text','Si aplica'],['area','Área','sel',['Urbana','Rural']],['dir','Localidad','text','Caserío, colonia, cantón o comunidad',1],['dep','Departamento','dep'],['mun','Municipio','mun'],['dis','Distrito','dis'],['estab','Establecimiento que capta','text','Unidad de salud u hospital'],
+ ['h','Tiempo'],['fuente','Fuente de información','sel',['Vigilancia del establecimiento','Laboratorio','SIBASI o nivel regional','Aviso comunitario o rumor','Otra']],['notif','Fecha de notificación','date'],['inv','Inicio de la investigación','date'],
+ ['h','Clínica'],['clin','Cuadro clínico','area','Signos y síntomas principales y diagnóstico',1],['trat','Tratamiento','area','Medicamentos, dosis y fecha de inicio',1],['evol','Evolución','text','Estable, grave, hospitalizado, recuperado o fallecido',1],
+ ['h','Laboratorio'],['mtipo','Tipo de muestra','text','Ej.: hisopado nasofaríngeo'],['mprueba','Prueba','text','Ej.: RT-PCR'],['mtoma','Fecha de toma','date'],['menvio','Fecha de envío','date'],['mlab','Laboratorio receptor','text','Ej.: LNSP',1],['lab','Resultado','text','Resultado o «pendiente»',1],
+ ['h','Antecedentes y contactos'],['vac','Antecedente vacunal','text','Dosis y fechas, o «Sin dato»',1],['viaje','Viaje o exposición','text','Lugar y fechas, o «Ninguno»',1],['cont','Contactos','area','Número, vínculo y seguimiento',1],
+ ['h','Cierre'],['concl','Conclusión y recomendaciones','area','Agente probable, mecanismo, medidas y pendientes',1],['por','Responsable del informe','text','Nombre y cargo',1]];
+function infLug(I){const C=D.pob.censo;const dep=I.dep&&C.d[I.dep],mun=dep&&I.mun&&dep.u[I.mun],dis=mun&&I.dis&&mun.x&&mun.x[I.dis];return {dep,mun,dis}}
+function infForm(c){const I=c.inf||{};const C=D.pob.censo;const {dep,mun}=infLug(I);
+  const opt=(k,L)=>L.map(([v,n])=>`<option value="${esc(v)}" ${I[k]===v?'selected':''}>${esc(n)}</option>`).join('');
+  const f=([k,l,t,ph,w])=>{if(k==='h')return `<div class="cinfh">${l}</div>`;const v=esc(I[k]||'');let x;
+    if(t==='sel')x=`<select data-i="${k}"><option value="">Sin dato</option>${opt(k,ph.map(o=>[o,o]))}</select>`;
+    else if(t==='dep')x=`<select data-i="${k}"><option value="">Sin dato</option>${opt(k,Object.entries(C.d).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([d,o])=>[d,o.n]))}</select>`;
+    else if(t==='mun')x=`<select data-i="${k}" ${dep?'':'disabled'}><option value="">${dep?'Sin dato':'Elegir departamento'}</option>${dep?opt(k,Object.entries(dep.u).map(([m,o])=>[m,o.n])):''}</select>`;
+    else if(t==='dis')x=`<select data-i="${k}" ${mun&&mun.x?'':'disabled'}><option value="">${mun?'Sin dato':'Elegir municipio'}</option>${mun&&mun.x?opt(k,Object.entries(mun.x).map(([m,o])=>[m,o.n])):''}</select>`;
+    else if(t==='date')x=`<input type="date" data-i="${k}" value="${v}">`;
+    else if(t==='area')x=`<textarea data-i="${k}" rows="2" placeholder="${ph}">${v}</textarea>`;
+    else x=`<input type="text" data-i="${k}" value="${v}" placeholder="${ph}">`;
+    return `<label class="fl${w?' cw':''}">${l}${x}</label>`};
+  return `<p class="note" style="margin-top:0">Todo es opcional y se guarda solo en este dispositivo. El informe sigue el orden de los formatos de brote del MINSAL: datos generales, resumen, línea de tiempo, clínica, laboratorio, acciones y conclusión.</p><div class="cinfg">${INF_F.map(f).join('')}</div>`}
+function infBind(c,sv){const box=$('#c-inf');if(!box)return;
+  box.querySelectorAll('[data-i]').forEach(x=>{x.oninput=x.onchange=()=>{const k=x.dataset.i;c.inf=Object.assign({},c.inf,{[k]:x.value});
+    if(k==='dep'||k==='mun'){if(k==='dep')delete c.inf.mun;delete c.inf.dis;sv();const ab=box.querySelector('.ab');ab.innerHTML=infForm(c);infBind(c,sv);const n=box.querySelector(`[data-i="${k==='dep'?'mun':'dis'}"]`);if(n)n.focus();return}sv()}})}
+const dmy=d=>fd(d).slice(4),dmyh=d=>fdt(d).slice(4);
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function infModel(c){const e=D.eventos.find(x=>x.n===c.ev);const I=c.inf||{};const dp=e&&D.deep[e.n];const {dep,mun,dis}=infLug(I);
+  const B=[];const H=x=>B.push({t:'h',x});const L=rows=>{rows=rows.filter(r=>r[1]);if(rows.length)B.push({t:'dl',rows})};const cl=CEST.find(x=>x[0]===c.est)[1];
+  const dd=v=>v?dmy(d0(v)):'';const ref0=c.cap?new Date(c.cap):new Date();
+  const tit=`Informe de caso de ${e?e.titulo.toLowerCase():'evento sin elegir'}`+(I.dir?` en ${I.dir}`:'')+(dis?`, distrito de ${dis.n}`:'')+(mun?`, municipio de ${mun.n}`:'')+(dep?`, departamento de ${dep.n}`:'')+`, ${MESL[ref0.getMonth()]} de ${ref0.getFullYear()}`;
+  H('Datos generales');
+  L([['Identificación',c.ref||'Sin identificador'],['Edad',I.edad],['Sexo',I.sexo],['ID VIGEPES',I.vig],['Localidad',[I.dir,dis&&dis.n,mun&&mun.n,dep&&dep.n].filter(Boolean).join(', ')+(I.area?` (área ${I.area.toLowerCase()})`:'')],['Establecimiento',I.estab],
+    ['Evento',e&&`${e.titulo} (CIE-10 ${D.cie[e.n]||'sin código'}), notificación ${tipoN(e).toLowerCase().replace(' · ',' ')}`],['Clasificación',cl],
+    ['Fecha de inicio de síntomas',dd(c.ini)],['Fecha y hora de detección',c.cap&&dmyh(new Date(c.cap))],['Fuente de información',I.fuente],['Fecha de notificación',dd(I.notif)],['Inicio de la investigación',dd(I.inv)]]);
+  /* resumen: una o dos frases */
+  const per=['Paciente'+(I.edad?' de '+I.edad:''),I.sexo&&'sexo '+I.sexo.toLowerCase(),(mun||dep)&&'de '+[mun&&mun.n,dep&&dep.n].filter(Boolean).join(', ')].filter(Boolean).join(', ');
+  const t2=[c.ini&&`con inicio de síntomas el ${dd(c.ini)}`,c.cap&&`captado el ${dmy(new Date(c.cap))}${I.estab?' en '+I.estab:''}`].filter(Boolean).join(' y ');
+  let res=`${per}${t2?', '+t2:''}.`;if(e)res+=` Caso ${cl.toLowerCase()} de ${e.titulo.toLowerCase()}${I.lab?`; laboratorio: ${I.lab.replace(/\.$/,'').replace(/^./,m=>m.toLowerCase())}`:''}${I.evol?`; evolución: ${I.evol.replace(/\.$/,'').toLowerCase()}`:''}.`;
+  H('Resumen');B.push({t:'p',x:res});
+  /* línea de tiempo: imagen de la app y lista de hitos */
+  let svg=null;try{svg=tlSVG(c)}catch(_){}
+  let cr=[];try{cr=tlTexto(c).split('\n').filter(l=>/^•/.test(l)).map(l=>l.replace(/^•\s*/,''))}catch(_){}
+  if(!cr.length)cr=[c.ini&&`${dd(c.ini)}: Inicio de síntomas`,c.cap&&`${dmyh(new Date(c.cap))}: Captación del caso`].filter(Boolean);
+  if(I.notif&&!cr.some(l=>/notific/i.test(l))){const nd=dd(I.notif);const k=cr.findIndex(l=>l.startsWith(nd)&&/Captación del caso/.test(l));if(k>=0)cr[k]=cr[k].replace('Captación del caso','Captación y notificación del caso');else cr.push(`${nd}: Notificación`)}
+  const fk=l=>{const m=l.match(/^(\d\d)\/(\d\d)\/(\d{4})(?: (\d\d):(\d\d))?/);return m?`${m[3]}${m[2]}${m[1]}${m[4]||'99'}${m[5]||'99'}`:'9'};cr.sort((a,b)=>fk(a).localeCompare(fk(b)));
+  if(svg||cr.length){H('Línea de tiempo');if(svg)B.push({t:'img',svg});if(cr.length)B.push({t:'ul',items:cr})}
+  if(I.clin||I.trat||I.evol){H('Caracterización clínica');L([['Cuadro clínico',I.clin],['Tratamiento',I.trat],['Evolución',I.evol]])}
+  if(I.mtipo||I.mprueba||I.mtoma||I.menvio||I.mlab||I.lab){H('Laboratorio');L([['Tipo de muestra',I.mtipo],['Prueba',I.mprueba],['Fecha de toma',dd(I.mtoma)],['Fecha de envío',dd(I.menvio)],['Laboratorio receptor',I.mlab],['Resultado',I.lab]])}
+  if(I.vac||I.viaje||I.cont){H('Antecedentes y contactos');L([['Vacunación',I.vac],['Viaje o exposición',I.viaje],['Contactos',I.cont]])}
+  /* solo lo que sí se hizo: plazos marcados y acciones marcadas en la ficha del caso */
+  const A=casoAcc(c),hc=store.get('ck_c'+c.id,[]);let si=casoPlz(c).filter(r=>r.ok).map(r=>r.l).concat(A.filter((_,i)=>hc.includes(i)));
+  if(dp&&dp.confirmado&&c.est==='con'){const hc2=store.get('ck_cc'+c.id,[]);si=si.concat(dp.confirmado.filter((_,i)=>hc2.includes(i)))}
+  si=si.map(t=>t.replace(/\s*\([^)]*\)\.?$/,'').replace(/\.$/,''));
+  if(si.length){H('Acciones de control realizadas');B.push({t:'ul',items:si})}
+  if(I.concl||c.nota){H('Conclusión y recomendaciones');if(I.concl)B.push({t:'p',x:I.concl});if(c.nota)B.push({t:'p',x:'Observaciones: '+c.nota})}
+  const src=e?(dp&&!dp.solo_vig?`Lineamiento específico (${yr(dp.fuente)}) y VIGEPES 2024`:'VIGEPES 2024'):'';
+  return {tit,ref:c.ref||'Sin identificador',gen:dmyh(new Date()),por:I.por||'',src,B}}
+function infHTML(M){const br=s=>esc(s).replace(/\n/g,'<br>');
+  return `<article class="infp"><h2>${esc(M.tit)}</h2>
+  ${M.B.map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='p'?`<p>${br(b.x)}</p>`:b.t==='ul'?`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:b.t==='img'?`<div class="infimg">${b.svg}</div>`:`<ul class="infdl">${b.rows.map(([k,v])=>`<li><b>${esc(k)}:</b> ${br(v)}</li>`).join('')}</ul>`).join('')}
+  <h3>Responsable del informe</h3><ul class="infdl"><li><b>Elaborado por:</b> ${esc(M.por||'—')}</li><li><b>Fecha del informe:</b> ${M.gen}</li></ul>
+  <div class="inff">${M.src?`Fuente de plazos y acciones: ${esc(M.src)}. `:''}Estructura basada en los formatos de informe de brote del MINSAL (2025). Generado con EpiGuía SV, herramienta de consulta no oficial.</div></article>`}
+function infTexto(M){return `*${M.tit}*\n`+M.B.filter(b=>b.t!=='img').map(b=>b.t==='h'?`\n*${b.x}*`:b.t==='p'?b.x:b.t==='ul'?b.items.map(x=>'• '+x).join('\n'):b.rows.map(([k,v])=>`${k}: ${v}`).join('\n')).join('\n')+`\n\n*Responsable del informe*\nElaborado por: ${M.por||'—'}\nFecha del informe: ${M.gen}\n_EpiGuía SV_`}
+async function svgPNG(svg,k=2){const m=svg.match(/width="(\d+(?:\.\d+)?)" height="(\d+(?:\.\d+)?)"/);if(!m)return null;const w=+m[1],h=+m[2];
+  const img=new Image();const ok=await new Promise(r=>{img.onload=()=>r(1);img.onerror=()=>r(0);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});if(!ok)return null;
+  const cv=document.createElement('canvas');cv.width=w*k;cv.height=h*k;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.scale(k,k);g.drawImage(img,0,0);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return null;return {bytes:new Uint8Array(await blob.arrayBuffer()),w,h}}
+async function infDOCX(M){const x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const rr=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}${o.s?`<w:sz w:val="${o.s}"/><w:szCs w:val="${o.s}"/>`:''}</w:rPr>${String(t).split('\n').map((l,i)=>(i?'<w:br/>':'')+`<w:t xml:space="preserve">${x(l)}</w:t>`).join('')}</w:r>`;
+  const par=(runs,o={},pp='')=>`<w:p><w:pPr>${pp}<w:spacing w:before="${o.bf||0}" w:after="${o.af==null?80:o.af}"/></w:pPr>${runs}</w:p>`;
+  const bul='<w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs><w:ind w:left="360" w:hanging="360"/>';
+  const media=[];const body=[par(rr(M.tit,{b:1,s:24}),{af:240},'<w:jc w:val="center"/>')];
+  const H=t=>body.push(par(rr(t.toUpperCase(),{b:1,s:20}),{bf:200,af:80},'<w:keepNext/>'));
+  for(const b of M.B){if(b.t==='h')H(b.x);
+    else if(b.t==='p')body.push(par(rr(b.x)));
+    else if(b.t==='ul')b.items.forEach(t=>body.push(par(rr('•\t'+t),{af:40},bul)));
+    else if(b.t==='dl')b.rows.forEach(([k,v])=>body.push(par(rr(k+': ',{b:1})+rr(v),{af:40})));
+    else if(b.t==='img'){const p=await svgPNG(b.svg).catch(()=>null);if(!p)continue;const n=media.length+1;media.push(p.bytes);
+      const maxW=6.6*914400,cx=Math.min(maxW,Math.round(p.w*9525)),cy=Math.round(cx*p.h/p.w);
+      body.push(`<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Linea de tiempo ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="tl${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIm${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`)}}
+  H('Responsable del informe');body.push(par(rr('Elaborado por: ',{b:1})+rr(M.por||'—'),{af:40}),par(rr('Fecha del informe: ',{b:1})+rr(M.gen),{af:40}));
+  body.push(par(rr(`${M.src?`Fuente de plazos y acciones: ${M.src}. `:''}Estructura basada en los formatos de informe de brote del MINSAL (2025). Generado con EpiGuía SV, herramienta de consulta no oficial.`,{s:16,c:'666666'}),{bf:240}));
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+  return zipStore([
+   ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+   ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+   ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${media.map((_,i)=>`<Relationship Id="rIm${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/tl${i+1}.png"/>`).join('')}</Relationships>`],
+   ['word/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="222222"/><w:lang w:val="es-SV"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
+   ...media.map((m,i)=>[`word/media/tl${i+1}.png`,m]),
+   ['word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+function casoInforme(id){const c=casosL().find(x=>x.id===id);if(!c)return casos();const M=infModel(c);
+  const fn=`Informe_caso_${(c.ref||'sin_id').replace(/[^\wÁÉÍÓÚÑáéíóúñ.-]+/g,'_')}_${iso(new Date())}`;
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso-${c.id}')">${ic('back',18)} Caso</button><div class="phr"><div class="title">Informe del caso</div></div><p class="note">Se arma con lo guardado en el caso. Para cambiar algo, volver al caso y editar sus datos, su línea de tiempo o «Datos para el informe».</p></div>
+   <div class="infbar noprint"><button class="btn" id="infpdf">${ic('print',18)} Imprimir o guardar PDF</button><button class="btn ghost" id="infdoc">${ic('file',18)} Descargar Word</button><button class="btn ghost" id="inftx">${ic('share',18)} Compartir texto</button><span class="note" id="infm" role="status"></span></div>
+   ${infHTML(M)}`;
+  $('#infpdf').onclick=()=>imprimir();
+  $('#infdoc').onclick=async()=>{$('#infm').textContent='Armando el archivo…';let d;try{d=await infDOCX(M)}catch(e){$('#infm').textContent='No se pudo armar el archivo de Word.';return}
+    const ok=await descargar(fn+'.docx',d,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');$('#infm').textContent=ok?'Archivo de Word descargado.':'No se pudo descargar. Probar «Imprimir o guardar PDF».'};
+  $('#inftx').onclick=()=>compartir('Informe de caso',infTexto(M))}
 function flashG(){const g=$('#gsv');if(!g)return;g.classList.add('on');clearTimeout(g._h);g._h=setTimeout(()=>g.classList.remove('on'),1200)}
 
 /* ===== Respaldo de datos ===== */
@@ -3647,8 +3762,9 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.10';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
+const APPV='3.11';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
+ ['3.11','20/12/2026',['Informe de caso: en cada caso en seguimiento, «Generar informe del caso» arma un informe corto con la estructura de los formatos de brote del MINSAL: datos generales en lista, resumen, la imagen de la línea de tiempo con sus hitos, clínica, laboratorio, acciones realizadas, conclusión y responsable.','El informe se imprime o guarda en PDF, se descarga en Word (.docx) para editarlo, o se comparte como texto.','Nueva sección opcional «Datos para el informe» en el caso: persona y lugar (con departamento, municipio y distrito), fechas de notificación e investigación, fuente de información, clínica, tratamiento, evolución, muestra y resultado, antecedentes, contactos y conclusión. Todo se guarda solo en el dispositivo.']],
  ['3.10','20/12/2026',['Inicio en computadora: la búsqueda, los accesos rápidos, la semana epidemiológica y los eventos por grupo van en la columna principal, y las alertas internacionales quedan fijas en una columna al lado, con su propio desplazamiento.','Primeros pasos con atajos a buscar un evento, dar seguimiento a un caso, investigar un brote y el manual.','Investigación (tabla 2×2): campos y selector con el mismo estilo que el resto de la app, la tabla ya no se sale de la pantalla en el teléfono y el resultado ocupa toda su columna.','«Ante un caso» en computadora: tarjetas en 3 columnas, sin textos cortados.','Teclado: las filas y tarjetas se pueden abrir con Tab y Enter.']],
  ['3.9.2','18/12/2026',['El Excel de la línea de tiempo se arma como las líneas hechas a mano: recuadros con borde para cada hito, flechas hacia su fecha y llaves para los periodos, todo movible y editable en Excel.','Los hitos del mismo día van juntos en un recuadro, cada uno con su fecha.','El eje respeta la escala elegida (cada día, cada 2, 3, 5 o 7 días, semana epidemiológica o mes).']],
  ['3.9.1','18/12/2026',['Línea de tiempo del caso: nuevo botón «Descargar Excel», con la línea dibujada en celdas (año, días o semanas epidemiológicas, mes, hitos arriba y abajo, periodos con llave) y una hoja de datos, para editarla a mano.','La línea de tiempo se ve siempre con fondo blanco, en tema claro u oscuro.','En el celular, el menú se desplaza sin mover la página de atrás.']],
@@ -4107,7 +4223,7 @@ const GSKIP=new Set(['VIGEPES','MINSAL','SE']);
 let GRX=null;
 function glosMark(){if(!GRX){const ks=Object.keys(D.glos).filter(k=>!GSKIP.has(k)).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[-]/g,'\\-'));GRX=new RegExp('(?<![\\wÁÉÍÓÚÑáéíóúñ-])('+ks.join('|')+')(?![\\wÁÉÍÓÚÑáéíóúñ-])','g')}
   const app=$('#app');if(!app||location.hash==='#glosario')return;
-  const seen=new Map();const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('a,button,input,textarea,select,.chip,.row,.abx,.title,script,style,.lst,.segc,.escb,.shint'))return NodeFilter.FILTER_REJECT;GRX.lastIndex=0;return GRX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const seen=new Map();const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('a,button,input,textarea,select,.chip,.row,.abx,.title,script,style,.lst,.segc,.escb,.shint,.infp'))return NodeFilter.FILTER_REJECT;GRX.lastIndex=0;return GRX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(n=>{const box=n.parentElement.closest('details,.card,.dc,.tb,.sum,.kgrid,.pendbox')||app;if(!seen.has(box))seen.set(box,new Set());const S=seen.get(box);
     const s=n.nodeValue;let last=0,frag=document.createDocumentFragment(),m,changed=false;GRX.lastIndex=0;
@@ -4471,7 +4587,7 @@ function route(){
   const h=location.hash.slice(1)||'inicio';
   const opsM=k=>store.get('opsm_'+k,'uno');
   const tab=(h.startsWith('comparar')||h.startsWith('ev-')||h.startsWith('grupo-')||h==='buscar'||h==='favoritos'||h==='eventos')?'eventos':
-    (h==='caso'||h==='casos'||h.startsWith('caso-')||h==='muestras'||h==='asistente'||h.startsWith('calc-plazos')||((h==='calc-sarampion'||h==='calc-rubeola')&&opsM(h.slice(5))==='uno')||h==='calc')?'caso':
+    (h==='caso'||h==='casos'||h.startsWith('caso-')||h.startsWith('informe-')||h==='muestras'||h==='asistente'||h.startsWith('calc-plazos')||((h==='calc-sarampion'||h==='calc-rubeola')&&opsM(h.slice(5))==='uno')||h==='calc')?'caso':
     (h==='brotes'||h==='tasas'||h==='invest'||h==='curva'||h.startsWith('brote-')||h==='calc-sarampion'||h==='calc-rubeola')?'brotes':
     (h.startsWith('form')||h.startsWith('cen')||h==='glosario'||h==='vacunas'||h==='respaldo'||h==='acerca'||h==='rsi'||h==='iaas'||h==='iaasmp'||h==='iaasvent'||h==='comentarios'||h==='compartir')?'mas':h==='miasis'?'eventos':h==='tema'?'tema':'inicio';
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.classList.contains('nsub')?(h===b.dataset.v||(b.dataset.v==='formularios'&&h.startsWith('form'))||(b.dataset.v==='centinela'&&h.startsWith('cen'))):b.dataset.v===tab));
@@ -4487,6 +4603,7 @@ function route(){
   if(h.startsWith('brote-')){const q=h.slice(6).split('-');return broteGen(+q[0],q[1])}
   if(h==='tema') return tema();
   if(h==='casos') return casos();
+  if(h.startsWith('informe-')) return casoInforme(h.slice(8));
   if(h.startsWith('caso-')) return casoDet(h.slice(5));
   if(h==='respaldo') return respaldo();
   if(h==='vacunas') return vacunas();
@@ -5334,7 +5451,7 @@ async function tlPNG(c,msg){const svg=tlSVG(c);if(!svg){msg('Agregar al menos un
 function zipStore(files){const enc=new TextEncoder();let T=zipStore.t;if(!T){T=zipStore.t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}}
   const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
   const parts=[],cen=[];let off=0;const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
-  for(const [name,txt] of files){const nm=enc.encode(name),d=enc.encode(txt),cr=crc(d);
+  for(const [name,txt] of files){const nm=enc.encode(name),d=typeof txt==='string'?enc.encode(txt):txt,cr=crc(d);
     const h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(cr),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0)]);
     parts.push(h,nm,d);cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(cr),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);off+=h.length+nm.length+d.length}
   const cs=cen.reduce((s,p)=>s+p.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
