@@ -888,21 +888,16 @@ html{color-scheme:light}html.dk{color-scheme:dark}[hidden]:not([hidden=until-fou
 .acc small.opt{font-weight:400;color:var(--mut);font-size:var(--f2);margin-left:4px}
 .cinfb{width:100%;margin:14px 0 4px;justify-content:center}
 .infbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.infbar .note{margin:0}
-.infp{background:#fff;color:#222;border:1px solid var(--line);border-radius:var(--rc);box-shadow:var(--sh2);padding:28px 30px;max-width:820px;font-size:14px;line-height:1.5}
 .cinfh{grid-column:1/-1;font-size:var(--f2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--pri);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}.cinfh:first-child{border:0;margin-top:0;padding-top:0}
-.infp .infimg{overflow-x:auto;margin:6px 0 10px;border:1px solid #E1D9D1;border-radius:6px}.infp .infimg svg{display:block;max-width:100%;height:auto}
-.infp ul.infdl{list-style:none;padding-left:0}.infp ul.infdl li{margin:3px 0}
-.infp .infl{font-size:14.5px;margin:10px 0 4px;padding:10px 12px;background:#F8F3EF;border-left:3px solid #D9A07E;border-radius:4px}
-.infp .infk{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8E5A3C}
-.infp h2{margin:2px 0 6px;font-size:21px;line-height:1.25}.infp .infs{color:#6B6762;font-size:13px;margin-bottom:8px}
-.infp h3{font-size:16px;color:#8E5A3C;margin:20px 0 8px;padding-bottom:3px;border-bottom:1.5px solid #D9A07E;break-after:avoid}
-.infp h4{font-size:14px;margin:10px 0 4px;break-after:avoid}
-.infp table{width:100%;border-collapse:collapse;font-size:13.5px}.infp th,.infp td{border:1px solid #E1D9D1;padding:6px 9px;vertical-align:top;text-align:left}
-.infp th{width:32%;background:#F6EFEA;font-weight:600}.infp tr{break-inside:avoid}
-.infp ul{margin:4px 0 8px;padding-left:20px}.infp li{margin:2px 0}.infp p{margin:4px 0 8px}
-.infp .inff{margin-top:22px;padding-top:8px;border-top:1px solid #E1D9D1;color:#6B6762;font-size:11.5px;font-style:italic}
-@media (max-width:600px){.cinfg{grid-template-columns:1fr}.infp{padding:18px 16px}.infp h2{font-size:18px;line-height:1.3}.infp th{width:40%}.infbar .btn{flex:1 1 auto}}
-@media print{.infbar,.phd:has(+.infbar),.cinfb{display:none!important}.infp{border:0;box-shadow:none;padding:0;max-width:none}}
+.infp{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--r2);padding:32px 36px;max-width:780px;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.infp h2{font:700 17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;margin:0 0 18px}
+.infp h3{font:700 13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.4px;margin:18px 0 6px;color:#111}
+.infp p{margin:4px 0 8px}.infp ul{margin:4px 0 8px;padding-left:18px}.infp li{margin:2px 0}
+.infp ul.infdl{list-style:none;padding-left:0}.infp ul.infdl li{margin:1px 0}.infp ul.infdl b{font-weight:700}
+.infp .infimg{overflow-x:auto;margin:6px 0 8px}.infp .infimg svg{display:block;max-width:100%;height:auto}
+.infp .inff{margin-top:22px;color:#666;font-size:11px}
+@media (max-width:600px){.cinfg{grid-template-columns:1fr}.infp{padding:20px 16px;font-size:13.5px}.infp h2{font-size:15.5px}.infbar .btn{flex:1 1 auto}}
+@media print{.infbar,.phd:has(+.infbar),.cinfb{display:none!important}.infp{border:0;padding:0;max-width:none}}
 </style>
 </head>
 <body>
@@ -3700,7 +3695,7 @@ function infModel(c){const e=D.eventos.find(x=>x.n===c.ev);const I=c.inf||{};con
   const src=e?(dp&&!dp.solo_vig?`Lineamiento específico (${yr(dp.fuente)}) y VIGEPES 2024`:'VIGEPES 2024'):'';
   return {tit,ref:c.ref||'Sin identificador',gen:dmyh(new Date()),por:I.por||'',src,B}}
 function infHTML(M){const br=s=>esc(s).replace(/\n/g,'<br>');
-  return `<article class="infp"><div class="infk">Informe de caso</div><h2>${esc(M.tit)}</h2>
+  return `<article class="infp"><h2>${esc(M.tit)}</h2>
   ${M.B.map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='p'?`<p>${br(b.x)}</p>`:b.t==='ul'?`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:b.t==='img'?`<div class="infimg">${b.svg}</div>`:`<ul class="infdl">${b.rows.map(([k,v])=>`<li><b>${esc(k)}:</b> ${br(v)}</li>`).join('')}</ul>`).join('')}
   <h3>Responsable del informe</h3><ul class="infdl"><li><b>Elaborado por:</b> ${esc(M.por||'—')}</li><li><b>Fecha del informe:</b> ${M.gen}</li></ul>
   <div class="inff">${M.src?`Fuente de plazos y acciones: ${esc(M.src)}. `:''}Estructura basada en los formatos de informe de brote del MINSAL (2025). Generado con EpiGuía SV, herramienta de consulta no oficial.</div></article>`}
@@ -3713,8 +3708,8 @@ async function infDOCX(M){const x=s=>String(s).replace(/&/g,'&amp;').replace(/</
   const rr=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}${o.s?`<w:sz w:val="${o.s}"/><w:szCs w:val="${o.s}"/>`:''}</w:rPr>${String(t).split('\n').map((l,i)=>(i?'<w:br/>':'')+`<w:t xml:space="preserve">${x(l)}</w:t>`).join('')}</w:r>`;
   const par=(runs,o={},pp='')=>`<w:p><w:pPr>${pp}<w:spacing w:before="${o.bf||0}" w:after="${o.af==null?80:o.af}"/></w:pPr>${runs}</w:p>`;
   const bul='<w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs><w:ind w:left="360" w:hanging="360"/>';
-  const media=[];const body=[par(rr('INFORME DE CASO',{b:1,s:18,c:'8E5A3C'}),{af:40}),par(rr(M.tit,{b:1,s:28}),{af:160})];
-  const H=t=>body.push(par(rr(t,{b:1,s:24,c:'8E5A3C'}),{bf:220,af:100},'<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="D9A07E"/></w:pBdr>'));
+  const media=[];const body=[par(rr(M.tit,{b:1,s:24}),{af:240},'<w:jc w:val="center"/>')];
+  const H=t=>body.push(par(rr(t.toUpperCase(),{b:1,s:20}),{bf:200,af:80},'<w:keepNext/>'));
   for(const b of M.B){if(b.t==='h')H(b.x);
     else if(b.t==='p')body.push(par(rr(b.x)));
     else if(b.t==='ul')b.items.forEach(t=>body.push(par(rr('•\t'+t),{af:40},bul)));
@@ -3723,7 +3718,7 @@ async function infDOCX(M){const x=s=>String(s).replace(/&/g,'&amp;').replace(/</
       const maxW=6.6*914400,cx=Math.min(maxW,Math.round(p.w*9525)),cy=Math.round(cx*p.h/p.w);
       body.push(`<w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Linea de tiempo ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="tl${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIm${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`)}}
   H('Responsable del informe');body.push(par(rr('Elaborado por: ',{b:1})+rr(M.por||'—'),{af:40}),par(rr('Fecha del informe: ',{b:1})+rr(M.gen),{af:40}));
-  body.push(par(rr(`${M.src?`Fuente de plazos y acciones: ${M.src}. `:''}Estructura basada en los formatos de informe de brote del MINSAL (2025). Generado con EpiGuía SV, herramienta de consulta no oficial.`,{s:16,c:'6B6762',i:1}),{bf:240}));
+  body.push(par(rr(`${M.src?`Fuente de plazos y acciones: ${M.src}. `:''}Estructura basada en los formatos de informe de brote del MINSAL (2025). Generado con EpiGuía SV, herramienta de consulta no oficial.`,{s:16,c:'666666'}),{bf:240}));
   const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
   return zipStore([
    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
