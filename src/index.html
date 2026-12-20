@@ -894,14 +894,14 @@ html{color-scheme:light}html.dk{color-scheme:dark}[hidden]:not([hidden=until-fou
 .infp ul.infdl{list-style:none;padding-left:0}.infp ul.infdl li{margin:3px 0}
 .infp .infl{font-size:14.5px;margin:10px 0 4px;padding:10px 12px;background:#F8F3EF;border-left:3px solid #D9A07E;border-radius:4px}
 .infp .infk{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8E5A3C}
-.infp h2{margin:2px 0 2px;font-size:24px;line-height:1.2}.infp .infs{color:#6B6762;font-size:13px;margin-bottom:8px}
+.infp h2{margin:2px 0 6px;font-size:21px;line-height:1.25}.infp .infs{color:#6B6762;font-size:13px;margin-bottom:8px}
 .infp h3{font-size:16px;color:#8E5A3C;margin:20px 0 8px;padding-bottom:3px;border-bottom:1.5px solid #D9A07E;break-after:avoid}
 .infp h4{font-size:14px;margin:10px 0 4px;break-after:avoid}
 .infp table{width:100%;border-collapse:collapse;font-size:13.5px}.infp th,.infp td{border:1px solid #E1D9D1;padding:6px 9px;vertical-align:top;text-align:left}
 .infp th{width:32%;background:#F6EFEA;font-weight:600}.infp tr{break-inside:avoid}
 .infp ul{margin:4px 0 8px;padding-left:20px}.infp li{margin:2px 0}.infp p{margin:4px 0 8px}
 .infp .inff{margin-top:22px;padding-top:8px;border-top:1px solid #E1D9D1;color:#6B6762;font-size:11.5px;font-style:italic}
-@media (max-width:600px){.cinfg{grid-template-columns:1fr}.infp{padding:18px 16px}.infp th{width:40%}.infbar .btn{flex:1 1 auto}}
+@media (max-width:600px){.cinfg{grid-template-columns:1fr}.infp{padding:18px 16px}.infp h2{font-size:18px;line-height:1.3}.infp th{width:40%}.infbar .btn{flex:1 1 auto}}
 @media print{.infbar,.phd:has(+.infbar),.cinfb{display:none!important}.infp{border:0;box-shadow:none;padding:0;max-width:none}}
 </style>
 </head>
@@ -3691,12 +3691,11 @@ function infModel(c){const e=D.eventos.find(x=>x.n===c.ev);const I=c.inf||{};con
   if(I.clin||I.trat||I.evol){H('Caracterización clínica');L([['Cuadro clínico',I.clin],['Tratamiento',I.trat],['Evolución',I.evol]])}
   if(I.mtipo||I.mprueba||I.mtoma||I.menvio||I.mlab||I.lab){H('Laboratorio');L([['Tipo de muestra',I.mtipo],['Prueba',I.mprueba],['Fecha de toma',dd(I.mtoma)],['Fecha de envío',dd(I.menvio)],['Laboratorio receptor',I.mlab],['Resultado',I.lab]])}
   if(I.vac||I.viaje||I.cont){H('Antecedentes y contactos');L([['Vacunación',I.vac],['Viaje o exposición',I.viaje],['Contactos',I.cont]])}
-  const A=casoAcc(c),hc=store.get('ck_c'+c.id,[]);let si=A.filter((_,i)=>hc.includes(i)),no=A.filter((_,i)=>!hc.includes(i));
-  if(dp&&dp.confirmado&&c.est==='con'){const hc2=store.get('ck_cc'+c.id,[]);si=si.concat(dp.confirmado.filter((_,i)=>hc2.includes(i)));no=no.concat(dp.confirmado.filter((_,i)=>!hc2.includes(i)))}
-  const R=casoPlz(c);const pz=R.filter(r=>!r.ok&&r.f.getTime()<8e15).map(r=>`${r.l}: ${r.f<new Date()?'venció':'vence'} el ${dmyh(r.f)}`);
-  si=R.filter(r=>r.ok).map(r=>r.l).concat(si);
+  /* solo lo que sí se hizo: plazos marcados y acciones marcadas en la ficha del caso */
+  const A=casoAcc(c),hc=store.get('ck_c'+c.id,[]);let si=casoPlz(c).filter(r=>r.ok).map(r=>r.l).concat(A.filter((_,i)=>hc.includes(i)));
+  if(dp&&dp.confirmado&&c.est==='con'){const hc2=store.get('ck_cc'+c.id,[]);si=si.concat(dp.confirmado.filter((_,i)=>hc2.includes(i)))}
+  si=si.map(t=>t.replace(/\s*\([^)]*\)\.?$/,'').replace(/\.$/,''));
   if(si.length){H('Acciones de control realizadas');B.push({t:'ul',items:si})}
-  const pe=pz.concat(no);if(pe.length){H('Acciones de control a realizar');B.push({t:'ul',items:pe})}
   if(I.concl||c.nota){H('Conclusión y recomendaciones');if(I.concl)B.push({t:'p',x:I.concl});if(c.nota)B.push({t:'p',x:'Observaciones: '+c.nota})}
   const src=e?(dp&&!dp.solo_vig?`Lineamiento específico (${yr(dp.fuente)}) y VIGEPES 2024`:'VIGEPES 2024'):'';
   return {tit,ref:c.ref||'Sin identificador',gen:dmyh(new Date()),por:I.por||'',src,B}}
@@ -3770,7 +3769,7 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
 /* ===== Novedades ===== */
 const APPV='3.11';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
- ['3.11','20/12/2026',['Informe de caso: en cada caso en seguimiento, «Generar informe del caso» arma un informe corto con la estructura de los formatos de brote del MINSAL: datos generales en lista, resumen, la imagen de la línea de tiempo con sus hitos, clínica, laboratorio, acciones realizadas y a realizar, conclusión y responsable.','El informe se imprime o guarda en PDF, se descarga en Word (.docx) para editarlo, o se comparte como texto.','Nueva sección opcional «Datos para el informe» en el caso: persona y lugar (con departamento, municipio y distrito), fechas de notificación e investigación, fuente de información, clínica, tratamiento, evolución, muestra y resultado, antecedentes, contactos y conclusión. Todo se guarda solo en el dispositivo.']],
+ ['3.11','20/12/2026',['Informe de caso: en cada caso en seguimiento, «Generar informe del caso» arma un informe corto con la estructura de los formatos de brote del MINSAL: datos generales en lista, resumen, la imagen de la línea de tiempo con sus hitos, clínica, laboratorio, acciones realizadas, conclusión y responsable.','El informe se imprime o guarda en PDF, se descarga en Word (.docx) para editarlo, o se comparte como texto.','Nueva sección opcional «Datos para el informe» en el caso: persona y lugar (con departamento, municipio y distrito), fechas de notificación e investigación, fuente de información, clínica, tratamiento, evolución, muestra y resultado, antecedentes, contactos y conclusión. Todo se guarda solo en el dispositivo.']],
  ['3.10','20/12/2026',['Inicio en computadora: la búsqueda, los accesos rápidos, la semana epidemiológica y los eventos por grupo van en la columna principal, y las alertas internacionales quedan fijas en una columna al lado, con su propio desplazamiento.','Primeros pasos con atajos a buscar un evento, dar seguimiento a un caso, investigar un brote y el manual.','Investigación (tabla 2×2): campos y selector con el mismo estilo que el resto de la app, la tabla ya no se sale de la pantalla en el teléfono y el resultado ocupa toda su columna.','«Ante un caso» en computadora: tarjetas en 3 columnas, sin textos cortados.','Teclado: las filas y tarjetas se pueden abrir con Tab y Enter.']],
  ['3.9.2','18/12/2026',['El Excel de la línea de tiempo se arma como las líneas hechas a mano: recuadros con borde para cada hito, flechas hacia su fecha y llaves para los periodos, todo movible y editable en Excel.','Los hitos del mismo día van juntos en un recuadro, cada uno con su fecha.','El eje respeta la escala elegida (cada día, cada 2, 3, 5 o 7 días, semana epidemiológica o mes).']],
  ['3.9.1','18/12/2026',['Línea de tiempo del caso: nuevo botón «Descargar Excel», con la línea dibujada en celdas (año, días o semanas epidemiológicas, mes, hitos arriba y abajo, periodos con llave) y una hoja de datos, para editarla a mano.','La línea de tiempo se ve siempre con fondo blanco, en tema claro u oscuro.','En el celular, el menú se desplaza sin mover la página de atrás.']],
