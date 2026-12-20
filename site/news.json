@@ -1,10 +1,50 @@
 {
- "updated": "2026-12-18T05:44:49-06:00",
+ "updated": "2026-12-19T11:53:32-06:00",
  "fuentes": {
   "OMS": "https://www.who.int/emergencies/disease-outbreak-news",
   "OPS": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas"
  },
  "items": [
+  {
+   "d": "2026-12-19",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Infección por virus Nipah",
+   "lugar": "India",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634",
+   "ev": []
+  },
+  {
+   "d": "2026-12-18",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Mpox clado Ia",
+   "lugar": "Alemania",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON633",
+   "ev": [
+    23
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Fiebre amarilla",
+   "lugar": "Región de África de la OMS",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON637",
+   "ev": [
+    44
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "src": "OMS",
+   "tipo": "Brote",
+   "t": "Enfermedad por ébola causada por el virus Bundibugyo",
+   "lugar": "República Democrática del Congo",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636",
+   "ev": []
+  },
   {
    "d": "2026-12-15",
    "src": "OMS",
@@ -41,15 +81,6 @@
    "t": "Fiebres hemorrágicas por arenavirus",
    "lugar": "Región de las Américas",
    "url": "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4",
-   "ev": []
-  },
-  {
-   "d": "2026-12-04",
-   "src": "OMS",
-   "tipo": "Brote",
-   "t": "Enfermedad por ébola causada por el virus Bundibugyo",
-   "lugar": "República Democrática del Congo",
-   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
    "ev": []
   },
   {
@@ -159,17 +190,6 @@
    "lugar": "Catar",
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON626",
    "ev": []
-  },
-  {
-   "d": "2026-11-06",
-   "src": "OMS",
-   "tipo": "Brote",
-   "t": "Fiebre amarilla",
-   "lugar": "Región de África de la OMS",
-   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON624",
-   "ev": [
-    44
-   ]
   },
   {
    "d": "2026-11-02",
