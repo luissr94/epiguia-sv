@@ -898,10 +898,13 @@ html{color-scheme:light}html.dk{color-scheme:dark}[hidden]:not([hidden=until-fou
 .infp .inff{margin-top:22px;color:#666;font-size:11px}
 @media (max-width:600px){.cinfg{grid-template-columns:1fr}.infp{padding:20px 16px;font-size:13.5px}.infp h2{font-size:15.5px}.infbar .btn{flex:1 1 auto}}
 @media print{.infbar,.phd:has(+.infbar),.cinfb{display:none!important}.infp{border:0;padding:0;max-width:none}}
+.lfil{margin:0 0 6px}.lfil>#chg.ggrid{margin-top:2px}
+/* Pantallas bajas: la columna de resultados de las calculadoras no se queda fija para no cortarse */
+@media (max-height:700px){.tlay .tlr{position:static}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8E5A3C"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EpiGuía SV"></head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.11</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.11.1</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3762,8 +3765,9 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.11';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
+const APPV='3.11.1';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
+ ['3.11.1','20/12/2026',['Eventos en el teléfono: solo la búsqueda queda fija arriba; los grupos, filtros y «Comparar eventos» se desplazan con la página, así la lista se ve completa.','Calculadoras en pantallas bajas: el resultado ya no queda fijo y cortado.']],
  ['3.11','20/12/2026',['Informe de caso: en cada caso en seguimiento, «Generar informe del caso» arma un informe corto con la estructura de los formatos de brote del MINSAL: datos generales en lista, resumen, la imagen de la línea de tiempo con sus hitos, clínica, laboratorio, acciones realizadas, conclusión y responsable.','El informe se imprime o guarda en PDF, se descarga en Word (.docx) para editarlo, o se comparte como texto.','Nueva sección opcional «Datos para el informe» en el caso: persona y lugar (con departamento, municipio y distrito), fechas de notificación e investigación, fuente de información, clínica, tratamiento, evolución, muestra y resultado, antecedentes, contactos y conclusión. Todo se guarda solo en el dispositivo.']],
  ['3.10','20/12/2026',['Inicio en computadora: la búsqueda, los accesos rápidos, la semana epidemiológica y los eventos por grupo van en la columna principal, y las alertas internacionales quedan fijas en una columna al lado, con su propio desplazamiento.','Primeros pasos con atajos a buscar un evento, dar seguimiento a un caso, investigar un brote y el manual.','Investigación (tabla 2×2): campos y selector con el mismo estilo que el resto de la app, la tabla ya no se sale de la pantalla en el teléfono y el resultado ocupa toda su columna.','«Ante un caso» en computadora: tarjetas en 3 columnas, sin textos cortados.','Teclado: las filas y tarjetas se pueden abrir con Tab y Enter.']],
  ['3.9.2','18/12/2026',['El Excel de la línea de tiempo se arma como las líneas hechas a mano: recuadros con borde para cada hito, flechas hacia su fecha y llaves para los periodos, todo movible y editable en Excel.','Los hitos del mismo día van juntos en un recuadro, cada uno con su fecha.','El eje respeta la escala elegida (cada día, cada 2, 3, 5 o 7 días, semana epidemiológica o mes).']],
@@ -4707,6 +4711,8 @@ function lista(focus){
   $('#chf').innerHTML=F.map(([k,v])=>`<button class="chip sm ${state.filtro===k?'on':''}" data-f="${k}">${v}</button>`).join('');
   $('#chf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;state.filtro=b.dataset.f;lista()};
   const q=$('#q');let qt;q.oninput=()=>{state.q=q.value;res();clearTimeout(qt);qt=setTimeout(()=>{if($('#res .row'))qrecAdd(q.value)},1800)};q.onkeydown=e=>{if(e.key==='Enter')qrecAdd(q.value)};
+  /* En teléfono y tableta solo la búsqueda queda fija arriba: grupos, filtros y «Comparar» se desplazan con la página */
+  if(!DK){const sb=app.querySelector('.search'),fl=document.createElement('div');fl.className='lfil';['#chg','#chf','.cmpb'].forEach(k=>{const x=sb.querySelector(k);if(x)fl.append(x)});sb.after(fl)}
   if(state.q||focus){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
   res();
 }
