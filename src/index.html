@@ -925,11 +925,7 @@ html.dk[data-pal=azul]{--bg:#111418;--card:#1A1F25;--ink:#E8ECF0;--mut:#9AA5B0;-
 .novm .bx{position:absolute;top:7px;right:7px}
 .brandl{display:flex;align-items:center;gap:14px;margin:4px 0 16px}.brandi{width:56px;height:56px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:0 0 auto}html.dk .brandi{color:var(--card)}
 .brandl b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.brandl em{font-style:normal;color:var(--pri)}.brandl small{color:var(--mut);font-size:var(--f2)}
-.ctlp{display:none}
-.dcols .ctlp{display:block;position:sticky;top:calc(var(--hh,65px) + 16px);margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);padding:12px 14px}
-.ctlh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.ctlh b{display:inline-flex;align-items:center;gap:6px}
-.dcl:has(.ctlp){align-self:stretch}
-.ctlp .tlv{margin:0;border:1px solid var(--line);overflow-x:auto}.ctlp .tlv.fit svg{width:max(100%,var(--tlw,900px));max-width:none}.ctlp .note{margin:6px 0 0}
+.dcl>#c-tl{margin-top:16px}
 .dcols>.dstk{position:sticky;top:calc(var(--hh,65px) + 16px);max-height:calc(100vh - var(--hh,65px) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .cinfg>.fl{min-width:0}
 .ctab{min-width:0;margin-top:6px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink)}
@@ -949,11 +945,21 @@ html.dk[data-pal=azul]{--bg:#111418;--card:#1A1F25;--ink:#E8ECF0;--mut:#9AA5B0;-
 .infp table.inft{border-collapse:collapse;width:100%;font-size:12.5px}
 .infp .inft th,.infp .inft td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
 .infp .inft th{background:#eee;font-weight:700}
+.cinfbt{gap:6px;margin-right:6px;align-self:center}
+.infsg{display:none;margin:0 0 12px}
+.infed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.infl .card{margin:0}.infhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.infhd span{color:var(--mut);font-size:var(--f2)}
+.infl .prog{height:5px;background:var(--line);border-radius:3px;margin:8px 0 4px;overflow:hidden}.infl .prog i{display:block;height:100%;background:var(--pri);border-radius:3px;transition:width .2s}
+.infr{position:sticky;top:calc(var(--hh,65px) + 16px);max-height:calc(100vh - var(--hh,65px) - 32px);overflow-y:auto;overscroll-behavior:contain;border-radius:var(--rc)}
+.infr .infp{margin:0}
+.infvp{display:none}
+@media (max-width:959px){.infsg{display:flex}.infed{display:block}.infr{position:static;max-height:none;overflow:visible}.infed.vprev .infl,.infed.vdat .infr{display:none}.infvp{display:flex;width:100%;justify-content:center;margin:12px 0 0}}
+@media print{.infed{display:block}.infr{position:static;max-height:none;overflow:visible}.infed .infr{display:block!important}}
 .onbi.onbl{background:var(--pri);color:#fff;border-radius:16px}html.dk .onbi.onbl{color:var(--card)}
 </style>
 </head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.13</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.14</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3382,7 +3388,7 @@ function opsBrote(k,o){let C=store.get('brote_'+k,[{id:'',f:''}]);let CF=store.g
 
 /* ===== Diseño de escritorio: dos columnas en pantallas anchas ===== */
 const WIDE=matchMedia('(min-width:960px)');
-const DR='details.acc,#bo,#bcurc,#ares,#po,#oo,#cint,.pendbox';
+const DR='details.acc:not(#c-tl),#bo,#bcurc,#ares,#po,#oo,#cint,.pendbox';
 const DSPAN='.phd,.back,.title,.fhead,.jump,.pendbox,.sum,.fcase,.accw,.src';
 function accGrid(A){if(A.length<2)return;const g=document.createElement('div');g.className='accgrid dcols';const c1=document.createElement('div'),c2=document.createElement('div');c1.className=c2.className='accol';g.append(c1,c2);A[0].before(g);A.forEach((x,j)=>(j%2?c2:c1).appendChild(x))}
 function arrange(box){if(!box||!WIDE.matches)return;const kids=[...box.children];if(!kids.length||kids.some(k=>k.classList.contains('dcols')))return;
@@ -3401,7 +3407,7 @@ function arrange(box){if(!box||!WIDE.matches)return;const kids=[...box.children]
   for(let j=T.length-2;j>=0;j--)if(!side[j]&&side[j+1]&&T[j].matches('.sh,p.note'))side[j]=true;
   T.forEach((k,j)=>(side[j]?Rw:L).appendChild(k));
   /* si una columna queda mucho más corta, se queda fija al bajar (no deja un hueco vacío) */
-  requestAnimationFrame(()=>{if(!wrap.isConnected||wrap.querySelector('.ctlp'))return;const hl=L.offsetHeight,hr=Rw.offsetHeight;L.classList.remove('dstk');Rw.classList.remove('dstk');
+  requestAnimationFrame(()=>{if(!wrap.isConnected||wrap.querySelector('#c-tl'))return;const hl=L.offsetHeight,hr=Rw.offsetHeight;L.classList.remove('dstk');Rw.classList.remove('dstk');
     if(Math.min(hl,hr)<.35*Math.max(hl,hr)&&Math.max(hl,hr)>innerHeight)(hl<hr?L:Rw).classList.add('dstk')});
   const ob=$('#obody');if(ob&&box.id==='app'&&!ob.contains(wrap))arrange(ob)}
 new MutationObserver(()=>{arrange($('#app'));const ob=$('#obody');if(ob)arrange(ob)}).observe(document.getElementById('app'),{childList:true,subtree:true});
@@ -3659,19 +3665,16 @@ function casos(){const L=casosL();const A=L.filter(c=>c.act),C=L.filter(c=>!c.ac
   ${C.length?`<details class="acc" style="margin-top:14px"><summary><span class="ic">${ic('check',18)}</span><span class="st">Cerrados (${C.length})</span><span class="cv">${ic('chev',18)}</span></summary><div class="ab"><div class="lst">${C.map(row).join('')}</div></div></details>`:''}`}
 function casoAcc(c){const e=D.eventos.find(x=>x.n===c.ev);if(!e)return [];const dp=D.deep[e.n];return dp&&dp.acciones&&dp.acciones.length?dp.acciones:RUTA.map(([t,d])=>`${t}: ${d}`)}
 function casoDet(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return casos();const sv=()=>{casoSave(L.map(x=>x.id===id?c:x));flashG()};
-  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('casos')">${ic('back',18)} Casos en seguimiento</button><div class="phr"><div class="title">Caso en seguimiento</div><span class="pha"><button class="iact" onclick="go('informe-${c.id}')" aria-label="Generar informe del caso" title="Generar informe del caso">${ic('file',20)}</button><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note">Todo el caso en una vista: plazos, acciones, muestras y vacunación. <span class="gsv" id="gsv">Guardado</span></p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('casos')">${ic('back',18)} Casos en seguimiento</button><div class="phr"><div class="title">Caso en seguimiento</div><span class="pha"><button class="btn sm cinfbt" onclick="go('informe-${c.id}')" title="Llenar datos y generar el informe">${ic('file',16)} Informe</button><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note">Todo el caso en una vista: plazos, acciones, muestras y vacunación. <span class="gsv" id="gsv">Guardado</span></p></div>
   <div class="card"><label class="fl">Identificador (iniciales o expediente)<input type="text" id="cr" value="${esc(c.ref)}" placeholder="Ej.: J.P.M. o 12345-24"></label>
    <label class="fl">Evento<select id="ce"><option value="0">Elegir evento…</option>${D.eventos.map(e=>`<option value="${e.n}" ${e.n===c.ev?'selected':''}>${e.n}. ${esc(e.titulo)}</option>`).join('')}</select></label>
    <div class="asr" style="align-items:start"><label class="fl">Inicio de síntomas<input type="date" id="ci" data-qd value="${c.ini}"></label><label class="fl">Captación<input type="datetime-local" id="cc" data-qd value="${c.cap}"></label></div>
    <div class="fl" style="margin-top:8px">Clasificación</div><div class="segc mini" id="cs">${CEST.map(([k,l])=>`<button data-s="${k}" class="${c.est===k?'on':''}">${l}</button>`).join('')}</div>
    <label class="fl" style="margin-top:8px">Notas<textarea id="cn" rows="2" placeholder="Muestras enviadas, contactos, pendientes…">${esc(c.nota)}</textarea></label></div>
   <div id="cint"></div>
-  ${tlSec(c)}
-  ${sec('📝','Datos para el informe <small class="opt">opcional</small>',infForm(c),'',{id:'c-inf'})}
-  <button class="btn cinfb" onclick="go('informe-${c.id}')">${ic('file',18)} Generar informe del caso</button>
+  ${WIDE.matches?'':tlSec(c)}
   <div class="erbtn"><button class="btn ghost" id="cact">${c.act?ic('check',18)+' Cerrar caso':ic('back',18)+' Reabrir caso'}</button><button class="btn ghost" id="cdel">Eliminar</button></div>
-  <div class="ctlp" id="ctlp"><div class="ctlh"><b>${ic('clock',16)} Línea de tiempo</b><button class="lnk" id="ctle">Editar</button></div><div class="tlv fit" id="ctlv"></div><p class="note">Se actualiza mientras se llenan las fechas y los hitos.</p></div>`;
-  $('#ctle').onclick=()=>{const d=$('#tlw')&&$('#tlw').closest('details');if(d){d.open=true;d.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}};
+  ${WIDE.matches?tlSec(c,1):''}`;
   const plz=()=>{const e=D.eventos.find(x=>x.n===c.ev);const box=$('#cp');if(!box)return;
     const R=casoPlz(c);if(!R.length){box.innerHTML=vacio('clock','Falta la captación','Se requiere la fecha y hora de captación para calcular los plazos.');return}
     box.innerHTML=`<div class="sh">Plazos · marcar lo realizado</div><div class="lst">${R.map(r=>{const t=r.f.getTime()<8e15&&!r.ok?relT(r.f):null;return `<label class="pz cpz${r.ok?' done':''}"><input type="checkbox" data-k="${esc(r.k)}" ${r.ok?'checked':''}><div class="pzt"><b>${esc(r.l)}</b><small>${r.t}</small></div>${r.ok?'<span class="st ok">Hecho</span>':t?`<span class="st ${t[0]}">${t[1]}</span>`:''}</label>`}).join('')}</div>
@@ -3695,7 +3698,7 @@ function casoDet(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return 
   $('#cshr2').onclick=()=>{const e=D.eventos.find(x=>x.n===c.ev);const R=casoPlz(c);const A=casoAcc(c),hc=store.get('ck_c'+c.id,[]);
     compartir('Caso',`*Caso ${c.ref||'sin identificador'}: ${e?e.titulo:'evento sin elegir'}*\nClasificación: ${CEST.find(x=>x[0]===c.est)[1]}${c.ini?`\nInicio de síntomas: ${fd(d0(c.ini))}`:''}${c.cap?`\nCaptación: ${fdt(new Date(c.cap))}`:''}${R.length?'\n\nPlazos:\n'+R.map(r=>`${r.ok?'✅':'⬜'} ${r.l}: ${r.t.replace(/<[^>]+>/g,'')}`).join('\n'):''}${A.length?`\n\nAcciones (${hc.length} de ${A.length}):\n`+A.map((a,i)=>`${hc.includes(i)?'✅':'⬜'} ${a}`).join('\n'):''}${c.nota?'\n\nNotas: '+c.nota:''}\n_EpiGuía SV_`)};
   $('#cdel').onclick=()=>conDeshacer('Caso eliminado.',()=>{casoSave(casosL().filter(x=>x.id!==id));try{localStorage.removeItem('epiguia_ck_c'+id);localStorage.removeItem('epiguia_ck_cc'+id)}catch(e){}go('casos')});
-  integ();tlBind(c,sv);infBind(c,sv)}
+  integ();tlBind(c,sv)}
 /* ===== Informe de caso (v3.11) ===== */
 const INF_F=[['h','Persona y lugar'],['edad','Edad','text','Ej.: 34 años, 1 mes 27 días'],['sexo','Sexo','sel',['Femenino','Masculino']],['vig','ID VIGEPES','text','Si aplica'],['area','Área','sel',['Urbana','Rural']],['dir','Localidad','text','Caserío, colonia, cantón o comunidad',1],['dep','Departamento','dep'],['mun','Municipio','mun'],['dis','Distrito','dis'],['estab','Establecimiento que capta','text','Unidad de salud u hospital'],
  ['h','Tiempo'],['fuente','Fuente de información','sel',['Vigilancia del establecimiento','Laboratorio','SIBASI o nivel regional','Aviso comunitario o rumor','Otra']],['notif','Fecha de notificación','date'],['inv','Inicio de la investigación','date'],
@@ -3810,15 +3813,25 @@ async function infDOCX(M){const x=s=>String(s).replace(/&/g,'&amp;').replace(/</
    ['word/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="222222"/><w:lang w:val="es-SV"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
    ...media.map((m,i)=>[`word/media/tl${i+1}.png`,m]),
    ['word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
-function casoInforme(id){const c=casosL().find(x=>x.id===id);if(!c)return casos();const M=infModel(c);
+function infCuenta(c){const I=c.inf||{};const F=INF_F.filter(f=>f[0]!=='h');const n=F.filter(f=>f[0]==='ctab'?ctabV(I.ctab).rows.some(r=>r.some(v=>v&&v.trim())):I[f[0]]).length;return [n,F.length]}
+function casoInforme(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return casos();let M=infModel(c);
+  const [n0]=infCuenta(c);const vista=store.get('infvista','')||(n0>2?'prev':'dat');
   const fn=`Informe_caso_${(c.ref||'sin_id').replace(/[^\wÁÉÍÓÚÑáéíóúñ.-]+/g,'_')}_${iso(new Date())}`;
-  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso-${c.id}')">${ic('back',18)} Caso</button><div class="phr"><div class="title">Informe del caso</div></div><p class="note">Se arma con lo guardado en el caso. Para cambiar algo, volver al caso y editar sus datos, su línea de tiempo o «Datos para el informe».</p></div>
+  $('#app').classList.add('wide');
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso-${c.id}')">${ic('back',18)} Caso ${esc(c.ref||'')}</button><div class="phr"><div class="title">Informe del caso</div><span class="gsv" id="gsv">Guardado</span></div><p class="note">Los datos se llenan a la izquierda y el informe se arma a la derecha mientras se escribe. Fechas, plazos, acciones y línea de tiempo vienen del caso.</p></div>
    <div class="infbar noprint"><button class="btn" id="infpdf">${ic('print',18)} Imprimir o guardar PDF</button><button class="btn ghost" id="infdoc">${ic('file',18)} Descargar Word</button><button class="btn ghost" id="inftx">${ic('share',18)} Compartir texto</button><span class="note" id="infm" role="status"></span></div>
-   ${infHTML(M)}`;
+   <div class="segc mini infsg noprint" id="infsg"><button data-v="dat">Datos <span id="infcn"></span></button><button data-v="prev">Vista previa</button></div>
+   <div class="infed v${vista}" id="infed"><div class="infl noprint"><div class="card" id="c-inf"><div class="infhd"><b>Datos para el informe</b><span id="infcn2"></span></div><div class="prog"><i id="infpg"></i></div><div class="ab">${infForm(c)}</div></div><button class="btn ghost infvp" data-v="prev">Ver el informe</button></div>
+   <div class="infr" id="infr">${infHTML(M)}</div></div>`;
+  const cnt=()=>{const [n,t]=infCuenta(c);$('#infcn').textContent=`· ${n} de ${t}`;$('#infcn2').textContent=`${n} de ${t} datos`;$('#infpg').style.width=Math.round(n/t*100)+'%'};
+  const setV=v=>{store.set('infvista',v);const ed=$('#infed');ed.classList.toggle('vprev',v==='prev');ed.classList.toggle('vdat',v!=='prev');$('#infsg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(!WIDE.matches)scrollTo(0,0)};
+  $('#infsg').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setV(b.dataset.v)};$('.infvp').onclick=()=>setV('prev');setV(vista);
+  let tq;const sv=()=>{casoSave(casosL().map(x=>x.id===id?c:x));flashG();cnt();clearTimeout(tq);tq=setTimeout(()=>{M=infModel(c);const r=$('#infr');if(r)r.innerHTML=infHTML(M)},250)};
+  infBind(c,sv);cnt();
   $('#infpdf').onclick=()=>imprimir();
-  $('#infdoc').onclick=async()=>{$('#infm').textContent='Armando el archivo…';let d;try{d=await infDOCX(M)}catch(e){$('#infm').textContent='No se pudo armar el archivo de Word.';return}
+  $('#infdoc').onclick=async()=>{$('#infm').textContent='Armando el archivo…';M=infModel(c);let d;try{d=await infDOCX(M)}catch(e){$('#infm').textContent='No se pudo armar el archivo de Word.';return}
     const ok=await descargar(fn+'.docx',d,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');$('#infm').textContent=ok?'Archivo de Word descargado.':'No se pudo descargar. Probar «Imprimir o guardar PDF».'};
-  $('#inftx').onclick=()=>compartir('Informe de caso',infTexto(M))}
+  $('#inftx').onclick=()=>compartir('Informe de caso',infTexto(M=infModel(c)))}
 function flashG(){const g=$('#gsv');if(!g)return;g.classList.add('on');clearTimeout(g._h);g._h=setTimeout(()=>g.classList.remove('on'),1200)}
 
 /* ===== Respaldo de datos ===== */
@@ -3845,9 +3858,11 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.13';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
+const APPV='3.14';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
- ['3.13','21/12/2026',['Línea de tiempo: los hitos del mismo día van en un solo recuadro, como en el Excel.','Caso en computadora: la línea de tiempo se ve debajo de «Generar informe» y se actualiza mientras se arma.','Datos para el informe: contactos en una tabla con columnas que se pueden agregar, quitar y renombrar; sale como tabla en el informe y en Word.','Asistente, Formularios e IAAS en computadora: la columna corta se queda fija al bajar.']],
+ ['3.14','21/12/2026',['Informe del caso en su propia pantalla: los datos se llenan a la izquierda y el informe se arma a la derecha mientras se escribe (en el teléfono, se cambia entre «Datos» y «Vista previa»).','Botón «Informe» en el encabezado del caso, siempre a la vista.']],
+['3.13.1','21/12/2026',['Caso en computadora: la sección completa de línea de tiempo (imagen y editor) pasa a la columna izquierda, debajo de «Generar informe», y ya no se repite en el panel derecho.']],
+['3.13','21/12/2026',['Línea de tiempo: los hitos del mismo día van en un solo recuadro, como en el Excel.','Datos para el informe: contactos en una tabla con columnas que se pueden agregar, quitar y renombrar; sale como tabla en el informe y en Word.','Asistente, Formularios e IAAS en computadora: la columna corta se queda fija al bajar.']],
 ['3.12','20/12/2026',['Nueva identidad: logo de lupa con cruz y colores azul y gris. «Grafito y terracota» sigue disponible en Apariencia.','Eventos en el teléfono: una sola fila de grupos y un botón «Filtros» que muestra el filtro activo.','Nombres largos de eventos más cortos en las listas, con el detalle debajo.','Novedades plegables en Inicio y búsqueda sin doble borde.']],
 ['3.11.1','20/12/2026',['Eventos en el teléfono: solo la búsqueda queda fija arriba; los grupos, filtros y «Comparar eventos» se desplazan con la página, así la lista se ve completa.','Calculadoras en pantallas bajas: el resultado ya no queda fijo y cortado.']],
  ['3.11','20/12/2026',['Informe de caso: en cada caso en seguimiento, «Generar informe del caso» arma un informe corto con la estructura de los formatos de brote del MINSAL: datos generales en lista, resumen, la imagen de la línea de tiempo con sus hitos, clínica, laboratorio, acciones realizadas, conclusión y responsable.','El informe se imprime o guarda en PDF, se descarga en Word (.docx) para editarlo, o se comparte como texto.','Nueva sección opcional «Datos para el informe» en el caso: persona y lugar (con departamento, municipio y distrito), fechas de notificación e investigación, fuente de información, clínica, tratamiento, evolución, muestra y resultado, antecedentes, contactos y conclusión. Todo se guarda solo en el dispositivo.']],
@@ -5706,10 +5721,10 @@ async function tlXLS(c,msg){let data;try{data=tlXLSX(c)}catch(e){data=null}if(!d
   const dl=window.claude&&typeof window.claude.use==='function'?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),3000))]).catch(()=>null):null;
   if(dl){try{await dl.save({filename:fn,data:blob});msg('Excel guardado.')}catch(e){msg(e&&e.code==='declined'?'Descarga cancelada.':'No se guardó el Excel; usar «Descargar imagen» o «Copiar cronología».')}return}
   try{const x=document.createElement('a');x.href=URL.createObjectURL(blob);x.download=fn;document.body.appendChild(x);x.click();x.remove();msg('Excel descargado.')}catch(e){msg('Este navegador no permite descargar el Excel.')}}
-function tlSec(c){const T=tlCfg(c);return sec('🕑','Línea de tiempo',`<div id="tlw"></div>`,'Periodo de incubación: el de la ficha del evento',{id:'c-tl',open:!!(T.it.length)})}
+function tlSec(c,pc){const T=tlCfg(c);return sec('🕑','Línea de tiempo',`<div id="tlw"></div>`,'Periodo de incubación: el de la ficha del evento',{id:'c-tl',open:!!(pc||T.it.length)})}
 function tlBind(c,sv){const box=$('#tlw');if(!box)return;const T=tlCfg(c);const e=D.eventos.find(x=>x.n===c.ev);
   const p=e?(D.per[e.n]||{}):{};const sug=TLSUG.concat(e?(TLSUGG[e.g]||[]):[]);if(!TLSUG.some(x=>x[0]==='Vacunación')&&!(e&&e.g===1))sug.unshift(['Vacunación','h']);
-  const draw=()=>{const svg=tlSVG(c);const h=svg||vacio('clock','Sin fechas todavía','Poner la fecha de inicio de síntomas o agregar un hito con su fecha.');$('#tlv').innerHTML=h;const pv=$('#ctlv');if(pv){pv.innerHTML=h;const g=pv.querySelector('svg'),vb=g&&g.viewBox&&g.viewBox.baseVal;if(vb&&vb.width){pv.style.setProperty('--tlw',Math.round(vb.width*.85)+'px');requestAnimationFrame(()=>pv.scrollLeft=pv.scrollWidth)}}};
+  const draw=()=>{const svg=tlSVG(c);const h=svg||vacio('clock','Sin fechas todavía','Poner la fecha de inicio de síntomas o agregar un hito con su fecha.');$('#tlv').innerHTML=h;};
   const inc=tlInc(c);
   const row=(x,i)=>`<div class="tli" data-i="${i}"><div class="tlr"><span class="tlk">${x.k==='p'?'Periodo':'Hito'}</span><label class="fl tlt">Descripción<input type="text" data-f="t" value="${esc(x.t)}" placeholder="Qué pasó"></label><button class="bx" data-del="${i}" aria-label="Quitar">×</button></div>
     <div class="tlr"><label class="fl">${x.k==='p'||x.ap?'Desde':'Fecha'}<input type="date" data-f="a" value="${x.a||''}"></label><label class="fl tlh">Hora<input type="time" data-f="ha" value="${x.ha||''}"></label>${x.k==='p'||x.ap?`<label class="fl">Hasta<input type="date" data-f="b" value="${x.b||''}"></label><label class="fl tlh">Hora<input type="time" data-f="hb" value="${x.hb||''}"></label>`:''}
