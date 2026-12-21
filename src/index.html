@@ -238,7 +238,7 @@ html.dk .segc button.on{background:var(--pri);color:var(--onpri)}
 .bc{display:flex;gap:6px;align-items:center;margin:6px 0}.bn{flex:0 0 22px;font-weight:700;color:var(--mut);font-size:var(--f3);text-align:center}
 .bc input{min-width:0;padding:9px 9px;border:1px solid var(--line);border-radius:var(--r2);font-size:var(--f4);background:var(--bg);color:var(--ink);font-family:inherit}
 .bc input[type=text]{flex:1 1 70px}.bc input[type=date]{flex:0 0 150px}.bc input[type=datetime-local]{flex:0 1 196px;font-size:var(--f3);padding:9px 6px}
-.bx{flex:0 0 32px;height:32px;border:0;border-radius:var(--r2);background:var(--bg);color:var(--mut);font-size:var(--f7);cursor:pointer;line-height:1}
+.bx{flex:0 0 32px;width:32px;height:32px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:var(--r2);background:var(--bg);color:var(--mut);font-size:var(--f7);cursor:pointer;line-height:1}
 .lgd i.c0{background:#A7ABAF}.lgd i.c1{background:#b3261e}
 .hoyb li em{font-style:normal;font-weight:700}.hoyb li em.ok{color:#3ddc84}
 .shb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0;padding:11px}
@@ -576,7 +576,7 @@ nav button .i{position:relative}
 .nbad.late{background:var(--urg)}
 .gsav{position:absolute;right:66px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;pointer-events:none;font-size:var(--f2);color:#fff;opacity:0;transition:opacity .25s;white-space:nowrap}
 .gsav.on{opacity:.9}.gsav .gs1{display:none}
-@media (max-width:699px){.gsav .gs2{display:none}.gsav .gs1{display:inline}.gsav{right:60px;padding:4px 8px;border-radius:var(--r1);background:var(--navy)}}
+@media (max-width:699px){.gsav .gs2,.gsav .gs1{display:none}.gsav{right:62px;padding:6px;border-radius:50%;background:var(--navy)}}
 #toast.und>span{white-space:nowrap}
 @media (min-width:960px){#toast{bottom:28px}}
 @media print{.pha,#toast{display:none!important}}
@@ -724,7 +724,6 @@ html.dk .rsr{background:var(--pri);color:var(--onpri)}
 .atjb .qi{flex:0 0 auto}.atjb b{font-size:var(--f3)}
 @media (min-width:700px){.atjg{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}}
 
-#app.wide .rsient{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (min-width:960px){#app.wide .erst,#app.wide #rsq .rsc{max-width:none}}
 
 @media (min-width:1200px){#app.wide #rsq>.card{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}#app.wide #rsq>.card>.ersh,#app.wide #rsq>.card>#rsclr{grid-column:1/-1}#app.wide #rsq #rsclr{justify-self:start}}
@@ -808,7 +807,7 @@ nav>button{position:relative;z-index:1}
 .mxt td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
 .mxt td:nth-child(2),.mxt td:nth-child(3),.mxt td:nth-child(4),.mxt th:nth-child(2),.mxt th:nth-child(3),.mxt th:nth-child(4){text-align:center;width:44px}
 .mxt td:first-child{min-width:200px;max-width:280px}.mxt td:last-child{min-width:260px}
-.mxe{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.mxe .rn{flex:0 0 auto}.mxe:hover span,.mxe:hover b{color:var(--pri)}
+.mxe{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}.mxe .rn{flex:0 0 30px}.mxe:hover span,.mxe:hover b{color:var(--pri)}
 .mxk{display:inline-block;font-size:var(--f2);font-weight:700;padding:2px 8px;border-radius:var(--r1);background:var(--card);border:1px solid var(--line);color:var(--pri);text-decoration:none}
 .mxk.cen{color:var(--blue)}
 .mxn{color:var(--mut)}
@@ -831,7 +830,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .sbox:focus-within{box-shadow:0 0 0 2px var(--pri)}
 html:not(.dk) .star{color:#8F8A84}
 .nt:after{color:var(--pri)}
-@media (pointer:coarse){button.chip,.btn.sm,.iact,.segc button{min-height:44px}.iact{min-width:44px}.star{width:44px;height:44px}.bx{flex-basis:44px;height:44px}button.lnk.lnk{padding:12px 6px;margin:-12px -6px}.segc.mini button{min-height:40px}}
+@media (pointer:coarse){button.chip,.btn.sm,.iact,.segc button{min-height:44px}.iact{min-width:44px}.star{width:44px;height:44px}.bx{flex-basis:44px;width:44px;height:44px}button.lnk.lnk{padding:12px 6px;margin:-12px -6px}.segc.mini button{min-height:40px}}
 @media (min-width:960px){body,header,nav{transition:none!important}body.navx nav>button{animation:navin .18s var(--ease) both}}
 @keyframes navin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 /* ===== Reglas que estaban fuera del documento de la app ===== */
@@ -922,7 +921,7 @@ html.dk[data-pal=azul]{--bg:#111418;--card:#1A1F25;--ink:#E8ECF0;--mut:#9AA5B0;-
 .novm summary svg:last-child{margin-left:auto;transform:rotate(90deg);transition:transform .15s;color:var(--mut)}
 .novm details[open] summary svg:last-child{transform:rotate(-90deg)}
 .novm details[open] summary{margin-bottom:6px}
-.novm .bx{position:absolute;top:7px;right:7px}
+.novm .bx{position:absolute;top:2px;right:2px;background:transparent}.novm .bx:hover{background:color-mix(in srgb,var(--pri) 12%,transparent)}
 .brandl{display:flex;align-items:center;gap:14px;margin:4px 0 16px}.brandi{width:56px;height:56px;border-radius:14px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:0 0 auto}html.dk .brandi{color:var(--card)}
 .brandl b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.brandl em{font-style:normal;color:var(--pri)}.brandl small{color:var(--mut);font-size:var(--f2)}
 .dcl>#c-tl{margin-top:16px}
@@ -961,11 +960,19 @@ html.dk[data-pal=azul]{--bg:#111418;--card:#1A1F25;--ink:#E8ECF0;--mut:#9AA5B0;-
 .vfr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}.vfr:last-child{border-bottom:0}.vfr.ok{background:color-mix(in srgb,var(--pri) 7%,transparent)}
 .vfc{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:var(--f3);min-width:0}.vfc input{margin-top:3px;width:16px;height:16px;flex:none;accent-color:var(--pri)}
 .vfc small{display:block;color:var(--mut);font-size:var(--f1)}.vfr input[type=date]{width:auto;max-width:150px;padding:5px 6px;font-size:var(--f2)}
+.ico{flex-shrink:0}
+.ab .src{display:block;position:relative;padding-left:20px}.ab .src>svg:first-child{position:absolute;left:0;top:9px}
+.tin>div{display:flex;flex-direction:column;min-width:0}.tin>div>.fl{flex:1}
+@media (min-width:360px) and (max-width:699px){.ggrid{grid-template-columns:repeat(3,minmax(0,1fr))}}.gt b{hyphens:manual}
+@media (max-width:419px){.asr.cst{grid-template-columns:1fr}.cmpc .rn{display:none}}
+@media (max-width:600px){.mprow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.mprow>input:first-child{grid-column:1/-1}.mprow:not(:has(input:nth-of-type(3))){grid-template-columns:minmax(0,1fr) auto}.mprow{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}}
+.pobt{text-align:left}.rfib{cursor:pointer;display:inline-flex;align-items:center;gap:6px}.rfin{margin-left:10px}
+@media (max-width:600px){.mp2>div:last-child:nth-child(even){grid-column:auto}}
 .onbi.onbl{background:var(--pri);color:#fff;border-radius:16px}html.dk .onbi.onbl{color:var(--card)}
 </style>
 </head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.15</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL · v3.15.1</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3296,9 +3303,9 @@ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',tube:'<path d="M
 check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',alert:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',hosp:'<path d="M4 21V7l8-4 8 4v14"/><path d="M12 9v6M9 12h6M9 21v-3h6v3"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
 chev:'<path d="M9 6l6 6-6 6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',back:'<path d="M15 6l-6 6 6 6"/>'};
-const ic=(k,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.info}</svg>`;
+const ic=(k,s=20)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.info}</svg>`;
 const GI={1:'shield',2:'drop',3:'heart',4:'lungs',5:'bug',6:'paw',7:'flask',8:'bite',9:'plus'};
-const GS={1:'Inmunoprevenibles',2:'Digestivas',3:'ITS',4:'Respiratorias',5:'Vectores',6:'Zoonosis',7:'Intoxicaciones',8:'Agresión animal',9:'Otras'};
+const GS={1:'Inmuno\u00ADprevenibles',2:'Digestivas',3:'ITS',4:'Respi\u00ADratorias',5:'Vectores',6:'Zoonosis',7:'Intoxi\u00ADcaciones',8:'Agresión animal',9:'Otras'};
 document.querySelectorAll('[data-ic]').forEach(s=>s.innerHTML=ic(s.dataset.ic,21));
 const status=n=>D.deep[n]&&!D.deep[n].pend?'full':(D.deep[n]?'half':'none');
 const SL={full:'Ficha completa',half:'Ampliada, falta un documento',none:'Solo definición VIGEPES'};
@@ -3438,7 +3445,7 @@ const PALS=[['azul','Azul y gris','Azul acero con grises fríos (predeterminada)
  ['contraste_crema','Alto contraste crema','Fondo crema o negro con ámbar; menos brillo',['#1A1208','#6B2E00','#FFF8DC'],['#000000','#FFB347','#000000']]];
 function tema(){const t=store.get('tema',{})||{};const md=t.mode||'auto',pl=t.pal||'azul';
   const sw=c=>`<div><i style="background:${c[0]}"></i><span style="background:${c[2]}"><em style="background:${c[1]}"></em><em style="background:${c[1]};opacity:.35"></em></span></div>`;
-  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Apariencia</div><span class="pha"></span></div><p class="note">Se guarda en este dispositivo. Los colores de urgencia (rojo, ámbar, verde) no cambian.</p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Apariencia</div><span class="pha"></span></div><p class="note">Se guarda en este dispositivo. Los colores de urgencia (rojo, ámbar, verde) no cambian.</p></div>
   <div class="sh">Modo</div><div class="segc mini" id="tmd"><button data-m="auto" class="${md==='auto'?'on':''}">Automático</button><button data-m="light" class="${md==='light'?'on':''}">Claro</button><button data-m="dark" class="${md==='dark'?'on':''}">Oscuro</button></div>
   <p class="note" style="margin-top:6px">Automático sigue el modo del teléfono o la computadora.</p>
   <div class="sh">Tamaño de letra</div><div class="segc mini" id="tfs">${[['n','Normal'],['g','Grande'],['mg','Muy grande']].map(([k,l])=>`<button data-f="${k}" class="${(t.fs||'n')===k?'on':''}">${l}</button>`).join('')}</div>
@@ -3555,7 +3562,7 @@ function comparar(sel){sel=(sel||[]).filter(n=>D.eventos.some(e=>e.n===n)).slice
    ['Muestras',e=>D.deep[e.n]&&D.deep[e.n].muestras?li(D.deep[e.n].muestras):'—'],
    ['Formularios',e=>formsDe(e,e.n).map(f=>'VIGEPES '+f).join(', ')]];
   let h=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('eventos')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Comparar eventos</div><span class="pha"></span></div><p class="note">Hasta 4 eventos lado a lado. En síntomas, lo que solo tiene uno de ellos va resaltado.</p></div>
-  <div class="cmpsel">${[0,1,2,3].map(i=>{const e=E[i];return e?`<div class="cmpc"><span class="rn ${urg(e)}">${e.n}</span><b>${esc(e.titulo)}</b><button data-rm="${e.n}" aria-label="Quitar">×</button></div>`:`<button class="cmpc emp" onclick="const q=$('#cmpq');if(q)q.focus()">${ic('plus',16)} ${i<2&&E.length<2?'Elegir evento':'Agregar'}</button>`}).join('')}</div>
+  <div class="cmpsel">${[0,1,2,3].map(i=>{const e=E[i];return e?`<div class="cmpc"><span class="rn ${urg(e)}">${e.n}</span><b title="${esc(e.titulo)}">${esc(tcorto(e)[0])}</b><button data-rm="${e.n}" aria-label="Quitar">×</button></div>`:`<button class="cmpc emp" onclick="const q=$('#cmpq');if(q)q.focus()">${ic('plus',16)} ${i<2&&E.length<2?'Elegir evento':'Agregar'}</button>`}).join('')}</div>
   ${sel.length<4?`<label class="sbox">${ic('search',18)}<input id="cmpq" type="search" placeholder="Agregar evento…"></label><div class="lst" id="cmpr" hidden style="margin-top:6px"></div>`:''}
   <div class="pl2">Grupos frecuentes</div><div class="chips" id="cmpp" style="flex-wrap:wrap">${CMPPRE.map(([l,a],i)=>`<button class="chip" data-pre="${i}">${l}</button>`).join('')}</div>`;
   const RR=rows.filter(([l,f])=>E.some((e,j)=>f(e,j)!=='—'));
@@ -3608,7 +3615,7 @@ const VOTROS=[
  ['Adultos mayores, grupos de riesgo y enfermedades crónicas',[['Td','Tétanos y difteria.'],['Hepatitis B (HB)','Grupos de riesgo.'],['Neumococo 20 valente','Adultos mayores y grupos de riesgo.'],['Influenza','Niñas y niños de 6 a 59 meses, personas adultas mayores de 60 años y personal de salud.']]],
  ['Otras vacunas',[['Fiebre amarilla','Mayores de 1 año y menores de 60 años que viajen a países endémicos de fiebre amarilla.'],['Antirrábica humana','Preexposición (personas de riesgo, como veterinarios) y postexposición, según el lineamiento nacional vigente.'],['SR','Protege contra sarampión y rubéola. Se aplica en adolescentes y adultos para prevención y control de brotes.']]]];
 function vacunas(){const fn=store.get('vac_fn','');
-  let h=`<div class="phd"><div class="phr"><div class="title">Esquema nacional de vacunación</div><span class="pha"></span></div><p class="note">Esquema nacional 2026. Los esquemas irregulares y situaciones especiales (no vacunados oportunamente, VIH, cáncer, enfermedad renal, asplenia y otros) están en el lineamiento de inmunoprevenibles.</p></div>
+  let h=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Esquema nacional de vacunación</div><span class="pha"></span></div><p class="note">Esquema nacional 2026. Los esquemas irregulares y situaciones especiales (no vacunados oportunamente, VIH, cáncer, enfermedad renal, asplenia y otros) están en el lineamiento de inmunoprevenibles.</p></div>
   <div class="card"><h3>${ic('cal',18)} Vacunas según la edad</h3><label class="fl">Fecha de nacimiento<input type="date" id="vfn" value="${fn}"></label><div id="vres"></div></div>
   <div class="sh">Niñez y adolescencia</div><div class="vtl">${VAC.map(([m,l,vs])=>`<div class="vst" data-m="${m}"><div class="vage"><b>${l}</b><small class="vdt"></small></div><div class="vvs">${vs.map(([n,d])=>`<div class="vv"><b>${n}</b><span>${d}</span></div>`).join('')}</div></div>`).join('')}<div class="vband">${ic('syringe',16)}<span><b>Influenza</b> · niñas y niños de 6 a 59 meses, en la temporada de vacunación (fuera del esquema por edad)</span></div></div>
   <div class="sh">Otros grupos</div><div class="vog">${VOTROS.map(([t,vs])=>sec('syringe',t,`<div class="vvs">${vs.map(([n,d])=>`<div class="vv"><b>${n}</b><span>${d}</span></div>`).join('')}</div>`,'')).join('')}</div>
@@ -3674,7 +3681,7 @@ function casoDet(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)return 
   $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('casos')">${ic('back',18)} Casos en seguimiento</button><div class="phr"><div class="title">Caso en seguimiento</div><span class="pha"><button class="btn sm cinfbt" onclick="go('informe-${c.id}')" title="Llenar datos y generar el informe">${ic('file',16)} Informe</button><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note">Todo el caso en una vista: plazos, acciones, muestras y vacunación. <span class="gsv" id="gsv">Guardado</span></p></div>
   <div class="card"><label class="fl">Identificador (iniciales o expediente)<input type="text" id="cr" value="${esc(c.ref)}" placeholder="Ej.: J.P.M. o 12345-24"></label>
    <label class="fl">Evento<select id="ce"><option value="0">Elegir evento…</option>${D.eventos.map(e=>`<option value="${e.n}" ${e.n===c.ev?'selected':''}>${e.n}. ${esc(e.titulo)}</option>`).join('')}</select></label>
-   <div class="asr" style="align-items:start"><label class="fl">Inicio de síntomas<input type="date" id="ci" data-qd value="${c.ini}"></label><label class="fl">Captación<input type="datetime-local" id="cc" data-qd value="${c.cap}"></label></div>
+   <div class="asr cst" style="align-items:start"><label class="fl">Inicio de síntomas<input type="date" id="ci" data-qd value="${c.ini}"></label><label class="fl">Captación<input type="datetime-local" id="cc" data-qd value="${c.cap}"></label></div>
    <div class="fl" style="margin-top:8px">Clasificación</div><div class="segc mini" id="cs">${CEST.map(([k,l])=>`<button data-s="${k}" class="${c.est===k?'on':''}">${l}</button>`).join('')}</div>
    <label class="fl" style="margin-top:8px">Notas<textarea id="cn" rows="2" placeholder="Muestras enviadas, contactos, pendientes…">${esc(c.nota)}</textarea></label></div>
   <div id="cint"></div>
@@ -3861,7 +3868,7 @@ function casoInforme(id){const L=casosL();const c=L.find(x=>x.id===id);if(!c)ret
   const [n0]=infCuenta(c);const vista=store.get('infvista','')||(n0>2?'prev':'dat');
   const fn=`Informe_caso_${(c.ref||'sin_id').replace(/[^\wÁÉÍÓÚÑáéíóúñ.-]+/g,'_')}_${iso(new Date())}`;
   $('#app').classList.add('wide');
-  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso-${c.id}')">${ic('back',18)} Caso ${esc(c.ref||'')}</button><div class="phr"><div class="title">Informe del caso</div><span class="gsv" id="gsv">Guardado</span></div><p class="note">Los datos se llenan a la izquierda y el informe se arma a la derecha mientras se escribe. Fechas, plazos, acciones y línea de tiempo vienen del caso.</p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso-${c.id}')">${ic('back',18)} Caso ${esc(c.ref||'')}</button><div class="phr"><div class="title">Informe del caso</div><span class="gsv" id="gsv">Guardado</span></div><p class="note">${WIDE.matches?'Los datos se llenan a la izquierda y el informe se arma a la derecha mientras se escribe.':'Los datos se llenan en «Datos» y el informe se revisa en «Vista previa».'} Fechas, plazos, acciones y línea de tiempo vienen del caso.</p></div>
    <div class="infbar noprint"><button class="btn" id="infpdf">${ic('print',18)} Imprimir o guardar PDF</button><button class="btn ghost" id="infdoc">${ic('file',18)} Descargar Word</button><button class="btn ghost" id="inftx">${ic('share',18)} Compartir texto</button><span class="note" id="infm" role="status"></span></div>
    <div class="segc mini infsg noprint" id="infsg"><button data-v="dat">Datos <span id="infcn"></span></button><button data-v="prev">Vista previa</button></div>
    <div class="infed v${vista}" id="infed"><div class="infl noprint"><div class="card" id="c-inf"><div class="infhd"><b>Datos para el informe</b><span id="infcn2"></span></div><div class="prog"><i id="infpg"></i></div><div class="ab">${infForm(c)}</div></div><button class="btn ghost infvp" data-v="prev">Ver el informe</button></div>
@@ -3881,11 +3888,11 @@ function flashG(){const g=$('#gsv');if(!g)return;g.classList.add('on');clearTime
 function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith('epiguia_'));
   const data={app:'EpiGuia SV',v:APPV,fecha:new Date().toISOString(),datos:Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]))};
   const txt=JSON.stringify(data);const cnt={casos:casosL().length,brotes:keys.filter(k=>/^epiguia_(gbr_|brote_)/.test(k)).length,fav:(store.get('favs',[])||[]).length,not:(store.get('ersp_log',[])||[]).length};
-  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Respaldo de datos</div><span class="pha"></span></div><p class="note">Los datos (favoritos, casos, brotes, notificados, cálculos y preferencias) se guardan solo en este navegador. Conviene respaldarlos antes de cambiar de teléfono o de borrar los datos del navegador.</p></div>
-  <div class="card"><h3>${ic('download',18)} Exportar</h3><p style="margin:0 0 8px">${cnt.casos} casos · ${cnt.brotes} brotes · ${cnt.fav} favoritos · ${cnt.not} eventos relevantes notificados</p>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Respaldo de datos</div><span class="pha"></span></div><p class="note">Los datos (favoritos, casos, brotes, notificados, cálculos y preferencias) se guardan solo en este navegador. Conviene respaldarlos antes de cambiar de teléfono o de borrar los datos del navegador.</p></div>
+  <div class="card"><h3>${ic('download',18)} Exportar</h3><p style="margin:0 0 8px">${cnt.casos} caso${cnt.casos===1?'':'s'} · ${cnt.brotes} brote${cnt.brotes===1?'':'s'} · ${cnt.fav} favorito${cnt.fav===1?'':'s'} · ${cnt.not} evento${cnt.not===1?'':'s'} relevante${cnt.not===1?'':'s'} notificado${cnt.not===1?'':'s'}</p>
    <div class="erbtn"><button class="btn" id="rdl">${ic('download',18)} Descargar archivo</button><button class="btn ghost" id="rcp">Copiar código</button><button class="btn ghost" id="rsh">${ic('share',18)} Compartir</button></div><p class="note" id="rmsg" style="margin:8px 0 0"></p></div>
   <div class="card"><h3>${ic('upload',18)} Importar</h3><p class="note" style="margin-top:0">Cargar un archivo de respaldo o pegar el código. Reemplaza los datos actuales de este navegador.</p>
-   <input type="file" id="rfi" accept=".json,application/json,text/plain"><textarea id="rta" rows="3" placeholder="…o pegar aquí el código de respaldo" style="margin-top:8px;width:100%"></textarea>
+   <label class="btn ghost sm rfib">${ic('upload',16)} Elegir archivo<input type="file" id="rfi" accept=".json,application/json,text/plain" hidden></label><span class="note rfin" id="rfin">Ningún archivo elegido</span><textarea id="rta" rows="3" placeholder="…o pegar aquí el código de respaldo" style="margin-top:8px;width:100%"></textarea>
    <button class="btn" id="rim" style="margin-top:8px">Importar</button><p class="note" id="rim2" style="margin:8px 0 0"></p></div>`;
   const fn='EpiGuia_respaldo_'+iso(new Date())+'.json';
   $('#rdl').onclick=async()=>{const dl=window.claude&&typeof window.claude.use==='function'?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),3000))]).catch(()=>null):null;
@@ -3893,7 +3900,7 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     try{const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();$('#rmsg').textContent='Si no se descargó, usar «Copiar código» o «Compartir».'}catch(e){$('#rmsg').textContent='Este navegador no permite descargar; usar «Copiar código».'}};
   $('#rcp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#rmsg').textContent='Código copiado. Guárdalo en una nota o envíatelo.'}catch(e){$('#rta').value=txt;$('#rta').select();$('#rmsg').textContent='Seleccionar el código del cuadro de importar y copiarlo manualmente.'}};
   $('#rsh').onclick=async()=>{try{const f=new File([txt],fn,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Respaldo EpiGuía SV'});else await navigator.share({title:'Respaldo EpiGuía SV',text:txt})}catch(e){$('#rmsg').textContent='No se pudo compartir; usar «Copiar código».'}};
-  $('#rfi').onchange=()=>{const f=$('#rfi').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#rta').value=r.result};r.readAsText(f)};
+  $('#rfi').onchange=()=>{const f=$('#rfi').files[0];if(!f)return;$('#rfin').textContent=f.name;const r=new FileReader();r.onload=()=>{$('#rta').value=r.result};r.readAsText(f)};
   let arm=false;$('#rim').onclick=()=>{let d;try{d=JSON.parse($('#rta').value.trim())}catch(e){$('#rim2').textContent='El código no es válido.';return}
     if(!d||d.app!=='EpiGuia SV'||!d.datos){$('#rim2').textContent='No parece un respaldo de EpiGuía SV.';return}
     if(!arm){arm=true;$('#rim').textContent='Tocar de nuevo para reemplazar los datos';return}
@@ -3901,8 +3908,9 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.15';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
+const APPV='3.15.1';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL · v'+APPV}
 const NOVEDADES=[
+ ['3.15.1','21/12/2026',['Revisión de detalles en teléfono y computadora: la X de Novedades ya no se sale; el instrumento del RSI se lee en una columna en el teléfono; fechas del caso a lo ancho en pantallas angostas; campos alineados en calculadoras; nombres cortos en Comparar; íconos que no se veían; enlace «Atrás» en las páginas de Más; y otros ajustes menores.']],
  ['3.15','21/12/2026',['Esquema vacunal en el informe del caso: con la edad aparecen las vacunas que le corresponden; se marca cada una con su fecha y la fuente (dato verbal o tarjeta de vacunación). Si se deja en blanco, el informe dice «Sin datos de vacunación».','El resumen del informe incluye el tratamiento.']],
  ['3.14','21/12/2026',['Informe del caso en su propia pantalla: los datos se llenan a la izquierda y el informe se arma a la derecha mientras se escribe (en el teléfono, se cambia entre «Datos» y «Vista previa»).','Botón «Informe» en el encabezado del caso, siempre a la vista.']],
 ['3.13.1','21/12/2026',['Caso en computadora: la sección completa de línea de tiempo (imagen y editor) pasa a la columna izquierda, debajo de «Generar informe», y ya no se repite en el panel derecho.']],
@@ -4075,7 +4083,7 @@ function rsi(){const T=Object.assign({ev:'',ent:null,r:Array(11).fill(null)},sto
 /* ===== Comentarios ===== */
 const CMT_T=['Error en el contenido','Sugerencia','Algo no funciona','Otro'];
 function comentarios(){const ctx=store.get('cmt_ctx','')||'';let tipo=CMT_T[0];
-  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Enviar comentario</div><span class="pha"></span></div><p class="note">Reporte de errores o sugerencias, con envío al autor por WhatsApp o correo.</p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Enviar comentario</div><span class="pha"></span></div><p class="note">Reporte de errores o sugerencias, con envío al autor por WhatsApp o correo.</p></div>
    <div class="card"><label class="fl">Tipo</label><div class="chips" id="cty">${CMT_T.map((t,i)=>`<button class="chip ${i?'':'on'}" data-t="${i}">${t}</button>`).join('')}</div>
     <label class="fl" style="margin-top:12px">¿Sobre qué parte?</label><input type="text" id="cpl" placeholder="Ej.: ficha de dengue, calendario…" value="${esc(ctx)}" style="width:100%">
     <label class="fl" style="margin-top:12px">Comentario</label><textarea id="ctx" rows="5" style="width:100%" placeholder="Descripción del error o de la sugerencia. Si se refiere a un dato, indicar la fuente y la página."></textarea>
@@ -4098,7 +4106,7 @@ function qrSVG(t,px){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getMo
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+m} ${r+m}h1v1h-1z`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s} ${s}" width="${px}" height="${px}" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#fff"/><path d="${p}" fill="#111"/></svg>`}
 function compartirApp(){const svg=qrSVG(APPURL,240);
-  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Compartir la app</div><span class="pha"><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button></span></div><p class="note">El código se escanea con la cámara del teléfono; también puede enviarse el enlace.</p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Compartir la app</div><span class="pha"><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button></span></div><p class="note">El código se escanea con la cámara del teléfono; también puede enviarse el enlace.</p></div>
    <div class="card qrc"><div class="qrbox">${svg}</div><b class="qrt">EpiGuía SV</b><small class="qrs">Vigilancia epidemiológica · lineamientos MINSAL</small><code class="qru">${APPURL.replace('https://','')}</code>
     <div class="erbtn" style="justify-content:center"><button class="btn" id="qsh">${ic('share',18)} Enviar enlace</button><button class="btn ghost" id="qcp">Copiar enlace</button><button class="btn ghost" id="qdl">${ic('download',18)} Descargar QR</button></div><p class="note" id="qmsg" style="margin:8px 0 0"></p></div>
    <p class="note">El enlace abre la versión en línea, siempre actualizada. Para usarla sin internet, compartir también el archivo «EpiGuía SV sin internet».</p>`;
@@ -4436,7 +4444,7 @@ const MANUAL=[
   ['Novedades','Cuando sale una versión nueva aparece un aviso en Inicio; el historial completo está en Acerca de.'],
   ['Sin internet','La versión descargable (archivo HTML) funciona sin conexión, con los formularios incluidos. Las alertas internacionales quedan como estaban el día en que se generó.'],
   ['En computadora','Menú lateral colapsable con el +, y las secciones se organizan en columnas para aprovechar la pantalla.']]]];
-function acerca(){$('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Acerca de EpiGuía SV</div><span class="pha"></span></div></div><div class="brandl"><span class="brandi">${logoSVG(30)}</span><div><b>EpiGuía <em>SV</em></b><small>Vigilancia epidemiológica · Lineamientos MINSAL · v${APPV}</small></div></div>
+function acerca(){$('#app').innerHTML=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Acerca de EpiGuía SV</div><span class="pha"></span></div></div><div class="brandl"><span class="brandi">${logoSVG(30)}</span><div><b>EpiGuía <em>SV</em></b><small>Vigilancia epidemiológica · Lineamientos MINSAL · v${APPV}</small></div></div>
   <div class="pendbox">${ic('alert',18)}<div><b>Prototipo no oficial.</b> Herramienta de consulta basada en los lineamientos del MINSAL listados abajo. No sustituye el documento oficial vigente ni el criterio clínico, y no es una aplicación oficial del Ministerio de Salud.</div></div>
   <div class="card"><h3>${ic('info',18)} Versión</h3><p>v${APPV} · contenido revisado el 24/11/2026<br>61 eventos del VIGEPES 2024 en 9 grupos · ${D.fm.length} formularios · ${Object.keys(D.glos).length} abreviaturas</p></div>
   <div class="sh" id="manual">Manual de uso</div><button class="lnk" onclick="bienvenida()" style="margin:0 0 8px">Ver el recorrido de bienvenida</button>
@@ -5039,7 +5047,7 @@ function brotes(){
 function iaasB(b){return b.map(x=>x.li?li(x.li):x.ol?'<ol>'+x.ol.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol>':x.h?`<p><b>${esc(x.h)}</b></p>`:x.tab?tabla(x.tab):x.sub?x.sub.map(s=>sec('doc',esc(s.t),iaasB(s.b),s.src)).join(''):x.p?`<p>${lk(esc(x.p))}</p>`:'').join('')}
 function iaasTasa(k){store.set('tasas',{k,a:'',n:'',m:null,pl:''});go('tasas')}
 function iaas(){const I=D.iaas;
-  let h=`<div class="phd"><div class="phr"><div class="title">Infecciones asociadas a la atención (IAAS)</div><span class="pha"><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button></span></div><p class="note">${esc(I.intro)}</p></div>`;
+  let h=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Infecciones asociadas a la atención (IAAS)</div><span class="pha"><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button></span></div><p class="note">${esc(I.intro)}</p></div>`;
   h+=`<button class="linkc" onclick="go('ev-32')">${ic('lungs',18)}<span><b>Neumonías</b><small>Ficha del evento y su notificación en el VIGEPES</small></span>${ic('chev',18)}</button>`;
   const bVent=`<button class="linkc" onclick="go('iaasvent')">${ic('clock',18)}<span><b>Ventanas de tiempo de IAAS</b><small>¿El inicio cae en el plazo de la definición? NAV, catéter, sonda, ISQ, recién nacidos y medición puntual</small></span>${ic('chev',18)}</button>`,bMP=`<button class="linkc" onclick="go('iaasmp')">${ic('target',18)}<span><b>Calculadora de medición puntual</b><small>Prevalencias del anexo 3 con IC 95 %, por servicio y control de calidad</small></span>${ic('chev',18)}</button>`;
   h+=bVent+bMP;
@@ -5351,7 +5359,7 @@ function curvaL(){let S=Object.assign({txt:'',m:'',tit:''},store.get('curva',{})
      <button class="lnk" id="cvclr">Borrar la lista</button></div></div>
    <div class="tlr"><div class="card" id="cvc"><div class="segc mini" id="cvm"><button data-cm="dia">Por día</button><button data-cm="se">Por semana epidemiológica</button></div><div id="cvo"></div></div><div id="cvs"></div></div></div>`;
   const draw=()=>{const {ok,bad}=cvParse(S.txt);const o=$('#cvo'),s=$('#cvs');window._shareTxt='';
-    if(!ok.length){$('#cvm').hidden=true;o.innerHTML=vacio('chart','Sin fechas todavía','Pegar las fechas de inicio de síntomas a la izquierda.')+(bad.length?`<div class="pwarn">${ic('alert',18)} No se reconoció ninguna fecha (${bad.length} línea${bad.length>1?'s':''}).</div>`:'');s.innerHTML='';return}
+    if(!ok.length){$('#cvm').hidden=true;o.innerHTML=vacio('chart','Sin fechas todavía',`Pegar las fechas de inicio de síntomas ${WIDE.matches?'a la izquierda':'arriba'}.`)+(bad.length?`<div class="pwarn">${ic('alert',18)} No se reconoció ninguna fecha (${bad.length} línea${bad.length>1?'s':''}).</div>`:'');s.innerHTML='';return}
     $('#cvm').hidden=false;const md=S.m||((ok[ok.length-1].E-ok[0].E)/DAY>35?'se':'dia');document.querySelectorAll('#cvm [data-cm]').forEach(b=>b.classList.toggle('on',b.dataset.cm===md));
     const cnt={};ok.forEach(c=>cnt[c.c]=(cnt[c.c]||0)+1);let cats=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);if(cats.length>6){const keep=cats.slice(0,5);ok.forEach(c=>{if(!keep.includes(c.c))c.c='Otros'});cats=keep.concat('Otros')}
     const B=cvBins(ok,md);const svg=cvSVG(B,cats,md,S.tit.trim());const pk=B.reduce((a,b)=>b.n>a.n?b:a,B[0]);
@@ -5370,7 +5378,7 @@ function curvaL(){let S=Object.assign({txt:'',m:'',tit:''},store.get('curva',{})
   draw()}
 
 function centinela(){
-  let h=`<div class="phd"><div class="phr"><div class="title">Vigilancia centinela</div><span class="pha"></span></div><p class="note">Subsistema complementario del VIGEPES en establecimientos designados. Formularios: VIGI-CENTINELA 01 y VIGEPES 02.</p></div>`;
+  let h=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Vigilancia centinela</div><span class="pha"></span></div><p class="note">Subsistema complementario del VIGEPES en establecimientos designados. Formularios: VIGI-CENTINELA 01 y VIGEPES 02.</p></div>`;
   Object.entries(D.cen).forEach(([k,c])=>h+=`<button class="linkc" onclick="go('cen-${k}')">${ic('radar',18)}<span><b>${esc(c.titulo)}</b><small>${c.tags.join(' · ')}</small></span>${ic('chev',18)}</button>`);
   $('#app').innerHTML=h;
 }
@@ -5384,7 +5392,7 @@ function centinelaDet(k){
   $('#app').innerHTML=h;bindChecks();
 }
 function formularios(){
-  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Formularios</div><span class="pha"></span></div><p class="note">Formularios oficiales del VIGEPES 2024 (anexos 1–12). Cada uno abre su vista; el PDF incluye el formulario y su instructivo de llenado.</p></div>
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="history.length>1?history.back():go('mas')">${ic('back',18)} Atrás</button><div class="phr"><div class="title">Formularios</div><span class="pha"></span></div><p class="note">Formularios oficiales del VIGEPES 2024 (anexos 1–12). Cada uno abre su vista; el PDF incluye el formulario y su instructivo de llenado.</p></div>
   <button class="linkc" onclick="go('matriz')">${ic('list',18)}<span><b>Formularios y muestras por evento</b><small>Tabla de qué formularios lleva cada evento y qué muestra tomar</small></span>${ic('chev',18)}</button>
   <div class="fgrid">`+D.fm.map(f=>`<div class="fcard" onclick="go('form-${f.slug}')"><img loading="lazy" src="${fsrc(f.imgs[0])}" alt="${esc(f.code)}"><div class="fc"><b>${esc(f.code)}</b><span>${esc(f.name)}</span></div></div>`).join('')+`</div>`+
   sec('▤','Otros formatos',D.otrosForm.map(([c,d,s])=>`<div class="form"><div class="code">${esc(c)}</div><div>${esc(d)}<div class="note">${esc(s)}</div></div></div>`).join(''))+
