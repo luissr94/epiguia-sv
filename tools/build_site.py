@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Arma la carpeta de EpiGuía SV para GitHub Pages a partir del index.html de Claude.
-Uso: build_site.py <index.html de Claude> <carpeta con forms/ y news.json> <carpeta de salida>
+"""Arma la carpeta de EpiGuía SV para GitHub Pages a partir de src/index.html.
+Uso: build_site.py <src/index.html> <carpeta con forms/ y news.json> <carpeta de salida>
 Agrega: dirección propia (APPURL), app instalable y modo sin internet (manifest, sw.js, íconos).
-No cambia nada de la página de Claude."""
+Quita las etiquetas meta que solo usa la copia publicada como artefacto."""
 import sys, os, re, shutil, json, hashlib
 from PIL import Image, ImageDraw
 
@@ -12,7 +12,9 @@ m = re.search(r"const APPV='([^']+)'", s); ver = m.group(1)
 
 # 1. dirección propia
 old = re.search(r"const APPURL=[^;]*;", s).group(0)
-s = s.replace(old, "const APPURL=(/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname))?location.origin+location.pathname:'https://claude.ai/artifact/N654SN1RM6Qk2S7tJQqBQq';", 1)
+s = s.replace(old, "const APPURL=(/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname))?location.origin+location.pathname:'https://luissr94.github.io/epiguia-sv/';", 1)
+
+s = re.sub(r'<meta name="claude:[^>]*>\n?', '', s)
 
 # 2. etiquetas de app instalable
 head = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F2933">'
