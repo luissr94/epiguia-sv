@@ -1,0 +1,35 @@
+{
+  "descargado": "2026-12-26T03:54:46-06:00",
+  "fuentes": [
+    {
+      "archivo": "oms.json",
+      "url": "https://www.who.int/api/news/diseaseoutbreaknews?$orderby=PublicationDateAndTime%20desc&$top=30&$select=Title,PublicationDateAndTime,UrlName",
+      "http": "200",
+      "ok": true
+    },
+    {
+      "archivo": "oms.html",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news",
+      "http": "200",
+      "ok": true
+    },
+    {
+      "archivo": "ops-0.html",
+      "url": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas",
+      "http": "200",
+      "ok": true
+    },
+    {
+      "archivo": "ops-1.html",
+      "url": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas?page=1",
+      "http": "200",
+      "ok": true
+    },
+    {
+      "archivo": "ops-2.html",
+      "url": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas?page=2",
+      "http": "200",
+      "ok": true
+    }
+  ]
+}
