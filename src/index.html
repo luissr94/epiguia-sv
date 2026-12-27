@@ -1056,6 +1056,59 @@ div.sinr:not(.card){text-align:center;margin-top:8px}
 .shp.mas .rt b,.shp.mas .rt small{display:block}
 nav .nsg{display:none}
 @media (min-width:960px){body.navx nav .nsg{display:block;padding:12px 10px 4px;font-size:var(--f3);font-weight:600;color:var(--mut)}body.navx nav .nsep+.nsg{padding-top:2px}}
+/* ===== 3.18 Jerarquía: 1) qué hacer y cuándo, 2) contenido, 3) apoyo ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.title,h2.title,.hero .hero-t{font-size:calc(var(--f7)*1.22);line-height:1.15;font-weight:750;letter-spacing:-.4px}
+.sh,.shx>span,.atjh>span:first-child{font-size:calc(var(--f5)*1.12);letter-spacing:-.1px}
+.sh{margin-top:30px}
+/* Plazo: texto con color solo si es urgente; lo lejano queda gris */
+.pzq{flex:0 0 74px;font-size:var(--f4);font-weight:700;line-height:1.25;color:var(--mut);font-variant-numeric:tabular-nums}
+.pzq.late{color:var(--red)}.pzq.soon{color:var(--warn)}
+.st.late,.st.soon,.st.ok,.row>.st,.pz span.st{background:none;padding:0;border-radius:0;font-size:var(--f3)}
+.pz span.st.ok,.row>.st.ok{color:var(--mut);font-weight:500}
+.hpend .row,.casl .row{align-items:flex-start;padding-top:13px;padding-bottom:13px}
+.hpend .row>svg,.casl .row>svg{align-self:center;color:var(--mut)}
+.hpend .row .rt b,.casl .row .rt b{font-size:var(--f5);font-weight:700;line-height:1.3}
+.hpend .row .rt small{font-size:var(--f3)}
+.hpend .lst{border-color:color-mix(in srgb,var(--mut) 55%,var(--line))}
+.nxa{display:block;font-size:var(--f4);line-height:1.35;margin:2px 0}
+.hpend>.sh{margin-top:22px}
+/* Accesos y herramientas: apoyo, con menos peso */
+.atjb b,.hq2 .hb b,.ggrid .gt b{font-weight:500}
+/* Ficha: el tipo de notificación manda; lo demás es una lista de datos */
+.fhead{background:none;border:0;padding:0;margin-bottom:14px}
+.fhead .ft{margin:0 0 4px}.fhead h2.title{margin:2px 0}
+.fhead .gbad{font-size:var(--f4);margin-bottom:14px}
+.fhead .sum{display:grid;gap:0 24px;background:none;border:0;padding:0;margin:0}
+.fhead .sum .sc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0;min-width:0}
+.fhead .sum .sc.urg{border-top:0;padding:0 0 12px}
+.fhead .sum .sc.urg span{color:var(--mut)}
+.fhead .sum .sc.urg b{font-size:calc(var(--f6)*1.12);line-height:1.25;color:var(--ink)}
+.fhead .sum.inm .sc.urg b{color:var(--red)}
+.fhead .sum .sc:not(.urg) b{font-size:var(--f4);font-weight:600}
+/* Lista de eventos: el nombre primero; número y tipo en gris */
+.evl .rn,.evl .rn.inm,.evl .rn.sem{color:var(--mut);font-weight:500}
+.evl .row .rt b{font-size:var(--f5);font-weight:650}
+.evl .u,.evl .u.inm,.evl .u.sem,.evl .u.cen{color:inherit;font-weight:500}
+.legend{display:none}
+/* Caso: título = paciente y evento; el próximo plazo resalta */
+.csub{font-size:var(--f4)}
+.cevb{background:none;border:0;padding:0;margin:0;justify-content:flex-start}.cevb .rn,.cevb .rt{display:none}
+.cpz.nx{padding-top:16px;padding-bottom:16px}
+.cpz.nx .pzt b{font-size:calc(var(--f5)*1.1);font-weight:700;line-height:1.3}
+.cpz.nx .pzt small{font-size:var(--f3);color:var(--ink)}
+.cpz.nx span.st{font-size:var(--f5)}
+.cpz:not(.nx) .pzt b{font-weight:550}
+#c-dat{margin-top:18px}
+@media (min-width:960px){.fhead .sum .sc.urg{grid-column:1/-1}}
+.shx .lnk{font-size:var(--f3);font-weight:600}
+.pha:has(.cnew){margin-right:0}
+#cint{position:relative}.cevb:has(+#cp .sh){position:absolute;right:0;top:-6px;z-index:1}
+#cint>#cp>.sh:first-child{margin-top:8px}
+@media (min-width:960px){.fhead .sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:719px){.phd:has(#ctit){position:relative}.phd:has(#ctit) .pha{position:absolute;right:0;top:0;margin:0}.phd:has(#ctit) .phr{padding-top:6px}}
+.fhead .sum .sc.urg{grid-column:1/-1}
+@media (max-width:719px){.phd:has(#ctit) .phr{padding-top:14px}#cint{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -3775,37 +3828,39 @@ function nuevoCaso(pre,noGo){const id=Date.now().toString(36);const now=new Date
   const L=casosAll().filter(x=>!x.tmp);L.unshift(c);casoSave(L);if(!noGo)go('caso-'+id);return id}
 function relT(f){const now=new Date();const h=(f-now)/3600000;if(h<0)return ['late','Vencido'];if(h<24)return ['soon',h<1?'En menos de 1 h':'En '+Math.round(h)+' h'];const d=Math.round(h/24);return [d<=2?'soon':'ok','En '+d+' día'+(d>1?'s':'')]}
 function casoRow(c){const e=D.eventos.find(x=>x.n===c.ev);const p=c.act?casoProx(c):null;const t=p?relT(p.f):null;
-  return `<div class="row" onclick="go('caso-${c.id}')"><span class="rn ${e?urg(e):''}">${e?e.n:'?'}</span><div class="rt"><b>${esc(c.ref||'Sin identificador')}, ${esc(e?e.titulo:'Evento sin elegir')}</b><small>${CEST.find(x=>x[0]===c.est)[1]}${p?`. Próximo: ${esc(p.l)}`:c.act?'. Sin plazos pendientes':''}${e?`. Acciones ${store.get('ck_c'+c.id,[]).length}/${casoAcc(c).length}`:''}</small></div>${t?`<span class="st ${t[0]}">${t[1]}</span>`:''}</div>`}
+  return `<div class="row" onclick="go('caso-${c.id}')"><span class="pzq ${t?t[0]:''}">${t?t[1]:c.act?'Sin plazos':'Cerrado'}</span><div class="rt"><b>${esc(c.ref||'Sin identificador')}, ${esc(e?e.titulo:'Evento sin elegir')}</b>${p?`<span class="nxa">${esc(p.l)}</span>`:''}<small>${CEST.find(x=>x[0]===c.est)[1]}${e?`, ${store.get('ck_c'+c.id,[]).length} de ${casoAcc(c).length} acciones`:''}</small></div>${ic('chev',18)}</div>`}
 function casos(){return caso()}
 function casoAcc(c){const e=D.eventos.find(x=>x.n===c.ev);if(!e)return [];const dp=D.deep[e.n];return dp&&dp.acciones&&dp.acciones.length?dp.acciones:RUTA.map(([t,d])=>`${t}: ${d}`)}
-function casoDet(id){const L=casosAll();const c=L.find(x=>x.id===id);if(!c)return casos();const sv=()=>{casoSave(L.map(x=>x.id===id?c:x));flashG()};
-  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso')">${ic('back',18)} Casos</button><div class="phr"><div class="title">${c.tmp?'Nuevo caso':'Caso en seguimiento'}</div><span class="pha"><button class="btn sm cinfbt" onclick="go('informe-${c.id}')" title="Llenar datos y generar el informe">${ic('file',16)} Informe</button><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note">Todo el caso en una vista: plazos, acciones, muestras y vacunación. <span class="gsv" id="gsv">Guardado</span></p></div>
+const casoTit=(c,raw)=>{const e=D.eventos.find(x=>x.n===c.ev);const t=[c.ref||(e?'':'Caso sin identificador'),e?e.titulo:''].filter(Boolean).join(', ');return raw?t:esc(t)};
+const casoSub=c=>{const e=D.eventos.find(x=>x.n===c.ev);return CEST.find(x=>x[0]===c.est)[1]+(e?`. ${tipoN(e)}; confirma por ${e.conf.toLowerCase()}`:'')};
+function casoDet(id){const L=casosAll();const c=L.find(x=>x.id===id);if(!c)return casos();const dat=!c.tmp&&c.ev&&!WIDE.matches;const sv=()=>{casoSave(L.map(x=>x.id===id?c:x));if(!c.tmp){$('#ctit').textContent=casoTit(c,1);$('#cest').textContent=casoSub(c)}flashG()};
+  $('#app').innerHTML=`<div class="phd"><button class="back" onclick="go('caso')">${ic('back',18)} Casos</button><div class="phr"><div class="title" id="ctit">${c.tmp?'Nuevo caso':casoTit(c)}</div><span class="pha"><button class="btn sm cinfbt" onclick="go('informe-${c.id}')" title="Llenar datos y generar el informe">${ic('file',16)} Informe</button><button class="iact" onclick="imprimir()" aria-label="Imprimir o guardar PDF" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="iact" id="cshr2" aria-label="Compartir" title="Compartir">${ic('share',20)}</button></span></div><p class="note csub"><span id="cest">${casoSub(c)}</span> <span class="gsv" id="gsv">Guardado</span></p></div>
   ${c.tmp?`<div class="ctmp" id="ctmp">${ic('info',18)}<div><b>Cálculo rápido.</b> Los plazos se calculan al elegir el evento y las fechas. Se guarda en seguimiento al escribir el identificador o con «Guardar».</div><button class="btn sm" id="ctsv">${ic('check',16)} Guardar</button></div>`:''}
-  <div class="card"><label class="fl">Identificador (iniciales o expediente)<input type="text" id="cr" value="${esc(c.ref)}" placeholder="Ej.: J.P.M. o 12345-24"></label>
+  ${dat?`<div id="cint"></div><details class="acc" id="c-dat"><summary><span class="ic">${ic('edit',18)}</span><span class="st">Datos del caso</span><span class="cv">${ic('chev',18)}</span></summary><div class="ab">`:'<div class="card">'}<label class="fl">Identificador (iniciales o expediente)<input type="text" id="cr" value="${esc(c.ref)}" placeholder="Ej.: J.P.M. o 12345-24"></label>
    <label class="fl">Evento<select id="ce"><option value="0">Elegir evento…</option>${D.eventos.map(e=>`<option value="${e.n}" ${e.n===c.ev?'selected':''}>${e.n}. ${esc(e.titulo)}</option>`).join('')}</select></label>
    <div class="asr cst" style="align-items:start"><label class="fl">Inicio de síntomas<input type="date" id="ci" data-qd value="${c.ini}"></label><label class="fl">Captación<input type="datetime-local" id="cc" data-qd value="${c.cap}"></label></div>
    <div class="fl" style="margin-top:8px">Clasificación</div><div class="segc mini" id="cs">${CEST.map(([k,l])=>`<button data-s="${k}" class="${c.est===k?'on':''}">${l}</button>`).join('')}</div>
-   <label class="fl" style="margin-top:8px">Notas<textarea id="cn" rows="2" placeholder="Muestras enviadas, contactos, pendientes…">${esc(c.nota)}</textarea></label></div>
-  <div id="cint"></div>
+   <label class="fl" style="margin-top:8px">Notas<textarea id="cn" rows="2" placeholder="Muestras enviadas, contactos, pendientes…">${esc(c.nota)}</textarea></label></div>${dat?'</details>':`
+  <div id="cint"></div>`}
   ${WIDE.matches?'':tlSec(c)}
   <div class="erbtn"><button class="btn ghost" id="cact">${c.act?ic('check',18)+' Cerrar caso':ic('back',18)+' Reabrir caso'}</button><button class="btn ghost" id="cdel">Eliminar</button></div>
   ${WIDE.matches?tlSec(c,1):''}`;
   const plz=()=>{const e=D.eventos.find(x=>x.n===c.ev);const box=$('#cp');if(!box)return;
     const R=casoPlz(c);if(!R.length){box.innerHTML=vacio('clock','Falta la captación','Se requiere la fecha y hora de captación para calcular los plazos.');return}
-    box.innerHTML=`<div class="sh">Plazos (marcar lo realizado)</div><div class="lst">${R.map(r=>{const t=r.f.getTime()<8e15&&!r.ok?relT(r.f):null;return `<label class="pz cpz${r.ok?' done':''}"><input type="checkbox" data-k="${esc(r.k)}" ${r.ok?'checked':''}><div class="pzt"><b>${esc(r.l)}</b><small>${r.t}</small></div>${r.ok?'<span class="st ok">Hecho</span>':t?`<span class="st ${t[0]}">${t[1]}</span>`:''}</label>`}).join('')}</div>
+    const nx=R.find(r=>!r.ok&&r.f.getTime()<8e15);box.innerHTML=`<div class="sh">Plazos</div><div class="lst">${R.map(r=>{const t=r.f.getTime()<8e15&&!r.ok?relT(r.f):null;return `<label class="pz cpz${r.ok?' done':''}${r===nx?' nx':''}"><input type="checkbox" data-k="${esc(r.k)}" ${r.ok?'checked':''}><div class="pzt"><b>${esc(r.l)}</b><small>${r.t}</small></div>${r.ok?'<span class="st ok">Hecho</span>':t?`<span class="st ${t[0]}">${t[1]}</span>`:''}</label>`}).join('')}</div>
       <p class="note">Plazos del VIGEPES 2024 y del lineamiento del evento.</p>`;
     box.querySelectorAll('[data-k]').forEach(x=>x.onchange=()=>{const k=x.dataset.k;c.done=(c.done||[]).filter(y=>y!==k);if(x.checked)c.done.push(k);sv();plz()})};
   const integ=()=>{const e=D.eventos.find(x=>x.n===c.ev);const box=$('#cint');
     if(!e){box.innerHTML=vacio('list','Seleccionar el evento','Aquí aparecerán sus plazos, acciones, muestras y vacunación.');return}
     const dp=D.deep[e.n];const src=dp&&!dp.solo_vig?`Lineamiento específico (${yr(dp.fuente)}), ${dp.pags}`:'VIGEPES 2024';const gen=!(dp&&dp.acciones&&dp.acciones.length);
-    box.innerHTML=`<div class="cevb"><span class="rn ${urg(e)}">${e.n}</span><div class="rt"><b>${esc(e.titulo)}</b><small>${tipoN(e)}; confirma por ${esc(e.conf.toLowerCase())}</small></div><button class="btn ghost sm" onclick="go('ev-${e.n}')">Ficha</button></div>
+    box.innerHTML=`<div class="cevb"><span class="rn ${urg(e)}">${e.n}</span><div class="rt"><b>${esc(e.titulo)}</b><small>${tipoN(e)}; confirma por ${esc(e.conf.toLowerCase())}</small></div><button class="btn ghost sm" onclick="go('ev-${e.n}')">Ver ficha</button></div>
      <div id="cp"></div>
      ${sec('✅',(gen?'Acciones (ruta general VIGEPES)':dp.confirmado?'Acciones ante caso sospechoso':'Acciones')+` <span class="acp" id="ap_c${c.id}"></span>`,checklist('c'+c.id,casoAcc(c)),gen?'VIGEPES 2024':src,{id:'c-acc'})}
      ${dp&&dp.confirmado?sec('🚨',`Ante caso confirmado <span class="acp" id="ap_cc${c.id}"></span>`,(c.est==='con'?'':'<p class="note" style="margin-top:0">Se aplica si el caso se confirma.</p>')+checklist('cc'+c.id,dp.confirmado),src,{open:c.est==='con'}):''}
      ${dp&&dp.muestras?sec('🧪','Muestras y laboratorio',li(dp.muestras),src):''}
      ${VXE[e.n]?vxSec(e.n):''}`;
     bindChecks();if(VXE[e.n]){const r=$('#vxfr');if(r&&c.ini)r.value=c.ini;vxBind(e.n)}plz();glosMark()};
-  const keep=()=>{if(!c.tmp)return;delete c.tmp;const b=$('#ctmp');if(b)b.remove();const t=document.querySelector('#app .phd .title');if(t)t.textContent='Caso en seguimiento';navBadge()};
+  const keep=()=>{if(!c.tmp)return;delete c.tmp;const b=$('#ctmp');if(b)b.remove();const t=document.querySelector('#app .phd .title');if(t)t.textContent=casoTit(c,1);navBadge()};
   $('#cr').oninput=()=>{c.ref=$('#cr').value;if(c.ref.trim())keep();sv()};{const b=$('#ctsv');if(b)b.onclick=()=>{keep();sv();toast('Caso guardado en seguimiento.')}}$('#cn').oninput=()=>{c.nota=$('#cn').value;sv()};
   $('#ce').onchange=()=>{c.ev=+$('#ce').value;sv();integ();tlBind(c,sv)};
   ['ci','cc'].forEach(i=>$('#'+i).oninput=()=>{c.ini=$('#ci').value;c.cap=$('#cc').value;sv();plz();tlBind(c,sv);const r=$('#vxfr');if(r&&c.ini){r.value=c.ini;r.dispatchEvent(new Event('input'))}});
@@ -4922,20 +4977,20 @@ function inicio(){
   const dm=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
   /* trabajo en curso */
   const cont=[];
-  {const CA=casosL().filter(c=>c.act);CA.map(c=>[c,casoProx(c)]).filter(([c,p])=>p&&(p.f-new Date())<2*DAY).sort((a,b)=>a[1].f-b[1].f).slice(0,4).forEach(([c,p])=>{const e=D.eventos.find(x=>x.n===c.ev);const t=relT(p.f);cont.push({i:'alert',t:`${esc(c.ref||'Caso')}${e?', '+esc(e.titulo):''}`,d:`<span class="st ${t[0]}" style="margin-right:6px">${t[1]}</span>${esc(p.l)}`,go:`go('caso-${c.id}')`})});
-   if(CA.length)cont.push({i:'list',t:`Casos en seguimiento (${CA.length})`,d:'Plazos y pendientes de cada caso',go:`go('casos')`})}
+  {const CA=casosL().filter(c=>c.act);CA.map(c=>[c,casoProx(c)]).filter(([c,p])=>p&&(p.f-new Date())<2*DAY).sort((a,b)=>a[1].f-b[1].f).slice(0,4).forEach(([c,p])=>{const e=D.eventos.find(x=>x.n===c.ev);const t=relT(p.f);cont.push({i:'alert',pz:t,t:esc(p.l),d:`${esc(c.ref||'Caso')}${e?', '+esc(e.titulo):''}`,go:`go('caso-${c.id}')`})});
+   if(CA.length&&!cont.length)cont.push({i:'list',t:`Casos en seguimiento (${CA.length})`,d:'Plazos y pendientes de cada caso',go:`go('casos')`})}
   brotesAct().forEach(a=>cont.push({i:'chart',t:esc(a.t),d:`${a.k} caso${a.k>1?'s':''}, último ${dm(a.u)}`,go:a.go}));
   Object.entries(D.ops).forEach(([k,o])=>{
     const f=store.get('ops_'+k,'');if(f)cont.push({i:'radar',t:`Periodos de ${o.t.toLowerCase()}`,d:`Exantema ${dm(d0(f))}`,go:`store.set('opsm_${k}','uno');go('calc-${k}')`})});
 
   const urge=cont.some(c=>c.i==='alert');
-  const pend=cont.length?`<div class="lst">${cont.map(c=>`<div class="row" onclick="${c.go}"><span class="qi">${ic(c.i,20)}</span><div class="rt"><b>${c.t}</b><small>${c.d}</small></div>${ic('chev',18)}</div>`).join('')}</div>`:'';
+  const pend=cont.length?`<div class="lst">${cont.map(c=>`<div class="row" onclick="${c.go}">${c.pz?`<span class="pzq ${c.pz[0]}">${c.pz[1]}</span>`:`<span class="qi">${ic(c.i,20)}</span>`}<div class="rt"><b>${c.t}</b><small>${c.d}</small></div>${ic('chev',18)}</div>`).join('')}</div>`:'';
   const hasHist=rec.length||fv.length||cont.length;const solo=urge&&!rec.length&&!fv.length;
   const novS=store.get('seen_v','');const showNov=novS!==APPV;
-  $('#app').innerHTML=`<div class="home"><div class="hmain">${showNov?`<div class="card novc novm"><details><summary>${ic('info',16)}<b>Novedades de la versión ${APPV}</b>${ic('chev',16)}</summary>${novedadesHTML(false).replace(/<b>Versión[^<]*<\/b> <small>[^<]*<\/small>/,'')}<button class="lnk" onclick="store.set('seen_v',APPV);go('acerca');setTimeout(()=>{const m=$('#novedades');if(m){m.open=true;m.scrollIntoView({behavior:'smooth'})}},80)">Ver todas las novedades</button></details><button class="bx" id="novx" aria-label="Cerrar novedades">×</button></div>`:''}<div class="hero"><div class="hero-t">Consulta de eventos de vigilancia</div>
+  $('#app').innerHTML=`<div class="home"><div class="hmain">${showNov?`<div class="card novc novm"><details><summary>${ic('info',16)}<b>Novedades de la versión ${APPV}</b>${ic('chev',16)}</summary>${novedadesHTML(false).replace(/<b>Versión[^<]*<\/b> <small>[^<]*<\/small>/,'')}<button class="lnk" onclick="store.set('seen_v',APPV);go('acerca');setTimeout(()=>{const m=$('#novedades');if(m){m.open=true;m.scrollIntoView({behavior:'smooth'})}},80)">Ver todas las novedades</button></details><button class="bx" id="novx" aria-label="Cerrar novedades">×</button></div>`:''}<div class="hero"><div class="hero-t${urge?' sr':''}">Consulta de eventos de vigilancia</div>
    <label class="sbox">${ic('search',18)}<input id="hq" type="search" placeholder="Evento, síntoma o código CIE-10"></label>
-   <div class="hstat"><span>${D.eventos.length} eventos</span><span><i class="sq inm"></i>${D.eventos.filter(e=>e.mod==='Individual').length} individuales</span><span><i class="sq sem" style="background:var(--sem)"></i>${D.eventos.filter(e=>e.mod!=='Individual').length} agrupados</span></div></div>
-  ${urge?`<div class="hpend"><div class="sh">Pendientes</div>${pend}</div>`:''}
+</div>
+  ${urge?`<div class="hpend"><div class="sh shx"><span>Pendientes</span><button class="lnk" onclick="go('casos')">Ver casos (${casosL().filter(c=>c.act).length})</button></div>${pend}</div>`:''}
   ${bkHTML()}
   ${atjHTML()}
   <div class="hrow${solo?' solo':''}"><div class="hse"><div class="card secard"><div class="sehd"><div><span class="sel">Semana epidemiológica</span><b class="sen">SE ${se.w}<small>-${se.y}</small></b></div>
@@ -4979,7 +5034,7 @@ function lista(focus){
     $('#chg').outerHTML=`<div class="pl">Grupos</div><div class="gvl" id="chg"><button class="gvi ${!state.grupo?'on':''}" data-g="0"><span class="gi">${ic('grid',16)}</span><b>Todos</b><small>${tot}</small></button>${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gvi ${state.grupo==g?'on':''}" data-g="${g}"><span class="gi">${ic(GI[g],16)}</span><b>${GS[g]}</b><small>${n}</small></button>`}).join('')}</div>`;
     $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()};
     $('#chf').insertAdjacentHTML('beforebegin','<div class="pl">Filtrar</div>')}
-  else if(deflt){$('#chg').outerHTML=`<div class="ggrid" id="chg">${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gt" data-g="${g}"><span class="gi">${ic(GI[g],20)}</span><b>${GS[g]}</b><small>${n} evento${n>1?'s':''}</small></button>`}).join('')}</div>`;
+  else if(false&&deflt){$('#chg').outerHTML=`<div class="ggrid" id="chg">${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gt" data-g="${g}"><span class="gi">${ic(GI[g],20)}</span><b>${GS[g]}</b><small>${n} evento${n>1?'s':''}</small></button>`}).join('')}</div>`;
     $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()}}
   const F=[['','Sin filtro'],['fav','Favoritos'],['Individual','Individual'],['Agrupada','Agrupada'],['Laboratorio','Confirma lab.']];
   $('#chf').innerHTML=F.map(([k,v])=>`<button class="chip sm ${state.filtro===k?'on':''}" data-f="${k}">${v}</button>`).join('');
@@ -5049,16 +5104,15 @@ function ficha(n){
   {let r=store.get('rec',[]).filter(x=>x!==n);r.unshift(n);store.set('rec',r.slice(0,8))}
   if(n===61) return fichaERSP(e);
   const parts=[];
-  let h=`<div class="fhead"><button class="back" onclick="history.length>1?history.back():go('eventos')">${ic('back',18)} Eventos</button>
-  <div class="ft"><span class="gbad">${ic(GI[e.g],15)} Evento ${n}, ${GS[e.g].toLowerCase()==='its'?'ITS':GS[e.g].toLowerCase()}</span><span class="fta"><button class="star noprint" onclick="imprimir()" aria-label="Imprimir" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="star" id="fsh" aria-label="Compartir">${ic('share',20)}</button><button class="star big ${favs.has(n)?'on':''}" id="fv" aria-label="Favorito" title="Favorito">${ic('star',20)}</button></span></div>
+  let h=`<div class="fhead"><div class="ft"><button class="back" onclick="history.length>1?history.back():go('eventos')">${ic('back',18)} Eventos</button><span class="fta"><button class="star noprint" onclick="imprimir()" aria-label="Imprimir" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="star" id="fsh" aria-label="Compartir">${ic('share',20)}</button><button class="star big ${favs.has(n)?'on':''}" id="fv" aria-label="Favorito" title="Favorito">${ic('star',20)}</button></span></div>
   <h2 class="title">${esc(e.titulo)}</h2>
+  <div class="gbad">Evento ${n}, ${GS[e.g].toLowerCase()==='its'?'ITS':GS[e.g].toLowerCase()}</div>
   ${resumen(e,n)}
   ${fcaseBar(n)}
   </div>
   <div class="jump" id="jump"></div>`;
   if(dp&&dp.alerta) h+=`<div class="pendbox red">${ic('alert',18)}<div><b>Atención:</b> ${esc(dp.alerta)}</div></div>`;
   if(dp&&dp.clave) h+=`<div class="kgrid">${dp.clave.map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
-  if(D.sint[n]||D.ant[n])h+=`<div class="card symc"><h3>${ic('scan',18)} Síntomas y signos</h3>${D.sint[n]?`<div class="symchips">${D.sint[n].map(s=>`<button class="chip sm" data-sq="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}${D.ant[n]?`<div class="antl"><b>Antecedente:</b> ${esc(D.ant[n])}</div>`:''}<p class="note" style="margin:8px 0 0">Orientativo, tomado de la definición de caso. Cada síntoma muestra qué otros eventos lo incluyen.</p></div>`;
   if(dp&&dp.esc){parts.push(['s-esc','Clasificación']);h+=escala(dp.esc,n)}
   parts.push(['s-def','Definición']);
   const SV=!dp||dp.solo_vig;const sv=p=>SV?'':'VIGEPES 2024, '+p;const sg=()=>SV?'':`Lineamiento específico (${yr(dp.fuente)}), ${dp.pags}`;
@@ -5073,6 +5127,7 @@ function ficha(n){
   if(D.inmNeg.includes(n))nt.push('Notificación negativa semanal: si no hubo casos, reportarlo en VIGEPES 04 al SIBASI (Norma técnica de inmunoprevenibles 2023, art. 34).');
   h+=sec('📝','Notificación',li(nt)+(dp&&dp.notif&&dp.notif.length?(SV?'':`<p class="sub">Lineamiento específico</p>`)+li(dp.notif):''),sv('pp. 6–7 y 32'),{id:'s-not',open:true});
   if(MTZ[n]){parts.push(['s-m24','Muestra 24 h']);h+=mtzBox(n)}
+  if(D.sint[n]||D.ant[n])h+=`<div class="card symc"><h3>${ic('scan',18)} Síntomas y signos</h3>${D.sint[n]?`<div class="symchips">${D.sint[n].map(s=>`<button class="chip sm" data-sq="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}${D.ant[n]?`<div class="antl"><b>Antecedente:</b> ${esc(D.ant[n])}</div>`:''}<p class="note" style="margin:8px 0 0">Orientativo, tomado de la definición de caso. Cada síntoma muestra qué otros eventos lo incluyen.</p></div>`;
   if(D.veco[n]){parts.push(['s-com','Comunidad']);h+=vecoSec(n)}
   if(dp){
     if(dp.muestras){parts.push(['s-mue','Muestras']);h+=sec('🧪','Muestras y laboratorio',li(dp.muestras),sg(),{id:'s-mue'})}
@@ -5124,13 +5179,12 @@ const RUTA=[
    ['Cierre','Caso cerrado cuando se tienen resultados de confirmación o descarte, elementos clínico-epidemiológicos y todas las medidas de control realizadas. Si se confirma, actualizar la confirmación en VIGEPES.']];
 function caso(){
   const steps=RUTA;
-  const L=casosL(),A=L.filter(c=>c.act),C=L.filter(c=>!c.act);
-  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Casos</div><span class="pha"></span></div><p class="note">Plazos, acciones e informe de cada caso. Se guardan solo en este dispositivo; usar iniciales o número de expediente.</p></div>
-   <button class="btn cnew" onclick="nuevoCaso()">${ic('plus',18)} Nuevo caso</button>
-   <div class="sh">En seguimiento (${A.length})</div>${A.length?`<div class="lst">${A.map(casoRow).join('')}</div>`:vacio('list','Sin casos en seguimiento','«Nuevo caso» calcula los plazos al elegir el evento y las fechas. Se guarda al escribir el identificador.')}
+  const pf=c=>{const p=casoProx(c);return p?p.f.getTime():9e15};const L=casosL(),A=L.filter(c=>c.act).sort((a,b)=>pf(a)-pf(b)),C=L.filter(c=>!c.act);
+  $('#app').innerHTML=`<div class="phd"><div class="phr"><div class="title">Casos</div><span class="pha"><button class="btn cnew" onclick="nuevoCaso()">${ic('plus',18)} Nuevo caso</button></span></div></div>
+   <div class="sh">En seguimiento (${A.length})</div>${A.length?`<div class="lst casl">${A.map(casoRow).join('')}</div><p class="note">Ordenados por el plazo más próximo. Se guardan solo en este dispositivo; usar iniciales o número de expediente.</p>`:vacio('list','Sin casos en seguimiento','«Nuevo caso» calcula los plazos al elegir el evento y las fechas. Se guarda al escribir el identificador.')}
    ${C.length?`<details class="acc" style="margin-top:14px"><summary><span class="ic">${ic('check',18)}</span><span class="st">Cerrados (${C.length})</span><span class="cv">${ic('chev',18)}</span></summary><div class="ab"><div class="lst">${C.map(casoRow).join('')}</div></div></details>`:''}
    <div class="sh">Herramientas ante un caso</div>
-   <div class="hub">
+   <div class="hub hq2">
     <button class="hb" onclick="go('asistente')"><span class="qi">${ic('scan',20)}</span><span><b>Asistente por síntomas</b><small>Definiciones de caso que cumple y criterios faltantes</small></span>${ic('chev',18)}</button>
     <button class="hb" onclick="store.set('opsm_sarampion','uno');go('calc-sarampion')"><span class="qi">${ic('radar',20)}</span><span><b>Periodos de investigación</b><small>Sarampión y rubéola (calculadora OPS) desde la fecha de exantema</small></span>${ic('chev',18)}</button>
     <button class="hb" onclick="go('muestras')"><span class="qi">${ic('tube',20)}</span><span><b>Toma de muestras</b><small>Muestras de todas las fichas, por evento o por tipo</small></span>${ic('chev',18)}</button>
