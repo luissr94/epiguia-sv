@@ -1087,10 +1087,9 @@ nav .nsg{display:none}
 .fhead .sum.inm .sc.urg b{color:var(--red)}
 .fhead .sum .sc:not(.urg) b{font-size:var(--f4);font-weight:600}
 /* Lista de eventos: el nombre primero; número y tipo en gris */
-.evl .rn,.evl .rn.inm,.evl .rn.sem{color:var(--mut);font-weight:500}
+.rn,.rn.inm,.rn.sem,.favc .n.inm,.favc .n.sem{color:var(--mut);font-weight:500}
 .evl .row .rt b{font-size:var(--f5);font-weight:650}
 .evl .u,.evl .u.inm,.evl .u.sem,.evl .u.cen{color:inherit;font-weight:500}
-.legend{display:none}
 /* Caso: título = paciente y evento; el próximo plazo resalta */
 .csub{font-size:var(--f4)}
 .cevb{background:none;border:0;padding:0;margin:0;justify-content:flex-start}.cevb .rn,.cevb .rt{display:none}
@@ -1109,10 +1108,26 @@ nav .nsg{display:none}
 @media (max-width:719px){.phd:has(#ctit){position:relative}.phd:has(#ctit) .pha{position:absolute;right:0;top:0;margin:0}.phd:has(#ctit) .phr{padding-top:6px}}
 .fhead .sum .sc.urg{grid-column:1/-1}
 @media (max-width:719px){.phd:has(#ctit) .phr{padding-top:14px}#cint{margin-top:18px}}
+/* Barra de secciones con la actual marcada */
+.jump button.on{background:var(--pri);border-color:var(--pri);color:#fff}html.dk .jump button.on{color:var(--onpri)}
+.jump{gap:8px}
+/* Vigencia al inicio de la ficha */
+.vgtop{display:flex;gap:6px;align-items:flex-start;width:100%;padding:0;margin:-6px 0 14px;border:0;background:none;font:inherit;font-size:var(--f3);line-height:1.4;color:var(--mut);text-align:left;cursor:pointer}
+.vgtop svg{flex:0 0 auto;margin-top:1px}.vgtop.nv,.vgtop.nv b{color:var(--warn)}.vgtop:hover span{text-decoration:underline}
+#res>.cnt{margin:4px 2px 0}
+/* Informe por secciones */
+.infs{border-top:1px solid var(--line)}.infs>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}
+.infs>summary::-webkit-details-marker{display:none}.infs>summary>svg{flex:0 0 auto;color:var(--mut);transition:transform .2s}.infs[open]>summary>svg{transform:rotate(90deg)}
+.ist{flex:1;min-width:0}.ist b{display:block;font-size:var(--f5);font-weight:700}.ist small{display:block;font-size:var(--f3);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.infs[open] .ist small,.ist small:empty{display:none}
+.isn{flex:0 0 auto;font-size:var(--f3);color:var(--mut);font-variant-numeric:tabular-nums}
+.infs{scroll-margin-top:calc(var(--hh,65px) + 8px)}.infs .cinfg{padding-bottom:8px}.insig{margin:4px 0 14px}.inlug{justify-self:start;margin:2px 0 8px}
+/* Zonas de toque de 44 px en pantallas táctiles */
+@media (pointer:coarse){.jump button,.fbtn,.cmpb,.secal,.qdc button{min-height:44px}.fch{gap:8px}.fch a{min-width:44px;min-height:44px;display:inline-grid;place-items:center}.jump button{padding-inline:14px}.symchips,.chips{gap:8px}.vgtop{min-height:44px;align-items:center}.ctc button{min-width:44px;min-height:44px}.cinfg input:not([type=checkbox]),.seq input{min-height:44px}.news .nt,#news .nt{padding-block:6px}}
+@media (min-width:960px){.insig{display:none}}
 </style>
 </head>
 <body>
-<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL (v3.17)</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bsrch" aria-label="Buscar evento" title="Buscar evento" onclick="if(location.hash==='#buscar'){const q=document.querySelector('#app input[type=search],#app #q');if(q)q.focus()}else go('buscar')"><span data-ic="search"></span></button><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
+<header><button class="logo" id="blogo" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><circle cx="21" cy="21" r="11"/><path d="M21 15.5v11M15.5 21h11"/><path d="M29.5 29.5 36 36" stroke-width="5.2"/></g></svg></button><div class="htxt"><h1>EpiGuía SV</h1><small id="hver">Lineamientos MINSAL (v3.18)</small></div><span class="gsav" id="gsav" role="status" aria-live="polite"></span><button class="thb" id="bsrch" aria-label="Buscar evento" title="Buscar evento" onclick="if(location.hash==='#buscar'){const q=document.querySelector('#app input[type=search],#app #q');if(q)q.focus()}else go('buscar')"><span data-ic="search"></span></button><button class="thb" id="bthm" aria-label="Apariencia" title="Apariencia" onclick="go('tema')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></header>
 <div class="wrap" id="app"></div>
 <nav id="nav">
  <button data-v="inicio"><span class="i" data-ic="home"></span><span class="lb">Inicio</span></button>
@@ -3472,7 +3487,7 @@ function dosis(a){return '<div class="dcards">'+a.map(x=>{const m=x.match(/^([^:
 function tabla(t){return `<div class="tb"><div class="tt">${esc(t.t)}</div><table><thead><tr>${t.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="v"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>${t.n?`<div class="tn">${esc(t.n)}</div>`:''}</div>`}
 function fuentesFicha(e,dp){  const L=[[VIG,dp&&dp.solo_vig?'Toda la ficha':'Definición y notificación']];if(dp&&!dp.solo_vig)L.push([dp.fuente,'Precisiones, muestras, tratamiento y acciones']);
   return `<div class="fsrc"><div class="fsh">${ic('book',16)} Fuentes de esta ficha</div>${L.map(([f,u])=>`<div class="fsi"><span class="yr${+yr(f)<=2021?' old':''}">${yr(f)}</span><div><b>${esc(f)}</b><small>${u}</small></div></div>`).join('')}
-  ${vigFicha(e.n)}${dp&&dp.solo_vig?'<div class="fsd">El VIGEPES no remite a un lineamiento específico para este evento.</div>':''}<div class="fsd">Contenido revisado en EpiGuía el 19/11/2026. Verificar siempre con el documento oficial vigente.</div><button class="lnk fcm noprint" onclick="comentar('Ficha: ${esc(e.titulo).replace(/'/g,'’')}')">${ic('info',16)} Reportar un error en esta ficha</button></div>`}
+  ${vigFicha(e.n)}${dp&&dp.solo_vig?'<div class="fsd">El VIGEPES no remite a un lineamiento específico para este evento.</div>':''}<div class="fsd">Contenido revisado en EpiGuía el ${FREV}. Verificar siempre con el documento oficial vigente.</div><button class="lnk fcm noprint" onclick="comentar('Ficha: ${esc(e.titulo).replace(/'/g,'’')}')">${ic('info',16)} Reportar un error en esta ficha</button></div>`}
 
 const yr=s=>(String(s).match(/(19|20)\d{2}/g)||[]).pop()||'s. f.';
 
@@ -3891,7 +3906,21 @@ function infForm(c){const I=c.inf||{};const C=D.pob.censo;const {dep,mun}=infLug
     else if(t==='area')x=`<textarea data-i="${k}" rows="2" placeholder="${ph}">${v}</textarea>`;
     else x=`<input type="text" data-i="${k}" value="${v}" placeholder="${ph}">`;
     return `<label class="fl${w?' cw':''}">${l}${x}</label>`};
-  return `<p class="note" style="margin-top:0">Todo es opcional y se guarda solo en este dispositivo. El informe sigue el orden de los formatos de brote del MINSAL: datos generales, resumen, línea de tiempo, clínica, laboratorio, acciones y conclusión.</p><div class="cinfg">${INF_F.map(f).join('')}</div>`}
+  const S=infSecs(),ab=infAbre(c);
+  return `<p class="note" style="margin-top:0">Todo es opcional y se guarda solo en este dispositivo.</p>${S.map((x,i)=>`<details class="infs" data-sec="${i}" ${ab(i)?'open':''}><summary><span class="ist"><b>${x.t}</b><small></small></span><span class="isn"></span>${ic('chev',18)}</summary><div class="cinfg">${i===0?infLugUlt(I):''}${x.f.map(f).join('')}</div>${S[i+1]?`<button type="button" class="btn ghost sm insig" data-sig="${i+1}">Siguiente: ${S[i+1].t}</button>`:''}</details>`).join('')}`}
+/* Secciones del informe (v3.18): cada una muestra su avance y, plegada, un resumen de lo escrito */
+function infSecs(){const S=[];INF_F.forEach(f=>{if(f[0]==='h')S.push({t:f[1],f:[]});else S[S.length-1].f.push(f)});return S}
+function infLleno(I,f){return f[0]==='ctab'?ctabV(I.ctab).rows.some(r=>r.some(v=>v&&v.trim())):f[0]==='vx'?!!(I.vx&&(I.vx.src||Object.values(I.vx.d||{}).some(g=>g.ok))):!!I[f[0]]}
+const INFAB={};
+function infAbre(c){const A=INFAB[c.id]||(INFAB[c.id]={});if(!('ini' in A)){const I=c.inf||{};const k=infSecs().findIndex(x=>x.f.some(f=>!infLleno(I,f)));A.ini=k<0?0:k}
+  return i=>i in A?A[i]:(WIDE.matches||i===A.ini)}
+function infVal(I,f){const [k,,t]=f,v=I[k];if(!infLleno(I,f))return '';if(k==='ctab'){const n=ctabV(I.ctab).rows.filter(r=>r.some(v=>v&&v.trim())).length;return `${n} contacto${n>1?'s':''}`}
+  if(k==='vx')return I.vx.src||'Vacunas registradas';if(t==='date')return dmy(d0(v));const L=infLug(I);if(t==='dep')return L.dep?L.dep.n:'';if(t==='mun')return L.mun?L.mun.n:'';if(t==='dis')return L.dis?L.dis.n:'';return String(v)}
+function infSecUpd(c){const I=c.inf||{};infSecs().forEach((x,i)=>{const d=document.querySelector(`#c-inf [data-sec="${i}"]`);if(!d)return;const n=x.f.filter(f=>infLleno(I,f)).length;
+  d.querySelector('.isn').textContent=n===x.f.length?'Completo':`${n} de ${x.f.length}`;d.querySelector('small').textContent=x.f.map(f=>infVal(I,f)).filter(Boolean).join(', ')})}
+/* Lugar del último informe: se ofrece, no se llena solo, porque el paciente puede ser de otro municipio */
+function infLugUlt(I){const U=store.get('inf_last',{});if(I.dep||!U.dep)return '';const {dep,mun}=infLug(U);if(!dep)return '';
+  return `<button type="button" class="btn ghost sm cw inlug" id="inlug">Usar ${esc([mun&&mun.n,dep.n].filter(Boolean).join(', '))}, del último informe</button>`}
 const CTAB_COLS=['Nombre o iniciales','Parentesco','Edad','Tipo de contacto','Síntomas','Seguimiento'];
 const CTAB_SUG=['Sexo','Fecha de último contacto','Vacunación','Quimioprofilaxis','Muestra','Resultado','Dirección','Observaciones'];
 const ctabV=t=>{t=t||{};return {cols:(t.cols&&t.cols.length?t.cols:CTAB_COLS).slice(),rows:(t.rows||[]).map(r=>r.slice())}};
@@ -3945,8 +3974,12 @@ function vfInforme(I){const V=I.vx||{},G=V.d||{};const due=vfDue(edadMeses(I.eda
   const t=[ap.length?'Aplicadas: '+ap.join('; '):'Sin dosis registradas',ap.length&&sr.length?'Sin registro: '+sr.join('; '):(!ap.length&&sr.length?'Corresponden por edad: '+sr.join('; '):'')].filter(Boolean).join('\n');
   return [['Vacunación',t],['Fuente del dato vacunal',V.src],['Otras vacunas o notas',I.vac]]}
 function infBind(c,sv){const box=$('#c-inf');if(!box)return;ctabBind(c,sv);vfBind(c,sv);
+  const redo=()=>{box.querySelector('.ab').innerHTML=infForm(c);infBind(c,sv);infSecUpd(c);qd()};
+  const A=INFAB[c.id];box.querySelectorAll('.infs').forEach(d=>d.ontoggle=()=>{A[d.dataset.sec]=d.open});
+  box.querySelectorAll('[data-sig]').forEach(b=>b.onclick=()=>{const a=b.closest('.infs'),n=box.querySelector(`[data-sec="${b.dataset.sig}"]`);if(!WIDE.matches)a.open=false;n.open=true;n.scrollIntoView({block:'start'});n.querySelector('summary').focus({preventScroll:true})});
+  {const b=$('#inlug');if(b)b.onclick=()=>{const U=store.get('inf_last',{});c.inf=Object.assign({},c.inf,{dep:U.dep},U.mun?{mun:U.mun}:{});delete c.inf.dis;sv();redo();const x=box.querySelector('[data-i="dis"]');if(x)x.focus()}}
   box.querySelectorAll('[data-i]').forEach(x=>{x.oninput=x.onchange=()=>{const k=x.dataset.i;c.inf=Object.assign({},c.inf,{[k]:x.value});if(k==='estab'||k==='por')store.set('inf_last',Object.assign({},store.get('inf_last',{}),{[k]:x.value}));
-    if(k==='dep'||k==='mun'){if(k==='dep')delete c.inf.mun;delete c.inf.dis;sv();const ab=box.querySelector('.ab');ab.innerHTML=infForm(c);infBind(c,sv);qd();const n=box.querySelector(`[data-i="${k==='dep'?'mun':'dis'}"]`);if(n)n.focus();return}
+    if(k==='dep'||k==='mun'){if(k==='dep')delete c.inf.mun;delete c.inf.dis;store.set('inf_last',Object.assign({},store.get('inf_last',{}),{dep:c.inf.dep||'',mun:c.inf.mun||''}));sv();redo();const n=box.querySelector(`[data-i="${k==='dep'?'mun':'dis'}"]`);if(n)n.focus();return}
     if(k==='edad'||k==='sexo'){const vb=$('#vfx');if(vb)vb.innerHTML=vfHTML(c.inf)}sv()}})}
 const dmy=d=>fd(d).slice(4),dmyh=d=>fdt(d).slice(4);
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -4021,7 +4054,7 @@ async function infDOCX(M){const x=s=>String(s).replace(/&/g,'&amp;').replace(/</
    ['word/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="222222"/><w:lang w:val="es-SV"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
    ...media.map((m,i)=>[`word/media/tl${i+1}.png`,m]),
    ['word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
-function infCuenta(c){const I=c.inf||{};const F=INF_F.filter(f=>f[0]!=='h');const n=F.filter(f=>f[0]==='ctab'?ctabV(I.ctab).rows.some(r=>r.some(v=>v&&v.trim())):f[0]==='vx'?(I.vx&&(I.vx.src||Object.values(I.vx.d||{}).some(g=>g.ok))):I[f[0]]).length;return [n,F.length]}
+function infCuenta(c){const I=c.inf||{};const F=INF_F.filter(f=>f[0]!=='h');const n=F.filter(f=>infLleno(I,f)).length;return [n,F.length]}
 function casoInforme(id){const L=casosAll();const c=L.find(x=>x.id===id);if(!c)return casos();
   {const LS=store.get('inf_last',{});let ch=0;['estab','por'].forEach(k=>{if((c.inf||{})[k]===undefined&&LS[k]){c.inf=Object.assign({},c.inf,{[k]:LS[k]});ch=1}});if(ch)casoSave(L)}let M=infModel(c);
   const [n0]=infCuenta(c);const vista=store.get('infvista','')||(n0>2?'prev':'dat');
@@ -4032,7 +4065,7 @@ function casoInforme(id){const L=casosAll();const c=L.find(x=>x.id===id);if(!c)r
    <div class="segc mini infsg noprint" id="infsg"><button data-v="dat">Datos <span id="infcn"></span></button><button data-v="prev">Vista previa</button></div>
    <div class="infed v${vista}" id="infed"><div class="infl noprint"><div class="card" id="c-inf"><div class="infhd"><b>Datos para el informe</b><span id="infcn2"></span></div><div class="prog"><i id="infpg"></i></div><div class="ab">${infForm(c)}</div></div><button class="btn ghost infvp" data-v="prev">Ver el informe</button></div>
    <div class="infr" id="infr">${infHTML(M)}</div></div>`;
-  const cnt=()=>{const [n,t]=infCuenta(c);$('#infcn').textContent=`(${n} de ${t})`;$('#infcn2').textContent=`${n} de ${t} datos`;$('#infpg').style.width=Math.round(n/t*100)+'%'};
+  const cnt=()=>{const [n,t]=infCuenta(c);$('#infcn').textContent=`(${n} de ${t})`;$('#infcn2').textContent=`${n} de ${t} datos`;$('#infpg').style.width=Math.round(n/t*100)+'%';infSecUpd(c)};
   const setV=v=>{store.set('infvista',v);const ed=$('#infed');ed.classList.toggle('vprev',v==='prev');ed.classList.toggle('vdat',v!=='prev');$('#infsg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(!WIDE.matches)scrollTo(0,0)};
   $('#infsg').onclick=e=>{const b=e.target.closest('[data-v]');if(b)setV(b.dataset.v)};$('.infvp').onclick=()=>setV('prev');setV(vista);
   let tq;const sv=()=>{casoSave(casosAll().map(x=>x.id===id?c:x));flashG();cnt();clearTimeout(tq);tq=setTimeout(()=>{M=infModel(c);const r=$('#infr');if(r)r.innerHTML=infHTML(M)},250)};
@@ -4070,8 +4103,9 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
     $('#rim2').textContent='Datos importados. Recargando…';setTimeout(()=>location.reload(),600)}}
 
 /* ===== Novedades ===== */
-const APPV='3.17';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL (v'+APPV+')'}
+const APPV='3.18';{const hv=document.getElementById('hver');if(hv)hv.textContent='Lineamientos MINSAL (v'+APPV+')'}
 const NOVEDADES=[
+ ['3.18','26/12/2026',['Lo importante se ve primero: los pendientes de Inicio y la lista de casos muestran el plazo, la acción y el paciente, en orden de vencimiento.','Caso: el título es el paciente y el evento, y el próximo plazo resalta. En el teléfono, los plazos van primero y el formulario queda en «Datos del caso».','Fichas: el tipo de notificación resalta, la barra de secciones marca la que se está leyendo y la vigencia de las fuentes aparece al inicio.','Informe: los datos se llenan por secciones, cada una con su avance y un resumen de lo escrito. El departamento y el municipio del último informe se pueden usar con un toque.','Eventos en el teléfono abre directo con la lista; los grupos están en una fila arriba.','Botones más grandes en el teléfono: secciones de la ficha, filtros y formularios.']],
  ['3.17','25/12/2026',['Aspecto más sobrio en toda la app: títulos en letra normal, listas continuas en lugar de tarjetas sueltas, íconos sin recuadro y buscador de Inicio sin panel oscuro.','Letra nueva (Public Sans), incluida en la app para que se vea igual en todos los dispositivos y sin internet.','Los botones principales usan el azul de EpiGuía. El orden de las secciones no cambia.','Aviso de respaldo: si hay casos o brotes con cambios y pasan 7 días sin respaldarlos, Inicio lo recuerda.','Inicio: los casos con plazos vencidos o por vencer aparecen justo debajo del buscador.','Fichas: la definición de caso y la notificación ya aparecen abiertas.','Búsqueda: los códigos A90 y A91 llevan a dengue, y cuando no hay coincidencias se indica qué hacer.','«Más» ordenado en dos grupos: Consulta diaria, y Ajustes y datos.']],
  ['3.16','22/12/2026',['La pestaña «Caso» abre directo los casos en seguimiento, con «Nuevo caso» arriba y las herramientas debajo.','Un solo «Nuevo caso»: calcula los plazos al elegir el evento y las fechas, y se guarda en seguimiento al escribir el identificador o con «Guardar». Reemplaza a «Plazos de un caso».','Lupa en el encabezado para buscar un evento desde cualquier pantalla.','Informe: recuerda el establecimiento y el responsable del último informe, y las fechas tienen los botones Hoy, Ayer y «Hace n días».','Revisión de detalles en teléfono y computadora: la X de Novedades ya no se sale; el instrumento del RSI se lee en una columna en el teléfono; fechas del caso a lo ancho en pantallas angostas; campos alineados en calculadoras; nombres cortos en Comparar; íconos que no se veían; enlace «Atrás» en las páginas de Más; y otros ajustes menores.']],
  ['3.15','21/12/2026',['Esquema vacunal en el informe del caso: con la edad aparecen las vacunas que le corresponden; se marca cada una con su fecha y la fuente (dato verbal o tarjeta de vacunación). Si se deja en blanco, el informe dice «Sin datos de vacunación».','El resumen del informe incluye el tratamiento.']],
@@ -5028,14 +5062,11 @@ function lista(focus){
   <div class="chips" id="chg"></div><div class="chips" id="chf"></div><button class="cmpb" onclick="go('comparar')">${ic('cols',16)} Comparar eventos</button></div><div id="res"></div>`;
   $('#chg').innerHTML=`<button class="chip ${!state.grupo?'on':''}" data-g="0">Todos los grupos</button>`+Object.keys(D.grupos).map(k=>`<button class="chip ${state.grupo==k?'on':''}" data-g="${k}">${GS[k]}</button>`).join('');
   $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()};
-  const deflt=!state.q&&!state.grupo&&!state.filtro&&!focus;
   const DK=WIDE.matches;app.classList.toggle('evdesk',DK);
   if(DK){$('#q').placeholder='Buscar…';$('#q').closest('.sbox').insertAdjacentHTML('afterend','<div class="shint">Evento, síntoma o código CIE-10</div>');const tot=D.eventos.length;
     $('#chg').outerHTML=`<div class="pl">Grupos</div><div class="gvl" id="chg"><button class="gvi ${!state.grupo?'on':''}" data-g="0"><span class="gi">${ic('grid',16)}</span><b>Todos</b><small>${tot}</small></button>${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gvi ${state.grupo==g?'on':''}" data-g="${g}"><span class="gi">${ic(GI[g],16)}</span><b>${GS[g]}</b><small>${n}</small></button>`}).join('')}</div>`;
     $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()};
     $('#chf').insertAdjacentHTML('beforebegin','<div class="pl">Filtrar</div>')}
-  else if(false&&deflt){$('#chg').outerHTML=`<div class="ggrid" id="chg">${Object.keys(D.grupos).map(g=>{const n=D.eventos.filter(e=>e.g==g).length;return `<button class="gt" data-g="${g}"><span class="gi">${ic(GI[g],20)}</span><b>${GS[g]}</b><small>${n} evento${n>1?'s':''}</small></button>`}).join('')}</div>`;
-    $('#chg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;state.grupo=+b.dataset.g;lista()}}
   const F=[['','Sin filtro'],['fav','Favoritos'],['Individual','Individual'],['Agrupada','Agrupada'],['Laboratorio','Confirma lab.']];
   $('#chf').innerHTML=F.map(([k,v])=>`<button class="chip sm ${state.filtro===k?'on':''}" data-f="${k}">${v}</button>`).join('');
   $('#chf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;state.filtro=b.dataset.f;lista()};
@@ -5074,7 +5105,7 @@ function res(){
     h=ev.length?`<div class="lst evl">${ev.map(row).join('')}</div>`:'';}
   else [...new Set(ev.map(e=>e.g))].forEach(g=>{h+=`<div class="gh"><span class="ghi">${ic(GI[g],16)}</span>${esc(D.grupos[g])}</div><div class="lst evl">${ev.filter(e=>e.g===g).map(row).join('')}</div>`});
   if(nq)pre=gHitsHTML(state.q)+pre;else if(!state.grupo&&!state.filtro)pre=qrecHTML()+pre;
-  $('#res').innerHTML=pre+(ev.length?`<div class="legend"><span><i class="sq inm"></i>Individual (inmediata)</span><span><i class="sq sem"></i>Agrupada (semanal)</span><span><i class="sq cen"></i>Centinela</span><span class="cnt">${ev.length} evento${ev.length>1?'s':''}</span></div>`:'')+(h||(state.filtro==='fav'&&!state.q?vacio('star','Sin favoritos','La estrella de cada evento lo agrega aquí y en Inicio.'):sinRes()));
+  $('#res').innerHTML=pre+(ev.length?`<p class="note cnt">${ev.length} evento${ev.length>1?'s':''}</p>`:'')+(h||(state.filtro==='fav'&&!state.q?vacio('star','Sin favoritos','La estrella de cada evento lo agrega aquí y en Inicio.'):sinRes()));
   $('#res').onclick=ev=>{if(ev.target.closest('[data-nofil]')){state.grupo=0;state.filtro='';lista();return}if(ev.target.closest('[data-qclr]')){store.set('qrec',[]);res();return}const gg=ev.target.closest('[data-go]');if(gg){qrecAdd(state.q);go(gg.dataset.go);return}const gl=ev.target.closest('[data-gl]');if(gl){qrecAdd(state.q);store.set('glq',gl.dataset.gl);go('glosario');return}const qq=ev.target.closest('[data-q]');if(qq){state.q=qq.dataset.q;$('#q').value=state.q;res();return}const s=ev.target.closest('[data-s]');if(s){ev.stopPropagation();toggleFav(+s.dataset.s);res();return}const r=ev.target.closest('[data-n]');if(r){qrecAdd(state.q);go('ev-'+r.dataset.n)}};
 }
 /* Búsqueda sin eventos: explica qué hacer en lugar de quedar en blanco */
@@ -5098,6 +5129,16 @@ function fcaseBar(n){const A=casosL().filter(c=>c.act&&c.ev===n);const tot=(D.de
   return `<div class="fcase noprint">${A.length?`<div class="fcl"><span>En seguimiento:</span>${A.map(c=>`<button class="chip" onclick="go('caso-${c.id}')">${esc(c.ref||'Sin identificador')}, ${store.get('ck_c'+c.id,[]).length}/${tot}</button>`).join('')}</div>`:''}
    <button class="btn fcb" onclick="nuevoCaso({ev:${n}})">${ic('plus',18)} ${A.length?'Iniciar otro caso':'Iniciar caso'}</button><small>${A.length?'':'Plazos, acciones, muestras y vacunación del caso en una sola vista.'}</small></div>`}
 function accNota(n){return `<div class="acnote noprint">${ic('check',16)}<span>Para registrar el avance, <button class="lnk" onclick="nuevoCaso({ev:${n}})">iniciar un caso</button>; cada caso lleva sus propias acciones.</span></div>`}
+/* Barra de secciones de la ficha: marca la que se está leyendo y la mantiene a la vista */
+let _jspy=null;
+function jumpBind(){const J=$('#jump');if(!J)return;let lock=0;
+  const bar=()=>J.getBoundingClientRect().bottom;
+  const set=id=>J.querySelectorAll('[data-j]').forEach(b=>{const on=b.dataset.j===id;if(on===b.classList.contains('on'))return;b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','true');J.scrollTo({left:b.offsetLeft-J.offsetLeft-(J.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}else b.removeAttribute('aria-current')});
+  const spy=()=>{if(!J.isConnected){removeEventListener('scroll',_jspy);return}if(Date.now()<lock)return;let cur='',top=-1e9;const lim=bar()+24;
+    J.querySelectorAll('[data-j]').forEach(b=>{const el=document.getElementById(b.dataset.j);if(!el||el.closest('.dcl'))return;const t=el.getBoundingClientRect().top;if(t<=lim&&t>top){top=t;cur=b.dataset.j}});set(cur)};
+  if(_jspy)removeEventListener('scroll',_jspy);let q=0;_jspy=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;spy()})};addEventListener('scroll',_jspy,{passive:true});
+  J.onclick=ev=>{const b=ev.target.closest('[data-j]');if(!b)return;const el=document.getElementById(b.dataset.j);el.open=true;lock=Date.now()+900;set(b.dataset.j);
+    const st=parseFloat(getComputedStyle(J).top)||0;scrollTo({top:el.getBoundingClientRect().top+scrollY-st-J.offsetHeight-8,behavior:'smooth'})}}
 function ficha(n){
   const e=D.eventos.find(x=>x.n===n); if(!e) return lista();
   const dp=D.deep[n]; const pend=D.pend[n]; const s=status(n);
@@ -5107,10 +5148,11 @@ function ficha(n){
   let h=`<div class="fhead"><div class="ft"><button class="back" onclick="history.length>1?history.back():go('eventos')">${ic('back',18)} Eventos</button><span class="fta"><button class="star noprint" onclick="imprimir()" aria-label="Imprimir" title="Imprimir o guardar PDF">${ic('print',20)}</button><button class="star" id="fsh" aria-label="Compartir">${ic('share',20)}</button><button class="star big ${favs.has(n)?'on':''}" id="fv" aria-label="Favorito" title="Favorito">${ic('star',20)}</button></span></div>
   <h2 class="title">${esc(e.titulo)}</h2>
   <div class="gbad">Evento ${n}, ${GS[e.g].toLowerCase()==='its'?'ITS':GS[e.g].toLowerCase()}</div>
+  ${vigTop(e,dp)}
   ${resumen(e,n)}
   ${fcaseBar(n)}
   </div>
-  <div class="jump" id="jump"></div>`;
+  <div class="jump" id="jump" role="navigation" aria-label="Secciones de la ficha"></div>`;
   if(dp&&dp.alerta) h+=`<div class="pendbox red">${ic('alert',18)}<div><b>Atención:</b> ${esc(dp.alerta)}</div></div>`;
   if(dp&&dp.clave) h+=`<div class="kgrid">${dp.clave.map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
   if(dp&&dp.esc){parts.push(['s-esc','Clasificación']);h+=escala(dp.esc,n)}
@@ -5147,7 +5189,7 @@ function ficha(n){
   h+=fuentesFicha(e,dp);
   $('#app').innerHTML=h;
   $('#jump').innerHTML=parts.map(([id,l])=>`<button data-j="${id}">${l}</button>`).join('');
-  $('#jump').onclick=ev=>{const b=ev.target.closest('[data-j]');if(!b)return;const el=document.getElementById(b.dataset.j);el.open=true;const y=el.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:'smooth'})};
+  jumpBind();
   $('#fv').onclick=()=>{toggleFav(n);$('#fv').classList.toggle('on')};
   $('#fsh').onclick=()=>compartir(e.titulo,textoFicha(e,n));
   vxBind(n);
@@ -5388,6 +5430,10 @@ const VIGT=[
  ['Norma técnica de ETV y zoonosis','2025','nuevo','La versión de 2025 (Acuerdo 945) reemplaza como referencia a la de 2020.'],
  ['Guía de intoxicaciones','2021','ok','No se encontró una versión más nueva.'],
  ['Lineamientos de IAAS','2021','ok','Vigentes con la modificación de 2022. Relacionada: Norma técnica de prevención y control de infecciones (MINSAL 2025, Acuerdo 1750), no revisada en detalle.']];
+/* Vigencia al inicio de la ficha: fuente, año y fecha de revisión; lleva al detalle de fuentes */
+const FREV='19/11/2026';
+function vigTop(e,dp){const v=VIGEN[e.n],nv=v&&v[0]!=='ok';const f='VIGEPES 2024'+(dp&&!dp.solo_vig?` y lineamiento específico (${yr(dp.fuente)})`:'');
+  return `<button class="vgtop${nv?' nv':''}" onclick="document.querySelector('.fsrc').scrollIntoView({behavior:'smooth',block:'center'})">${ic(nv?'alert':'check',16)}<span>${nv?`<b>Hay documentos más nuevos</b> sin incorporar en esta ficha. `:''}${f}, ${v?`vigencia revisada el ${VIGF}`:`contenido revisado el ${FREV}`}</span></button>`}
 function vigFicha(n){const v=VIGEN[n];if(!v)return '';return `<div class="fvig ${v[0]}">${ic(v[0]==='ok'?'check':'alert',16)}<div><b>${v[0]==='ok'?'Vigencia revisada':'Hay una versión más nueva'}</b> <small>(${VIGF})</small><br>${esc(v[1])}</div></div>`}
 function vigTabla(){return `<p class="note" style="margin-top:0">Búsqueda de versiones nuevas en el repositorio de regulación del MINSAL, ${VIGF}. Las fuentes de 2021 o antes se marcan en naranja en cada ficha.</p><div class="tb"><table><thead><tr><th>Documento</th><th>Año</th><th>Estado</th></tr></thead><tbody>${VIGT.map(([d,y,e,t])=>`<tr><td>${esc(d)}</td><td>${y}</td><td><span class="vgt ${e}">${e==='ok'?'Vigente':'Versión nueva'}</span><br><small>${esc(t)}</small></td></tr>`).join('')}</tbody></table></div>`}
 
