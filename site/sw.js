@@ -1,5 +1,5 @@
 /* EpiGuía SV: modo sin internet. Generado por build_site.py */
-const CACHE='epiguia-3.19-a41bc352e8';
+const CACHE='epiguia-3.19-9bb37ecfef';
 /* Los formularios (8 MB) van aparte: no frenan la instalación y solo se bajan de nuevo si cambian */
 const CFORM='epiguia-forms-b06021acb7';
 const PRE=["./", "index.html", "manifest.webmanifest", "news.json", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/og.png"];

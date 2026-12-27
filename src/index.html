@@ -1061,6 +1061,7 @@ nav .nsg{display:none}
 @media (max-width:419px){#hver span{display:none}}
 @media (pointer:coarse){.asb .lnk{min-height:44px;min-width:44px}}
 @media (min-width:960px){#agores{display:none}}
+.fhead .sum.clv{grid-template-columns:1fr 1fr}.clv .sc:nth-child(odd):last-child{grid-column:1/-1}
 /* ===== 3.18 Jerarquía: 1) qué hacer y cuándo, 2) contenido, 3) apoyo ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .title,h2.title,.hero .hero-t{font-size:calc(var(--f7)*1.22);line-height:1.15;font-weight:750;letter-spacing:-.4px}
@@ -4107,7 +4108,7 @@ function respaldo(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(
 /* ===== Novedades ===== */
 const APPV='3.19';{const hv=document.getElementById('hver');if(hv)hv.lastElementChild.textContent=' (v'+APPV+')'}
 const NOVEDADES=[
- ['3.19','27/12/2026',['Fichas: todas siguen el mismo orden. Primero la definición y las muestras, luego la notificación, los datos clave y el resto. La del evento 61 también.','Búsqueda: cada evento muestra su plazo de notificación y, al buscar, su código CIE-10.','Sin conexión: la app queda guardada primero y los formularios se descargan después, sin volver a bajarlos en cada versión.','Asistente: el botón indica cuántos eventos coinciden.','El encabezado aclara que la guía no es oficial.','Mejoras para lectores de pantalla y otros ajustes.']],
+ ['3.19','27/12/2026',['Fichas: todas siguen el mismo orden. Primero la definición y las muestras, luego la notificación y el resto. La incubación y la transmisibilidad están en el resumen de arriba. La del evento 61 también.','Búsqueda: cada evento muestra su plazo de notificación y, al buscar, su código CIE-10.','Sin conexión: la app queda guardada primero y los formularios se descargan después, sin volver a bajarlos en cada versión.','Asistente: el botón indica cuántos eventos coinciden.','El encabezado aclara que la guía no es oficial.','Mejoras para lectores de pantalla y otros ajustes.']],
  ['3.18','26/12/2026',['Lo importante se ve primero: los pendientes de Inicio y la lista de casos muestran el plazo, la acción y el paciente, en orden de vencimiento.','Caso: el título es el paciente y el evento, y el próximo plazo resalta. En el teléfono, los plazos van primero y el formulario queda en «Datos del caso».','Fichas: el tipo de notificación resalta, la barra de secciones marca la que se está leyendo y la vigencia de las fuentes aparece al inicio.','Informe: los datos se llenan por secciones, cada una con su avance y un resumen de lo escrito. El departamento y el municipio del último informe se pueden usar con un toque.','Eventos en el teléfono abre directo con la lista; los grupos están en una fila arriba.','Botones más grandes en el teléfono: secciones de la ficha, filtros y formularios.']],
  ['3.17','25/12/2026',['Aspecto más sobrio en toda la app: títulos en letra normal, listas continuas en lugar de tarjetas sueltas, íconos sin recuadro y buscador de Inicio sin panel oscuro.','Letra nueva (Public Sans), incluida en la app para que se vea igual en todos los dispositivos y sin internet.','Los botones principales usan el azul de EpiGuía. El orden de las secciones no cambia.','Aviso de respaldo: si hay casos o brotes con cambios y pasan 7 días sin respaldarlos, Inicio lo recuerda.','Inicio: los casos con plazos vencidos o por vencer aparecen justo debajo del buscador.','Fichas: la definición de caso y la notificación ya aparecen abiertas.','Búsqueda: los códigos A90 y A91 llevan a dengue, y cuando no hay coincidencias se indica qué hacer.','«Más» ordenado en dos grupos: Consulta diaria, y Ajustes y datos.']],
  ['3.16','22/12/2026',['La pestaña «Caso» abre directo los casos en seguimiento, con «Nuevo caso» arriba y las herramientas debajo.','Un solo «Nuevo caso»: calcula los plazos al elegir el evento y las fechas, y se guarda en seguimiento al escribir el identificador o con «Guardar». Reemplaza a «Plazos de un caso».','Lupa en el encabezado para buscar un evento desde cualquier pantalla.','Informe: recuerda el establecimiento y el responsable del último informe, y las fechas tienen los botones Hoy, Ayer y «Hace n días».','Revisión de detalles en teléfono y computadora: la X de Novedades ya no se sale; el instrumento del RSI se lee en una columna en el teléfono; fechas del caso a lo ancho en pantallas angostas; campos alineados en calculadoras; nombres cortos en Comparar; íconos que no se veían; enlace «Atrás» en las páginas de Más; y otros ajustes menores.']],
@@ -5155,10 +5156,13 @@ function fichaCab(e,dp){const n=e.n;
   <div class="gbad">Evento ${n}, ${GS[e.g].toLowerCase()==='its'?'ITS':GS[e.g].toLowerCase()}</div>
   ${vigTop(e,dp)}
   ${resumen(e,n)}
+  ${claveFicha(dp)}
   ${fcaseBar(n)}
   </div>
   <div class="jump" id="jump" role="navigation" aria-label="Secciones de la ficha"></div>`;
 }
+/* Incubación, transmisibilidad y similares: siempre al final del resumen, encima de «Iniciar caso» */
+function claveFicha(dp){const c=dp&&dp.clave;return c&&c.length?`<div class="sum clv">${c.map(([k,v])=>`<div class="sc"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
 /* Sin nota de muestra en 24 h, las muestras del lineamiento salen abiertas en ese mismo lugar */
 function muestrasFicha(n,dp,parts,src){let h='';
   if(MTZ[n]){parts.push(['s-m24',MTZ[n][0]?'Muestra 24 h':'Primeras 24 h']);h+=mtzBox(n)}
@@ -5191,7 +5195,6 @@ function ficha(n){
   parts.push(['s-not','Notificación']);
   if(D.inmNeg.includes(n))nt.push('Notificación negativa semanal: si no hubo casos, reportarlo en VIGEPES 04 al SIBASI (Norma técnica de inmunoprevenibles 2023, art. 34).');
   h+=sec('📝','Notificación',li(nt)+(dp&&dp.notif&&dp.notif.length?(SV?'':`<p class="sub">Lineamiento específico</p>`)+li(dp.notif):''),sv('pp. 6–7 y 32'),{id:'s-not',open:true});
-  if(dp&&dp.clave){parts.push(['s-cla','Datos clave']);h+=`<div class="kgrid" id="s-cla">${dp.clave.map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`}
   if(dp&&dp.esc){parts.push(['s-esc','Clasificación']);h+=escala(dp.esc,n)}
   if(D.sint[n]||D.ant[n])h+=`<div class="card symc"><h3>${ic('scan',18)} Síntomas y signos</h3>${D.sint[n]?`<div class="symchips">${D.sint[n].map(s=>`<button class="chip sm" data-sq="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}${D.ant[n]?`<div class="antl"><b>Antecedente:</b> ${esc(D.ant[n])}</div>`:''}<p class="note" style="margin:8px 0 0">Orientativo, tomado de la definición de caso. Cada síntoma muestra qué otros eventos lo incluyen.</p></div>`;
   if(D.veco[n]){parts.push(['s-com','Comunidad']);h+=vecoSec(n)}
