@@ -34,6 +34,7 @@ i = s.find('</head>'); s = s[:i] + head + s[i:]
 js = r"""<script>
 (function(){if(!('serviceWorker' in navigator)||!/^https:$/.test(location.protocol))return;
 window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){
+ var pf=function(){navigator.serviceWorker.ready.then(function(x){if(x.active)x.active.postMessage('formularios')})};pf();navigator.serviceWorker.addEventListener('controllerchange',pf);
  r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){
   if(w.state==='installed'&&navigator.serviceWorker.controller&&typeof toast==='function')toast('Hay una versión nueva de EpiGuía SV. Se verá al volver a abrirla.')})})}).catch(function(){})});
 var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;
@@ -90,17 +91,29 @@ json.dump({"name": "EpiGuía SV — Vigilancia epidemiológica", "short_name": "
                      {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
           open(out + '/manifest.webmanifest', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-files = ['./', 'index.html', 'manifest.webmanifest', 'news.json'] + ['icons/' + f for f in sorted(os.listdir(out + '/icons'))] + ['forms/' + f for f in sorted(os.listdir(out + '/forms'))]
+files = ['./', 'index.html', 'manifest.webmanifest', 'news.json'] + ['icons/' + f for f in sorted(os.listdir(out + '/icons'))]
+forms = ['forms/' + f for f in sorted(os.listdir(out + '/forms'))]
+fh = hashlib.sha256(b''.join(f.encode() + open(out + '/' + f, 'rb').read() for f in forms)).hexdigest()[:10]
 h = hashlib.sha256(s.encode()).hexdigest()[:10]
 sw = """/* EpiGuía SV: modo sin internet. Generado por build_site.py */
 const CACHE='epiguia-%s-%s';
+/* Los formularios (8 MB) van aparte: no frenan la instalación y solo se bajan de nuevo si cambian */
+const CFORM='epiguia-forms-%s';
 const PRE=%s;
+const FORMS=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('epiguia-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+/* Hasta la 3.18 los formularios iban en la caché general: se pasan a la suya para no bajarlos otra vez */
+let pasando=null;
+const pasaForms=()=>pasando||(pasando=(async()=>{try{const k=(await caches.keys()).find(n=>/^epiguia-3[.]/.test(n)&&n!==CACHE);if(!k)return;const v=await caches.open(k),c=await caches.open(CFORM);for(const f of FORMS){if(await c.match(f))continue;const x=await v.match(f);if(x)await c.put(f,x)}}catch(_){}})());
+self.addEventListener('activate',e=>{e.waitUntil(pasaForms().then(()=>caches.keys()).then(k=>Promise.all(k.filter(n=>n.startsWith('epiguia-')&&n!==CACHE&&n!==CFORM).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+/* La página lo pide en cada apertura: completa los que falten, uno por uno, y un fallo no detiene a los demás */
+let bajando=null;
+const bajaForms=()=>bajando||(bajando=pasaForms().then(()=>caches.open(CFORM)).then(async c=>{for(const f of FORMS){try{if(!await c.match(f)){const x=await fetch(f);if(x.ok)await c.put(f,x)}}catch(_){}}}).finally(()=>{bajando=null}));
+self.addEventListener('message',e=>{if(e.data==='formularios')e.waitUntil(bajaForms())});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
  const fresh=r.mode==='navigate'||/\\/(index\\.html|news\\.json)?$/.test(u.pathname)||u.pathname.endsWith('news.json');
  if(fresh){e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(CACHE).then(c=>c.put(r.mode==='navigate'?'index.html':r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||caches.match('index.html'))));return}
- e.respondWith(caches.match(r,{ignoreSearch:true}).then(x=>x||fetch(r).then(y=>{if(y.ok){const z=y.clone();caches.open(CACHE).then(c=>c.put(r,z))}return y})))});
-""" % (ver, h, json.dumps(files))
+ e.respondWith(caches.match(r,{ignoreSearch:true}).then(x=>x||fetch(r).then(y=>{if(y.ok){const z=y.clone();caches.open(u.pathname.includes('/forms/')?CFORM:CACHE).then(c=>c.put(r,z))}return y})))});
+""" % (ver, h, fh, json.dumps(files), json.dumps(forms))
 open(out + '/sw.js', 'w').write(sw)
-print('ok', ver, len(files), 'archivos en caché')
+print('ok', ver, len(files), 'archivos en caché y', len(forms), 'formularios aparte')
